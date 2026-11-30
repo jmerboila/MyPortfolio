@@ -211,7 +211,7 @@
   .js-reveal .rail__home.seen { opacity: .75; }
   .js-reveal .rail__home.seen:is(:hover, :focus-visible, [aria-current]) { opacity: 1; }
   /* phones: clear of the "Scroll →" hint; stops sit too close for seven numbers, so only the current one shows */
-  @media (max-width: 30rem) { .rail { width: 64vw; } .rail__n { opacity: 0; transition: opacity .3s; } .rail__stop[aria-current] .rail__n { opacity: 1; } }
+  @media (max-width: 30rem) { .rail { width: 64vw; } .rail__home { display: none; }   /* phones: no headshot at the rail's start */ .rail__n { opacity: 0; transition: opacity .3s; } .rail__stop[aria-current] .rail__n { opacity: 1; } }
   .snap { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; }
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
