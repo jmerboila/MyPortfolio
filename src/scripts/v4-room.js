@@ -48,7 +48,11 @@ async function ready(el) {
   const floor3d = document.querySelector('.floor-3d');
   const TEST = new URLSearchParams(location.search).get('test');
   if (TEST === 'noshadows' || TEST === 'nofx') root.classList.add('t-' + TEST);
-  const noShadows = root.classList.contains('t-' + TEST);
+  // phones and touch screens: no baked canvas shadows (blur + pixel loops crashed iPhone Safari and kept phones busy);
+  // room.css draws one static soft ellipse per panel instead (.t-lite)
+  const lite = matchMedia('(pointer: coarse), (max-width: 640px)').matches;
+  if (lite) root.classList.add('t-lite');
+  const noShadows = lite || root.classList.contains('t-' + TEST);
   const shadows = panels.map(() => floor3d.appendChild(Object.assign(document.createElement('div'), { className: 'shadow-plane' })));
 
   /* ---- shadows, baked per layout into a small canvas (moving them costs nothing); parts that change on their own
@@ -350,6 +354,7 @@ async function ready(el) {
       if (i) x += prevHalf + gap + (w * f) / 2;
       prevHalf = (w * f) / 2;
       for (const t of [p, shadows[i]]) { t.style.setProperty('--x', x + 'px'); t.style.setProperty('--fit', f.toFixed(4)); }
+      shadows[i].style.setProperty('--w', (w * f).toFixed(0) + 'px');   // width of the static lite shadow
       const lifted = (zone - h * f) / 2;
       p.style.setProperty('--lift', lifted.toFixed(1) + 'px');   // short panels float mid-wall, not on the floor
       // every shadow, the hero's too, is matched to the same darkness (DARK), lighter or darker
@@ -560,9 +565,9 @@ async function ready(el) {
   }
   addEventListener('scroll', () => {
     target = scrollY; kick();
-    if (scrollY > 20) document.querySelector('.hint').style.opacity = 0;
+    if (scrollY > 20) document.querySelector('.hint').classList.add('is-gone');
   }, { passive: true });
-  if (!reduce) addEventListener('pointermove', (e) => { tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; kick(); }, { passive: true });
+  if (!reduce && !lite) addEventListener('pointermove', (e) => { tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; kick(); }, { passive: true });
 
   // sideways gestures (trackpad swipe, shift+wheel) and left/right keys also travel
   addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) scrollBy(0, e.deltaX); }, { passive: true });

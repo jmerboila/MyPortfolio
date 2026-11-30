@@ -49,7 +49,14 @@
   .shadow-plane:not(.in) canvas { transition: filter .45s ease-in; }
   .off { visibility: hidden; }
   /* phone checks: ?test=noshadows hides the shadows, ?test=nofx also drops grain and every blur */
-  .t-noshadows .floor-3d, .t-nofx .floor-3d, .t-nofx .grain { display: none; }
+  .t-noshadows .floor-3d, .t-nofx .floor-3d, .t-nofx .grain, .t-lite .grain { display: none; }
+  /* lite (phones, touch): one static soft ellipse per panel, no canvas, and no blur filters on revealing lines */
+  .t-lite .shadow-plane::before { content: ""; position: absolute; left: calc(var(--w, 300px) * -0.55); bottom: -6px;
+    width: calc(var(--w, 300px) * 1.1); height: 34px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(18,19,26,.22), rgba(18,19,26,.08) 60%, transparent); }
+  .t-lite .shadow-plane { transform: none; transition: opacity .6s ease-out; }
+  .t-lite .rv, .t-lite .rail__home, .t-lite .rail__stop { filter: none !important; }
+  .t-lite * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
   .t-nofx * { filter: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }                /* far off-screen: skip compositing it */
 
   /* ---- reveal: the first time a section nears the centre, its lines rise into focus one by one ---- */
@@ -160,7 +167,15 @@
     transition: opacity .8s var(--ease), translate .8s var(--ease); transition-delay: calc(var(--i, 0) * 20ms + 150ms); }
 
   /* ---- chrome ---- */
-  .hint { position: fixed; right: 18px; bottom: calc(var(--foot-h, 56px) + 10px); z-index: 20; font: 500 13px/1 var(--font-ui); color: #6b6f7c; transition: opacity .4s; }
+  /* scroll-down gesture: a finger/wheel capsule whose dot swipes down, plus a nudging chevron */
+  .hint { position: fixed; right: 18px; bottom: calc(var(--foot-h, 56px) + 10px); z-index: 20; display: grid; justify-items: center; gap: 4px;
+    color: #6b6f7c; transition: opacity .4s; }
+  .hint.is-gone { opacity: 0; }
+  .hint__dot { animation: hint-swipe 1.6s cubic-bezier(.45, 0, .2, 1) infinite; }
+  .hint__chev { animation: hint-nudge 1.6s ease-in-out infinite; }
+  @keyframes hint-swipe { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 70% { transform: translateY(16px); opacity: 0; } 100% { transform: translateY(16px); opacity: 0; } }
+  @keyframes hint-nudge { 0%, 100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(4px); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .hint__dot, .hint__chev { animation: none; } }
   /* Rail menu: the progress line, with a stop for each of the seven stages placed where that stage sits in
      the scroll. Hover or focus a stop and its name rises diagonally off it; click it to travel there. */
   .rail { position: fixed; left: 50%; bottom: calc(var(--foot-h, 56px) + 14px); translate: -50% 0; z-index: 25; width: min(560px, 72vw); height: 30px; }
