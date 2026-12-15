@@ -1,7 +1,7 @@
 ---
 /* HomeHero: the v5 home hero, the v4 hero (Jayson, 2026-12-10): his name in capitals, the mesh head
    in front, an outline copy of the name on top. Motion in scripts/v5-motion.ts ([data-v5-hero]). */
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Arrow from '../v3/Arrow.astro';
 import meshPortrait from '../../assets/jayson-mesh-portrait.webp';
@@ -18,6 +18,8 @@ interface Props {
   notFound?: { title: string; link: string };
 }
 const { intro = false, notFound } = Astro.props;
+/* The 404 head glitches (Jayson, 2026-12-15): CSS lays two tinted copies of the same file over it. */
+const mesh = notFound && (await getImage({ src: meshPortrait, width: 726 })).src;
 const words = (notFound?.title ?? PERSON.name).split(' ');
 /* Approved roles under the name, each a link to its page (Jayson, 2026-12-15); the words trade places with the
    role page's title on the way (HeroSwap.astro). */
@@ -35,7 +37,7 @@ const roles = intro ? await getCollection('roles', ({ data }) => !data.draft) : 
   </svg>
   <div class="v5-wrap v5-home__inner">
     <h1 class="v5-home__name" data-v5-split>{words.map((w, i) => <>{i > 0 && ' '}<span class="v5-home__word" data-swap={intro ? `name-${i}` : undefined}>{w}</span></>)}</h1>
-    <div class="v5-home__head" data-v5-head>
+    <div class="v5-home__head" data-v5-head style={mesh && `--mesh: url(${mesh})`}>
       <Image class="v5-home__mesh" src={meshPortrait} alt="Jayson's head rendered as a grey 3D polygon mesh, a fine wireframe traced over his face beneath swept-back hair." widths={[480, 726]} sizes="(min-width: 64rem) 30rem, 70vw" loading="eager" fetchpriority="high" />
     </div>
     <div class="v5-home__name v5-home__name--outline" aria-hidden="true" data-v5-split>{words.map((w) => <span class="v5-home__word">{w}</span>)}</div>
@@ -278,6 +280,67 @@ const roles = intro ? await getCollection('roles', ({ data }) => !data.draft) : 
     grid-area: roles;
     place-self: start center;
     margin-top: 0.75rem;
+  }
+  /* The 404 head glitches: two bursts as the page opens, over within 5 s (WCAG 2.2.2), then again while the
+     pointer is on it or a finger has tapped it. Each copy shows two thin bands at a time, pushed sideways. */
+  @media (prefers-reduced-motion: no-preference) {
+    .v5-home--quick .v5-home__head::before,
+    .v5-home--quick .v5-home__head::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(var(--tint), var(--tint)), var(--mesh) center / 100% 100%;
+      background-blend-mode: hard-light;
+      mask: var(--mesh) center / 100% 100%;
+      z-index: 1;
+      clip-path: inset(100% 0 0);
+      pointer-events: none;
+      animation: v5-glitch-a 2s 0.9s step-end 2;
+    }
+    .v5-home--quick .v5-home__head::before {
+      --tint: #ff2e9a;
+    }
+    .v5-home--quick .v5-home__head::after {
+      --tint: #00b8e6;
+      animation-name: v5-glitch-b;
+    }
+    .v5-home--quick :global(.v5-home__mesh) {
+      animation: v5-glitch-head 2s 0.9s step-end 2;
+    }
+    .v5-home--quick .v5-home__head:hover::before,
+    .v5-home--quick .v5-home__head:hover::after,
+    .v5-home--quick .v5-home__head:hover :global(.v5-home__mesh) {
+      animation-duration: 1.4s;
+      animation-iteration-count: infinite;
+    }
+  }
+  @keyframes v5-glitch-a {
+    0% { clip-path: polygon(0 12%, 100% 12%, 100% 21%, 0 21%, 0 58%, 100% 58%, 100% 63%, 0 63%); translate: -9% 0; }
+    6% { clip-path: polygon(0 34%, 100% 34%, 100% 42%, 0 42%, 0 70%, 100% 70%, 100% 74%, 0 74%); translate: 7% 0; }
+    12% { clip-path: polygon(0 24%, 100% 24%, 100% 28%, 0 28%, 0 50%, 100% 50%, 100% 61%, 0 61%); translate: -12% 0; }
+    18% { clip-path: polygon(0 8%, 100% 8%, 100% 12%, 0 12%, 0 40%, 100% 40%, 100% 47%, 0 47%); translate: 8% 0; }
+    24%, 100% { clip-path: inset(100% 0 0); translate: 0; }
+    40% { clip-path: polygon(0 30%, 100% 30%, 100% 37%, 0 37%, 0 64%, 100% 64%, 100% 72%, 0 72%); translate: 10% 0; }
+    46% { clip-path: inset(100% 0 0); translate: 0; }
+  }
+  @keyframes v5-glitch-b {
+    0% { clip-path: polygon(0 30%, 100% 30%, 100% 36%, 0 36%, 0 66%, 100% 66%, 100% 74%, 0 74%); translate: 10% 0; }
+    6% { clip-path: polygon(0 16%, 100% 16%, 100% 24%, 0 24%, 0 52%, 100% 52%, 100% 57%, 0 57%); translate: -8% 0; }
+    12% { clip-path: polygon(0 36%, 100% 36%, 100% 44%, 0 44%, 0 72%, 100% 72%, 100% 76%, 0 76%); translate: 9% 0; }
+    18% { clip-path: polygon(0 20%, 100% 20%, 100% 25%, 0 25%, 0 54%, 100% 54%, 100% 64%, 0 64%); translate: -11% 0; }
+    24%, 100% { clip-path: inset(100% 0 0); translate: 0; }
+    40% { clip-path: polygon(0 14%, 100% 14%, 100% 19%, 0 19%, 0 46%, 100% 46%, 100% 53%, 0 53%); translate: -9% 0; }
+    46% { clip-path: inset(100% 0 0); translate: 0; }
+  }
+  /* translate, not transform: v5-motion.ts tilts the head with transform. */
+  @keyframes v5-glitch-head {
+    0% { translate: 1.5% 0; }
+    6% { translate: -1.5% 0; }
+    12% { translate: 1% 0; }
+    18% { translate: -0.5% 0; }
+    24%, 100% { translate: 0; }
+    40% { translate: -1.5% 0; }
+    46% { translate: 0; }
   }
   @media (min-width: 64rem) {
     .v5-home--quick .v5-home__inner {
