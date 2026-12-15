@@ -3,7 +3,8 @@
    Shelf.astro: one band on a Work page (2026-09-26). The Social page's
    layout, shared: on the left "01 · label", the title, one line and a link
    (sticky on wide screens); on the right, whatever the slot holds (posts,
-   project covers). Styles: .shelf in src/styles/shelves.css.
+   project covers). An optional "info" slot adds to the left column (the v5
+   post picker, 2026-12-09). Styles: .shelf in src/styles/shelves.css.
    ========================================================================= */
 import { href } from '../../lib/url';
 import '../../styles/shelves.css';
@@ -50,6 +51,7 @@ import Arrow from './Arrow.astro';
         </a>
       )
     }
+    <slot name="info" />
   </div>
   <slot />
 </section>

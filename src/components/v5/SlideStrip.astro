@@ -1,0 +1,113 @@
+---
+/* SlideStrip: a carousel "unrolled", every slide joined edge to edge in one
+   row the width of the shelf, so the seamless design (the background and the
+   panels carry on from slide to slide) reads at a glance (Jayson, 2026-12-09).
+   Round 6: it sits under the phone and drives it. Drag it (or swipe it) and
+   the phone's carousel follows; click a slide to show it; the phone's own
+   arrows and swipe still work (scripts/v5-stage.ts).
+   Round 7 ("show how I designed the seamless carousels"): while the strip
+   leads, the phone scrolls freely with it, no snapping, so the seams between
+   slides show mid-swipe; a frame on the strip marks exactly what the phone
+   shows. A "Drag me" hint fades once it is used. A visual
+   copy of the carousel in the phone, which keyboard and screen reader users
+   use instead, so it is hidden from them. */
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+
+interface Props {
+  entry: CollectionEntry<'social'>;
+  id: string;
+  hidden?: boolean;
+}
+const { entry, id, hidden = false } = Astro.props;
+const { data } = entry;
+const slides = 'slides' in data ? data.slides.filter((s) => s.image && !s.video).map((s) => s.image!) : [];
+---
+
+{
+  slides.length > 1 && (
+    <div class="v5-strip" data-v5-strip={id} aria-hidden="true" hidden={hidden}>
+      <div class="v5-strip__track" data-v5-strip-track style={`--n: ${slides.length}; --r: ${slides[0]!.width / slides[0]!.height}`}>
+        {slides.map((img) => (
+          <Image src={img} alt="" widths={[240, 360, 480]} sizes="14rem" loading="lazy" draggable="false" />
+        ))}
+        <span class="v5-strip__frame" />
+      </div>
+      <span class="v5-strip__hint">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        Drag me
+      </span>
+    </div>
+  )
+}
+
+<style>
+  .v5-strip {
+    position: relative;
+  }
+  .v5-strip__track {
+    position: relative;
+    display: flex;
+    overflow-x: auto;
+    border-radius: var(--v5-radius);
+    scrollbar-width: none;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .v5-strip__track::-webkit-scrollbar {
+    display: none;
+  }
+  .v5-strip__track:active {
+    cursor: grabbing;
+  }
+  .v5-strip img {
+    flex: none;
+    display: block;
+    /* At least 1.5x the shelf in all, so even a 4-slide carousel can be dragged. */
+    inline-size: max(calc(clamp(10rem, 20vw, 15rem) * var(--r)), calc(150% / var(--n)));
+    block-size: auto;
+    -webkit-user-drag: none;
+  }
+  /* What the phone shows right now: one slide wide, moved by v5-stage.ts. */
+  .v5-strip__frame {
+    position: absolute;
+    inset: 0 auto 0 0;
+    inline-size: var(--frame-w, 0);
+    translate: var(--frame-x, 0) 0;
+    border: 3px solid #fff;
+    border-radius: 0.6rem;
+    box-shadow: 0 0 0 1px rgb(21 21 21 / 0.35), 0 0 0 100vmax rgb(21 21 21 / 0.28);
+    pointer-events: none;
+  }
+  .v5-strip__hint {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    background: rgb(21 21 21 / 0.85);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  .v5-strip__hint svg {
+    inline-size: 1.1rem;
+    block-size: 1.1rem;
+  }
+  .v5-strip.is-used .v5-strip__hint {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .v5-strip__hint {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,606 @@
+---
+/* StatCards: a post's analytics redrawn as live cards (Jayson, 2026-12-09,
+   round 10: "recreate those as how they look and animate them"). Same
+   layout and the same numbers as the app's own screen (TikTok Studio's
+   counts row, its traffic source bars; Meta Business Suite's views and
+   retention charts, curves traced from the screenshots), but real text: sharp at any size,
+   readable on a phone, read out by screen readers. scripts/v5-stage.ts
+   plays them each time they come into view: numbers count up, bars grow.
+   Without JS or with reduced motion they simply show the final numbers. */
+import type { CollectionEntry } from 'astro:content';
+import { BRAND_ICONS } from '../../lib/brand-icons';
+
+interface Props {
+  cards: NonNullable<CollectionEntry<'roles'>['data']['posts'][number]['cards']>;
+}
+const { cards } = Astro.props;
+/* Simple filled glyphs in the app's grey, drawn here (not the app's own icon files). */
+const ICON: Record<string, string> = {
+  views: 'M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z',
+  likes: 'M12 20.5s-8-4.9-8-11A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5c0 6.1-8 11-8 11z',
+  comments: 'M4 11.5C4 7.4 7.6 4 12 4s8 3.4 8 7.5S16.4 19 12 19a8.7 8.7 0 0 1-3-.5L4.5 20l1.2-3.6A7.2 7.2 0 0 1 4 11.5z',
+  shares: 'M13 5v3.5C7.5 9.3 5 13 4 18c2.3-3 5-4.4 9-4.4V17l7-6-7-6z',
+  saves: 'M7 3.5h10a1 1 0 0 1 1 1V21l-6-4-6 4V4.5a1 1 0 0 1 1-1z',
+};
+/* A value counts up when it is one number with an optional unit ("2.5K", "16.53s", "855");
+   anything else ("11h:52m:20s") stays as written. */
+const count = (v: string) => {
+  const m = v.match(/^([\d,]*\.?\d+)([^\d]*)$/);
+  return m ? { 'data-to': m[1]!.replace(/,/g, ''), 'data-suffix': m[2] || undefined } : {};
+};
+/* "**more views**" in a note is bold, as in the app. */
+const bold = (t: string) => t.split(/\*\*(.+?)\*\*/).map((p, i) => (i % 2 ? `<strong>${p}</strong>` : p)).join('');
+const path = (pts: [number, number][], xMax: number, yMax: number) =>
+  pts.map(([x, y], i) => `${i ? 'L' : 'M'}${((x / xMax) * 100).toFixed(2)} ${(100 - (y / yMax) * 100).toFixed(2)}`).join(' ');
+const TREND = 'M22 7l-8.5 8.5-5-5L2 17M16 7h6v6';
+---
+
+<div class="v5-sc" data-v5-sc>
+  {
+    cards.map((c) => {
+      if (c.type === 'counts')
+        return (
+          <ul class="v5-sc-card v5-sc-counts">
+            {c.items.map((it) => (
+              <li class="v5-sc-count">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={ICON[it.icon]} fill="currentColor" /></svg>
+                <span class="v5-sc-count__value" {...count(it.value)}>{it.value}</span>
+                <span class="v5-sc-count__label">{it.label}</span>
+              </li>
+            ))}
+          </ul>
+        );
+      if (c.type === 'bars')
+        return (
+          <div class="v5-sc-card v5-sc-bars">
+            <p class="v5-sc-bars__title">{c.title}</p>
+            <ul>
+              {c.items.map((it) => (
+                <li class="v5-sc-bar" style={`--p: ${it.value / 100}`}>
+                  <span class="v5-sc-bar__label">{it.label}</span>
+                  <span class="v5-sc-bar__value" data-to={String(it.value)} data-suffix="%">{it.value}%</span>
+                  <span class="v5-sc-bar__track" aria-hidden="true"><span class="v5-sc-bar__fill" /></span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      if (c.type === 'tiles')
+        return (
+          <div class={`v5-sc-card v5-sc-tiles v5-sc--${c.app}`}>
+            {c.title && <p class="v5-sc-title">{c.title}</p>}
+            <dl class="v5-sc-tiles__row" style={`--n: ${c.items.length}`}>
+              {c.items.map((it) => (
+                <div class="v5-sc-tile">
+                  <dt>{it.label}</dt>
+                  <dd {...count(it.value)}>{it.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        );
+      if (c.type === 'split')
+        return (
+          <div class="v5-sc-card v5-sc-split v5-sc--meta">
+            <p class="v5-sc-big">
+              <span class="v5-sc-big__label">{c.label}</span>
+              <span class="v5-sc-big__value" {...count(c.value)}>{c.value}</span>
+            </p>
+            <ul class="v5-sc-split__list">
+              {c.items.map((it) => (
+                <li>
+                  <span class={`v5-sc-split__icon v5-sc-split__icon--${it.icon}`} aria-hidden="true" set:html={BRAND_ICONS[it.icon]} />
+                  <span>
+                    <span {...count(it.value)}>{it.value}</span> {it.text}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      if (c.type === 'stat')
+        return (
+          <div class="v5-sc-card v5-sc-stat v5-sc--meta">
+            <p class="v5-sc-note">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={TREND} /></svg>
+              <span set:html={bold(c.note)} />
+            </p>
+            {c.label && (
+              <p class="v5-sc-big">
+                <span class="v5-sc-big__label">{c.label}</span>
+                <span class="v5-sc-big__value" {...count(c.value!)}>{c.value}</span>
+              </p>
+            )}
+          </div>
+        );
+      return (
+        <figure class={`v5-sc-card v5-sc-line v5-sc--${c.app}`}>
+          {c.title && <p class="v5-sc-title">{c.title}</p>}
+          {c.note && (
+            <p class={c.title ? 'v5-sc-sub' : 'v5-sc-note'}>
+              {!c.title && <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={TREND} /></svg>}
+              <span set:html={bold(c.note)} />
+            </p>
+          )}
+          {c.label && (
+            <p class="v5-sc-big">
+              <span class="v5-sc-big__label">{c.label}</span>
+              <span class="v5-sc-big__value" {...count(c.value!)}>{c.value}</span>
+            </p>
+          )}
+          <div class="v5-sc-chart" aria-hidden="true">
+            <div class="v5-sc-plot">
+              {c.ticks.map((t) => (
+                <span class="v5-sc-tick" style={`--y: ${(t.at / c.yMax) * 100}%`}>
+                  <span>{t.label}</span>
+                </span>
+              ))}
+              <svg class="v5-sc-plot__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                {c.series.map((se) => (
+                  <>
+                    {c.app === 'tiktok' && <path class="v5-sc-area" d={`${path(se.points, c.xMax, c.yMax)} L100 100 L0 100 Z`} />}
+                    <path class={`v5-sc-path v5-sc-path--${se.tone}`} d={path(se.points, c.xMax, c.yMax)} />
+                  </>
+                ))}
+              </svg>
+              {c.mark && <span class="v5-sc-guide" style={`--x: ${(c.mark.x / c.xMax) * 100}%`} />}
+              {c.mark && (
+                <span class="v5-sc-mark" style={`--x: ${(c.mark.x / c.xMax) * 100}%; --y: ${(c.mark.y / c.yMax) * 100}%`}>
+                  <span class="v5-sc-mark__tip">
+                    <span>{c.mark.label}</span>
+                    <strong>{c.mark.value}</strong>
+                  </span>
+                </span>
+              )}
+            </div>
+            <div class="v5-sc-x">
+              {c.x.map((t) => (
+                <span style={`--x: ${(t.at / c.xMax) * 100}%`} class={t.at === 0 ? 'is-start' : t.at === c.xMax ? 'is-end' : undefined}>{t.label}</span>
+              ))}
+            </div>
+            {c.legend && (
+              <ul class="v5-sc-legend">
+                {c.series.map((se) => (
+                  <li class={`v5-sc-legend--${se.tone}`}>{se.label}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <figcaption class="v5-sc-count__label">{c.alt}</figcaption>
+        </figure>
+      );
+    })
+  }
+</div>
+
+<style>
+  .v5-sc {
+    display: grid;
+    gap: 0.9rem;
+    margin-block: 0.75rem 0.25rem;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; /* an app screen, not the page's type */
+  }
+  .v5-sc-card {
+    margin: 0;
+    min-inline-size: 0;
+    padding: 1.1rem 1.4rem;
+    border-radius: calc(var(--v5-radius) * 0.6);
+    background: #fff;
+    color: #161823;
+    box-shadow: 0 0 0 1px rgb(22 24 35 / 0.08), 0 14px 32px -24px rgb(22 24 35 / 0.4);
+    list-style: none;
+  }
+  .v5-sc-counts {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    inline-size: min(100%, 26rem);
+    gap: 0.5rem;
+  }
+  .v5-sc-count {
+    display: grid;
+    justify-items: center;
+    gap: 0.2rem;
+    color: rgb(22 24 35 / 0.45);
+  }
+  .v5-sc-count svg {
+    inline-size: 1.35rem;
+    block-size: 1.35rem;
+  }
+  .v5-sc-count__value {
+    color: rgb(22 24 35 / 0.7);
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .v5-sc-count__label {
+    position: absolute;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+  }
+  .v5-sc-bars__title {
+    margin: 0 0 1rem;
+    padding-block-end: 0.9rem;
+    border-block-end: 1px solid rgb(22 24 35 / 0.1);
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  .v5-sc-bars ul {
+    display: grid;
+    gap: 1.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .v5-sc-bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+  }
+  .v5-sc-bar__value {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .v5-sc-bar__track {
+    grid-column: 1 / -1;
+    block-size: 0.6rem;
+    border-radius: 99px;
+    background: rgb(22 24 35 / 0.06);
+    overflow: hidden;
+  }
+  .v5-sc-bar__fill {
+    display: block;
+    block-size: 100%;
+    inline-size: calc(var(--p) * 100%);
+    border-radius: inherit;
+    background: #0075db;
+    transform-origin: left;
+  }
+  /* Meta Business Suite look: left aligned, light figures, its own blues. */
+  .v5-sc--meta {
+    color: #1c2b33;
+  }
+  .v5-sc-title {
+    margin: 0 0 0.9rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  .v5-sc-sub {
+    margin: -0.5rem 0 1rem;
+    color: rgb(28 43 51 / 0.65);
+    font-size: 0.85rem;
+  }
+  .v5-sc-note {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+    font-size: 0.95rem;
+  }
+  .v5-sc-stat .v5-sc-note:last-child {
+    margin: 0;
+  }
+  .v5-sc-note svg {
+    flex: none;
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+    fill: none;
+    stroke: #007a55;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .v5-sc-note strong,
+  .v5-sc-sub strong {
+    color: #1c2b33;
+    font-weight: 700;
+  }
+  .v5-sc-big {
+    display: grid;
+    gap: 0.2rem;
+    margin: 0 0 0.25rem;
+  }
+  .v5-sc-big__label {
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  .v5-sc-big__value {
+    font-size: 2.6rem;
+    font-weight: 300;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Tiles: TikTok Studio's stat tabs (centred, the first one selected) or Meta's figure row. */
+  .v5-sc-tiles {
+    padding: 0;
+    overflow: hidden;
+  }
+  .v5-sc-tiles .v5-sc-title {
+    padding: 1.1rem 1.4rem 0;
+  }
+  .v5-sc-tiles__row {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    inline-size: calc(var(--n) * 12rem);
+    max-inline-size: 100%;
+    margin: 0;
+  }
+  .v5-sc--tiktok.v5-sc-tiles {
+    inline-size: fit-content;
+    max-inline-size: 100%;
+  }
+  .v5-sc-tile {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1rem 1.2rem;
+    text-align: center;
+  }
+  .v5-sc-tile dt {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .v5-sc-tile dd {
+    margin: 0;
+    font-size: 1.55rem;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 36rem) {
+    .v5-sc-tile {
+      padding: 0.9rem 0.4rem;
+    }
+    .v5-sc-tile dt {
+      font-size: 0.72rem;
+    }
+    .v5-sc-tile dd,
+    .v5-sc--meta .v5-sc-tile dd {
+      font-size: 1.05rem;
+    }
+  }
+  .v5-sc--tiktok .v5-sc-tile + .v5-sc-tile {
+    border-inline-start: 1px solid rgb(22 24 35 / 0.08);
+  }
+  .v5-sc--tiktok .v5-sc-tile:first-child {
+    box-shadow: inset 0 3px 0 #0075db;
+  }
+  .v5-sc--tiktok .v5-sc-tile:first-child dd {
+    color: #0075db;
+  }
+  .v5-sc--meta .v5-sc-tiles__row {
+    inline-size: 100%;
+    padding: 0 0 1.1rem;
+  }
+  .v5-sc--meta .v5-sc-tile {
+    padding-block: 0;
+    text-align: start;
+  }
+  .v5-sc--meta .v5-sc-tile dd {
+    font-size: 1.9rem;
+    font-weight: 300;
+  }
+  /* Split: total views, then each app's share. */
+  .v5-sc-split {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+  }
+  .v5-sc-split .v5-sc-big {
+    padding-inline-end: 2rem;
+    border-inline-end: 1px solid rgb(28 43 51 / 0.12);
+  }
+  .v5-sc-split__list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    color: rgb(28 43 51 / 0.7);
+    list-style: none;
+  }
+  .v5-sc-split__list li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .v5-sc-split__icon {
+    display: inline-flex;
+    inline-size: 1.15rem;
+  }
+  .v5-sc-split__icon :global(svg) {
+    inline-size: 100%;
+    block-size: auto;
+    fill: currentColor;
+  }
+  .v5-sc-split__icon--tiktok {
+    color: #000;
+  }
+  .v5-sc-split__icon--facebook {
+    color: #0866ff;
+  }
+  .v5-sc-split__icon--instagram {
+    color: #e1306c;
+  }
+  /* Line charts: the curve is SVG, the axis labels are text. */
+  .v5-sc-chart {
+    margin-block-start: 1rem;
+  }
+  .v5-sc--meta .v5-sc-chart {
+    padding-inline-start: 2.6rem;
+  }
+  .v5-sc--tiktok .v5-sc-chart {
+    padding-inline-end: 2.8rem;
+  }
+  .v5-sc-plot {
+    position: relative;
+    block-size: clamp(8rem, 22vw, 12rem);
+  }
+  .v5-sc--tiktok .v5-sc-plot {
+    block-size: 5.5rem;
+  }
+  .v5-sc-tick {
+    position: absolute;
+    inset-inline: 0;
+    bottom: var(--y);
+    border-block-start: 1px solid rgb(22 24 35 / 0.1);
+  }
+  .v5-sc--tiktok .v5-sc-tick {
+    border-block-start-style: dashed;
+  }
+  .v5-sc-tick span {
+    position: absolute;
+    translate: 0 -50%;
+    color: rgb(28 43 51 / 0.7);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .v5-sc--meta .v5-sc-tick span {
+    right: calc(100% + 0.6rem);
+  }
+  .v5-sc--tiktok .v5-sc-tick span {
+    left: calc(100% + 0.4rem);
+    color: rgb(22 24 35 / 0.35);
+    font-weight: 600;
+  }
+  .v5-sc-plot__svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+  .v5-sc-path {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .v5-sc-path--blue {
+    stroke: #8fd3f8;
+  }
+  .v5-sc--tiktok .v5-sc-path--blue {
+    stroke: #3d9cf0;
+    stroke-width: 1.5;
+  }
+  .v5-sc-path--grey {
+    stroke: #d6d9de;
+  }
+  .v5-sc-area {
+    fill: rgb(61 156 240 / 0.1);
+  }
+  .v5-sc-mark {
+    position: absolute;
+    left: var(--x);
+    bottom: var(--y);
+    inline-size: 0.6rem;
+    block-size: 0.6rem;
+    translate: -50% 50%;
+    border: 1.5px solid #3d9cf0;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .v5-sc-guide {
+    position: absolute;
+    left: var(--x);
+    top: 0;
+    bottom: 0;
+    border-inline-start: 1px dashed rgb(22 24 35 / 0.35);
+  }
+  .v5-sc-mark__tip {
+    position: absolute;
+    left: 1rem;
+    top: -0.6rem;
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgb(22 24 35 / 0.15);
+    color: rgb(22 24 35 / 0.45);
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  .v5-sc-mark__tip strong {
+    color: #161823;
+  }
+  .v5-sc-x {
+    position: relative;
+    block-size: 1.2rem;
+    margin-block-start: 0.6rem;
+    color: rgb(28 43 51 / 0.7);
+    font-size: 0.8rem;
+  }
+  .v5-sc-x span {
+    position: absolute;
+    left: var(--x);
+    translate: -50% 0;
+    white-space: nowrap;
+  }
+  .v5-sc--tiktok .v5-sc-x span.is-start {
+    translate: 0 0;
+  }
+  .v5-sc-x span.is-end {
+    translate: -100% 0;
+  }
+  .v5-sc-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 2rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    color: rgb(28 43 51 / 0.75);
+    font-size: 0.85rem;
+    list-style: none;
+  }
+  .v5-sc-legend li::before {
+    content: '';
+    display: inline-block;
+    inline-size: 1.1rem;
+    block-size: 3px;
+    margin-inline-end: 0.5rem;
+    vertical-align: middle;
+    border-radius: 2px;
+    background: #8fd3f8;
+  }
+  .v5-sc-legend li.v5-sc-legend--grey::before {
+    background: #d6d9de;
+  }
+  /* Armed: curves draw left to right, the mark pops in after. */
+  .v5-sc:global(.is-armed) .v5-sc-plot__svg {
+    clip-path: inset(-10% 100% -10% 0);
+  }
+  .v5-sc:global(.is-armed.is-played) .v5-sc-plot__svg {
+    clip-path: inset(-10% 0 -10% 0);
+    transition: clip-path 1.6s cubic-bezier(0.45, 0, 0.2, 1) 0.3s;
+  }
+  .v5-sc:global(.is-armed) .v5-sc-mark,
+  .v5-sc:global(.is-armed) .v5-sc-guide {
+    opacity: 0;
+  }
+  .v5-sc:global(.is-armed.is-played) .v5-sc-mark,
+  .v5-sc:global(.is-armed.is-played) .v5-sc-guide {
+    opacity: 1;
+    transition: opacity 0.4s ease 0.9s;
+  }
+  /* Armed by v5-stage.ts (motion allowed): bars wait at zero, then grow. */
+  .v5-sc:global(.is-armed) .v5-sc-bar__fill {
+    transform: scaleX(0);
+  }
+  .v5-sc:global(.is-armed.is-played) .v5-sc-bar__fill {
+    transform: scaleX(1);
+    transition: transform 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+  }
+  .v5-sc:global(.is-armed) .v5-sc-card {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  .v5-sc:global(.is-armed.is-played) .v5-sc-card {
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity 0.6s ease, translate 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .v5-sc:global(.is-armed.is-played) .v5-sc-card + .v5-sc-card {
+    transition-delay: 0.15s;
+  }
+</style>

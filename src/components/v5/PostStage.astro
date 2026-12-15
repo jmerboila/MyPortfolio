@@ -1,0 +1,264 @@
+---
+/* PostStage: "My selected work" as one phone (Jayson, 2026-12-09, round 5:
+   "1 phone showing dynamic posts, viewers choose on a grid like view on the
+   side"). The phone is drawn in code, not a photo mockup template, so no
+   template licence or "Mockup" tag applies.
+   - Phone: every post sits in it as a slot; one shows at a time. A post
+     keeps its own ratio, centred on the black screen, never cropped. No
+     caption on the phone (Jayson, 2026-12-10: "remove the captions on the
+     phone"); the showcase uses the proper title, never the caption.
+   - Round 6 (Jayson, 2026-12-09): the phone at real phone size (about
+     392 px wide upright, never taller than the screen).
+   - Picker: PostPicker.astro, under the shelf heading (round 8), so the
+     phone has the whole column and sits centred, upright or sideways.
+   - Under the phone: a carousel's slides joined in one row the shelf's
+     width, which drags the phone's carousel (SlideStrip).
+   - Then the details: the post type (round 8), proper title, numbers, one plain line on what they
+     prove, the analytics screenshots (cut to the part that proves the line;
+     round 10: no zoom; the Kinetic pilot redraws them as live cards,
+     StatCards), then the source. A post with no numbers yet
+     shows only its title (round 7: 8 tiles, 4 of them still to check).
+   scripts/v5-stage.ts fades posts in and out and turns the phone sideways
+   for 16:9 (upright for 9:16 and 3:4). Without JS the first post shows. */
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import CleanPost from './CleanPost.astro';
+import SlideStrip from './SlideStrip.astro';
+import StatCards from './StatCards.astro';
+import { cover, slotId } from './stage-items';
+
+interface Props {
+  posts: {
+    entry: CollectionEntry<'social'>;
+    result?: string;
+    stat?: string;
+    note?: string;
+    source?: string;
+    read?: Date;
+    strip?: boolean;
+    shots?: { src: ImageMetadata; alt: string }[];
+    kind: string;
+    cards?: Parameters<typeof StatCards>[0]['cards'];
+  }[];
+  read?: string;
+}
+const { posts, read } = Astro.props;
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
+const items = posts.map((p) => {
+  const img = cover(p.entry.data);
+  return {
+    ...p,
+    id: slotId(p.entry),
+    title: p.entry.data.title,
+    img,
+    shape: img.width > img.height ? 'landscape' : 'portrait',
+  };
+});
+const first = items[0]!;
+---
+
+<div class="v5-stage" data-v5-stage data-sp-feed>
+  <div class="v5-stage__grid">
+    <div class="v5-stage__view">
+      <div class={`v5-phone v5-phone--${first.shape}`} data-v5-phone>
+        <div class="v5-phone__screen">
+          {
+            items.map((p, i) => (
+              <div class="v5-stage__slot" data-v5-slot={p.id} data-shape={p.shape} hidden={i > 0}>
+                <CleanPost entry={p.entry} />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="v5-stage__strips">
+      {items.filter((p) => p.strip !== false).map((p) => <SlideStrip entry={p.entry} id={p.id} hidden={p.id !== first.id} />)}
+    </div>
+
+    <div class="v5-stage__details" aria-live="polite">
+      {
+        items.map((p, i) => (
+          <div class="v5-detail" data-v5-detail={p.id} hidden={i > 0}>
+            <p class="v5-detail__kind">{p.kind}</p>
+            <h3 class="v5-detail__title">{p.title}</h3>
+            {p.result && (
+              <p class="v5-result">
+                <strong>{p.result}</strong>
+                {p.stat && <span>{p.stat}</span>}
+              </p>
+            )}
+            {p.note && <p class="v5-detail__note">{p.note}</p>}
+            {p.cards && p.cards.length > 0 ? (
+              <StatCards cards={p.cards} />
+            ) : (
+              p.shots && p.shots.length > 0 && (
+                <figure class="v5-shots">
+                  {p.shots.map((shot) => (
+                    <Image class="v5-shot" src={shot.src} alt={shot.alt} loading="lazy" style={`--w: ${shot.src.width}px`} />
+                  ))}
+                </figure>
+              )
+            )}
+            {p.source && <p class="v5-result__source">Source: {p.read || read ? `${p.source}, read ${p.read ? fmt(p.read) : read}` : p.source}</p>}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .v5-stage__grid {
+    display: grid;
+    gap: 1.75rem;
+    grid-template-areas: 'view' 'strip' 'details';
+  }
+  /* As tall as the phone; v5-stage.ts eases its height when the phone turns. */
+  .v5-stage__view {
+    grid-area: view;
+    display: grid;
+    place-items: center;
+  }
+  .v5-stage__strips {
+    grid-area: strip;
+  }
+  .v5-stage__strips:not(:has(.v5-strip:not([hidden]))) {
+    display: none;
+  }
+  /* Upright and sideways are the same frame turned 90 degrees (1 : 2.1),
+     so the turn lands exactly on the other shape. */
+  .v5-phone {
+    position: relative;
+    border-radius: 2.6rem;
+    background: #151515;
+    box-shadow:
+      inset 0 0 0 1.5px #2e2e2e,
+      0 2px 4px rgb(21 21 21 / 0.12),
+      0 40px 70px -36px rgb(21 21 21 / 0.55);
+  }
+  /* Real phone size upright (24.5rem, about 392 px), never taller than the screen. */
+  .v5-phone--portrait {
+    inline-size: min(100%, 24.5rem, calc((100svh - 6rem) / 2.1));
+    aspect-ratio: 1 / 2.1;
+  }
+  .v5-phone--landscape {
+    inline-size: 100%;
+    aspect-ratio: 2.1 / 1;
+  }
+  .v5-phone__screen {
+    position: absolute;
+    inset: 0.55rem;
+    overflow: hidden;
+    border-radius: 2.1rem;
+    background: #000;
+  }
+  /* The camera pill. */
+  .v5-phone__screen::after {
+    content: '';
+    position: absolute;
+    z-index: 3;
+    border-radius: 999px;
+    background: #000;
+    pointer-events: none;
+  }
+  .v5-phone--portrait .v5-phone__screen::after {
+    inset: 0.7rem auto auto 50%;
+    translate: -50% 0;
+    inline-size: 30%;
+    block-size: 1.35rem;
+  }
+  .v5-phone--landscape .v5-phone__screen::after {
+    inset: 50% auto auto 0.7rem;
+    translate: 0 -50%;
+    inline-size: 1.35rem;
+    block-size: 30%;
+  }
+  .v5-stage__slot {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+  /* The post fills the screen's width (upright posts) or height (sideways), at its own ratio. */
+  .v5-stage__slot :global(.v5-clip) {
+    border-radius: 0;
+    box-shadow: none;
+    background: #000;
+  }
+  .v5-stage__slot[data-shape='portrait'] :global(.v5-clip) {
+    inline-size: 100%;
+  }
+  .v5-stage__slot[data-shape='landscape'] :global(.v5-clip) {
+    block-size: 100%;
+    max-inline-size: 100%;
+  }
+
+  /* Details under the phone. */
+  .v5-stage__details {
+    grid-area: details;
+  }
+  .v5-detail {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .v5-detail__kind {
+    margin: 0 0 0.3rem;
+    color: var(--v5-accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .v5-detail__title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .v5-result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 1.5rem;
+    margin: 0;
+  }
+  .v5-result strong {
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .v5-result span {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  .v5-detail__note {
+    margin: 0;
+    max-inline-size: 40ch;
+    font-size: 1.1rem;
+    line-height: 1.4;
+  }
+  .v5-result__source {
+    margin: 0;
+    color: var(--v5-muted);
+    font-size: 0.85rem;
+  }
+  /* Screenshots at their own size (never stretched), side by side when they fit. */
+  .v5-shots {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1rem;
+    margin: 0.75rem 0 0.25rem;
+  }
+  .v5-shots :global(.v5-shot) {
+    display: block;
+    inline-size: min(100%, var(--w));
+    block-size: auto;
+    border-radius: calc(var(--v5-radius) * 0.6);
+    box-shadow: 0 0 0 1px rgb(21 21 21 / 0.08), 0 12px 30px -20px rgb(21 21 21 / 0.35);
+  }
+</style>

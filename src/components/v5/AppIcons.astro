@@ -1,0 +1,163 @@
+---
+/* AppIcons: the "Tools I use" row as real app icons only, no visible names
+   (Jayson, 2026-12-09, his call on Adobe's icon guidelines). Sources, all
+   copied from the apps installed on his PC on 2026-12-09:
+   - After Effects, Premiere Pro: Adobe's own product SVGs, from
+     C:\Program Files\Adobe\Adobe After Effects 2026\Support Files\UXP\plugins\com.adobe.ccx.start\images\products
+     (product-rune-AEFT-25.6.svg, product-rune-PPRO.svg), shown unchanged.
+   - CapCut: the mark from %LOCALAPPDATA%\CapCut\Apps\9.9.0.4252\Resources\logo_cc.png,
+     recoloured white (its black ink becomes the alpha; the file is black on a white square) to sit on black like its app icon.
+   - DaVinci Resolve (2026-12-10): the app icon from Resolve.exe 21.2.0.6 on his PC, resized to 176 px.
+   - TikTok Studio (2026-12-10): its Google Play listing icon (com.ss.android.tt.creator), 512 px, resized to 176.
+   - Meta Business Suite (2026-12-10): the launcher icon from the installed app (com.facebook.pages.app
+     579.0.0.47.107, BlueStacks Pie64), resized to 176 px.
+   - Swapped 2026-12-10 for the versions Jayson picked: CapCut (white tile), Canva (the full "Canva" word),
+     Buffer (the green layers), Metricool (white tile) and Meta Business Suite (white tile) are each app's
+     Google Play listing icon (512 px, resized to 176). The older CapCut mark, round Canva and black-tile
+     Metricool notes below are history.
+   - DJI: simple-icons mark (CC0) on a black app tile.
+   - Metricool (2026-12-09): the logo its web app shows (static.metricool.com/resources/img/mtr-logo-128x128.svg,
+     white mark, read while he was signed in), on a black tile like DJI and Buffer.
+   - Instagram Edits (2026-12-09): the 512 px launcher icon (res/3vo.png) from the Edits app
+     (com.instagram.basel 455.0.0.51.72) installed in his BlueStacks Pie64, resized to 176 px.
+   - Canva (2026-12-09): the official round app icon from the installed Canva
+     desktop app (%LOCALAPPDATA%\Programs\Canva\resources\app.asar, the 500 px
+     PNG in dist/renderer/desktop_chrome_v2/images/), resized to 176 px, unchanged
+     otherwise (simple-icons dropped Canva).
+   - Photoshop (2026-12-09): the 256 px app icon inside Photoshop.exe (Photoshop 2026),
+     extracted with PrivateExtractIcons, trimmed and resized to 176 px.
+   - Illustrator (2026-12-09): Adobe's product SVG product-rune-ILST.svg from the same
+     After Effects folder; shown as an <img> because its <style> classes would leak if inlined.
+   - InDesign (2026-12-10): Adobe's product SVG product-rune-IDSN.svg from the same After Effects folder, as an <img>.
+   - VS Code (2026-12-10): the app icon from Code.exe 1.149.0 on his PC (%LOCALAPPDATA%\Programs\Microsoft VS Code), trimmed, 176 px.
+   - HTML5, CSS, JavaScript, Astro, GitHub, Google Analytics, Search Console, Tag Manager (2026-12-10): simple-icons
+     marks (CC0) on the black tile, like DJI and Buffer; not the apps' own icons (web tools ship none to copy).
+   - Adobe Creative Cloud (2026-12-10): the app icon from Creative Cloud.exe 6.11.0.479 on his PC
+     (C:\Program Files\Adobe\Adobe Creative Cloud\ACC), trimmed, 176 px.
+   - Figma (2026-12-10): the app icon from Figma.exe 126.13.5 on his PC (%LOCALAPPDATA%\Figma\app-126.13.5), trimmed, 176 px.
+   Names stay for screen readers. Not links. */
+import { BRAND_ICONS, type BrandIconName } from '../../lib/brand-icons';
+import aeRaw from '../../assets/apps/after-effects.svg?raw';
+import prRaw from '../../assets/apps/premiere.svg?raw';
+import capcutIcon from '../../assets/apps/capcut.png?url';
+import bufferIcon from '../../assets/apps/buffer.png?url';
+import metricoolIcon from '../../assets/apps/metricool.png?url';
+import canvaIcon from '../../assets/apps/canva.png?url';
+import psIcon from '../../assets/apps/photoshop.png?url';
+import resolveIcon from '../../assets/apps/davinci-resolve.png?url';
+import ttStudioIcon from '../../assets/apps/tiktok-studio.png?url';
+import mbsIcon from '../../assets/apps/meta-business-suite.png?url';
+import editsIcon from '../../assets/apps/edits.png?url';
+import aiIcon from '../../assets/apps/illustrator.svg?url';
+import idIcon from '../../assets/apps/indesign.svg?url';
+import vscodeIcon from '../../assets/apps/vscode.png?url';
+import ccIcon from '../../assets/apps/creative-cloud.png?url';
+import figmaIcon from '../../assets/apps/figma.png?url';
+
+type App = 'capcut' | 'edits' | 'canva' | 'photoshop' | 'illustrator' | 'after-effects' | 'premiere' | 'davinci-resolve' | 'buffer' | 'metricool' | 'tiktok-studio' | 'meta-business-suite' | 'dji' | 'indesign' | 'vscode' | 'html5' | 'css' | 'javascript' | 'astro' | 'github' | 'google-analytics' | 'search-console' | 'tag-manager' | 'creative-cloud' | 'figma';
+interface Props {
+  apps: { name: string; icon: App }[];
+}
+const { apps } = Astro.props;
+/* Inline the Adobe SVGs without their XML prolog, ids or fixed size (two inline copies would share ids). */
+const clean = (svg: string) =>
+  svg
+    .replace(/<\?xml[^>]*>/, '')
+    .replace(/\s(id|data-name)="[^"]*"/g, '')
+    .replace(/<svg([^>]*?)\swidth="\d+"\sheight="\d+"/, '<svg$1')
+    .replace('<svg', '<svg aria-hidden="true" focusable="false"');
+const ADOBE: Partial<Record<App, string>> = { 'after-effects': clean(aeRaw), premiere: clean(prRaw) };
+const IMG: Partial<Record<App, string>> = { capcut: capcutIcon, buffer: bufferIcon, metricool: metricoolIcon, edits: editsIcon, canva: canvaIcon, photoshop: psIcon, illustrator: aiIcon, indesign: idIcon, vscode: vscodeIcon, 'davinci-resolve': resolveIcon, 'tiktok-studio': ttStudioIcon, 'meta-business-suite': mbsIcon, 'creative-cloud': ccIcon, figma: figmaIcon };
+---
+
+<ul class="v5-apps">
+  {
+    apps.map((a) => (
+      <li class={`v5-app v5-app--${a.icon}`} data-tip={a.name}>
+        {ADOBE[a.icon] ? (
+          <span class="v5-app__tile v5-app__tile--adobe" set:html={ADOBE[a.icon]} />
+        ) : IMG[a.icon] ? (
+          <img class="v5-app__tile v5-app__tile--img" src={IMG[a.icon]} alt="" width="44" height="44" />
+        ) : (
+          <span class="v5-app__tile" aria-hidden="true" set:html={BRAND_ICONS[a.icon as BrandIconName]} />
+        )}
+        <span class="visually-hidden">{a.name}</span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .v5-apps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Hover tooltip with the tool's name (hero only, the one place this row shows; Jayson, 2026-12-09).
+     The visually-hidden name stays for screen readers; the tip is decoration. */
+  .v5-app {
+    position: relative;
+  }
+  .v5-app::after {
+    content: attr(data-tip);
+    position: absolute;
+    inset-block-end: calc(100% + 0.5rem);
+    inset-inline-start: 50%;
+    translate: -50% 0.25rem;
+    padding: 0.3rem 0.55rem;
+    border-radius: 0.4rem;
+    background: #151515;
+    color: #fff;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.18s ease, translate 0.18s ease;
+    z-index: 2;
+  }
+  .v5-app:hover::after {
+    opacity: 1;
+    translate: -50% 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .v5-app::after {
+      transition: none;
+    }
+  }
+  .v5-app__tile {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    /* Adobe's own corner: rx 41.97 on a 234 tile. */
+    border-radius: 18%;
+    background: #000;
+    color: #fff;
+    overflow: hidden;
+    box-shadow:
+      0 1px 2px rgb(21 21 21 / 0.12),
+      0 8px 18px -8px rgb(21 21 21 / 0.4);
+  }
+  .v5-app__tile :global(svg) {
+    inline-size: 50%;
+    block-size: 50%;
+  }
+  .v5-app__tile--adobe {
+    background: none;
+  }
+  .v5-app__tile--img {
+    background: none;
+    object-fit: contain;
+  }
+  .v5-app__tile--adobe :global(svg) {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .v5-app--dji .v5-app__tile :global(svg) {
+    inline-size: 64%;
+  }
+</style>

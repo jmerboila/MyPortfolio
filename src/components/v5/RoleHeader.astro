@@ -1,0 +1,104 @@
+---
+/* RoleHeader: the top of a role page, designed as a poster (Jayson,
+   2026-12-09, round 3). The role title as postings word it, one word per
+   line, sized so its longest word fills the width (Inter Tight: "Coordinator"
+   is 4.88x its font size wide, measured 2026-12-09); his accounts (HeroMarks)
+   sit in the open space beside the short words, with the kit he makes it with
+   under them as real app icons (AppIcons). No promise line, no Email button, no links, no post (his calls).
+   The mesh head is home-only; no name line; nothing that goes stale. */
+import AppIcons from './AppIcons.astro';
+import HeroMarks from './HeroMarks.astro';
+
+interface Props {
+  title: string;
+  accounts?: { icon: 'tiktok' | 'instagram' | 'facebook'; handle: string }[];
+  kit?: { name: string; icon: 'capcut' | 'edits' | 'canva' | 'photoshop' | 'illustrator' | 'after-effects' | 'premiere' | 'davinci-resolve' | 'buffer' | 'metricool' | 'tiktok-studio' | 'meta-business-suite' | 'dji' | 'indesign' | 'vscode' | 'html5' | 'css' | 'javascript' | 'astro' | 'github' | 'google-analytics' | 'search-console' | 'tag-manager' | 'creative-cloud' | 'figma' }[];
+}
+const { title, accounts = [], kit = [] } = Astro.props;
+const words = title.split(' ');
+/* The side column covers the first two lines and starts at 60% of the width, so it can sit on
+   the title only when those lines are short (a word of 6 letters ends near 55%). "Content
+   Creator" and the other two-word titles ran under it (2026-12-10), so they stack instead.
+   shortcut: letter count stands in for measured width; measure if the font changes. */
+const overlay = words.length >= 3 && words.slice(0, 2).every((w) => w.length <= 6);
+---
+
+<header class="v5-hero">
+  <div class:list={['v5-wrap v5-poster', { 'v5-poster--overlay': overlay }]}>
+    <h1 class="v5-poster__title" data-v5-split>
+      {words.map((w, i) => <span class="v5-poster__word">{w}{i < words.length - 1 ? ' ' : ''}</span>)}
+    </h1>
+    <div class="v5-poster__side">
+      {accounts.length > 0 && <HeroMarks accounts={accounts} />}
+      {
+        kit.length > 0 && (
+          <div class="v5-poster__kit" data-v5-fade>
+            <p class="v5-poster__kitlabel">Tools I use</p>
+            <AppIcons apps={kit} />
+          </div>
+        )
+      }
+    </div>
+  </div>
+</header>
+
+<style>
+  .v5-hero {
+    padding-block: clamp(3rem, 8vw, 6rem) clamp(2.5rem, 6vw, 5rem);
+  }
+  .v5-poster {
+    container-type: inline-size;
+    display: grid;
+    gap: 2.5rem;
+  }
+  .v5-poster__title {
+    /* "Coordinator" fills the width; a small margin for the fallback font. */
+    font-size: 20.4cqi;
+    font-weight: 600;
+    line-height: 0.86;
+    letter-spacing: -0.045em;
+    margin: 0;
+  }
+  .v5-poster__word {
+    display: block;
+    white-space: nowrap;
+  }
+  /* Wide screens: the accounts take the open space right of "Social" and
+     "Media" ("Media" ends at 52% of the width). From 72rem only: below that the
+     side column runs into "Coordinator" (measured 2026-12-09), so narrower screens stack. */
+  @media (min-width: 72rem) {
+    .v5-poster--overlay {
+      grid-template-areas: 'poster';
+    }
+    .v5-poster--overlay .v5-poster__title,
+    .v5-poster--overlay .v5-poster__side {
+      grid-area: poster;
+    }
+    .v5-poster--overlay .v5-poster__side {
+      justify-self: end;
+      align-self: start;
+      inline-size: 40%;
+      margin-top: 1.5cqi;
+    }
+    /* All tool icons in one row of the 40% column, so they stay clear of "Coordinator". */
+    .v5-poster--overlay .v5-poster__kit :global(.v5-apps) {
+      flex-wrap: nowrap;
+      gap: 0.4rem;
+    }
+    .v5-poster--overlay .v5-poster__kit :global(.v5-app__tile) {
+      inline-size: min(2.75rem, calc((40cqi - 11 * 0.4rem) / 12));
+      block-size: min(2.75rem, calc((40cqi - 11 * 0.4rem) / 12));
+    }
+  }
+  .v5-poster__kit {
+    margin-top: 1.25rem;
+  }
+  .v5-poster__kitlabel {
+    margin: 0 0 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--v5-muted);
+  }
+</style>

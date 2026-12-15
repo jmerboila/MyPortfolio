@@ -1,0 +1,157 @@
+/* ============================================================================
+   roll-arrow.css: the contact heading's per-word roll and the site's one link
+   arrow, shared by v3/v4 (imported from v3.css) and v5 (V5Layout).
+   Moved out of v3.css unchanged on 2026-12-09 so v5 reuses them.
+   ========================================================================= */
+/* ==========================================================================
+   CONTACT ROLL (Contact.astro) — hover split-letter roll on the one link.
+   ----------------------------------------------------------------------------
+   Each character is its own clipped window (.v3-roll__char) around a sliding
+   pair (.v3-roll__inner): the real glyph on top, a second copy — painted via
+   ::after so no character is duplicated in the accessible name — parked just
+   below. Hovering slides the pair up by its own height plus the gap, so the
+   real glyph exits the top as the accent copy arrives at the bottom, both in
+   one continuous translate.
+
+   THE GAP MATTERS. .v3-roll__char's padding (protecting descenders and the
+   italic accent's overhang from .v3-word-style clipping) already reserves
+   some space below the line box. Parking the ::after copy at exactly 100%
+   would sit inside that reserved space and peek out at rest. Pushing it to
+   100% + 0.3em clears the padding, and translating the same extra distance
+   keeps the arrival exactly aligned with the resting position. */
+.v3-roll {
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.v3-roll__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Round 7: the roll is PER WORD — only the word under the cursor rolls
+   (keyboard focus on the link still rolls them all, since a keyboard can't
+   point at one word). The arriving copy lands in a random font and colour:
+   v3-motion.ts's rollRandom() sets --roll-font/-style/-weight/-color on the
+   word as the pointer enters; without JS it falls back to the purple accent
+   in the word's own font.
+
+   Clipped vertically only (overflow-y: clip): a random font's glyph can be
+   wider than the original's window, and a sideways clip would slice it. The
+   copy is centred under the original so any extra width spills evenly. */
+.v3-roll__char {
+  display: inline-block;
+  overflow-x: visible;
+  overflow-y: clip;
+  padding: 0.08em 0.06em 0.22em;
+  margin: -0.08em -0.06em -0.22em;
+}
+
+.v3-roll__inner {
+  display: inline-block;
+  position: relative;
+  /* --j is the letter's index WITHIN its word, so every word's roll starts
+     at once instead of waiting behind the words before it. */
+  transition: translate var(--dur-slow) var(--ease-out-expo) calc(var(--j, 0) * 22ms);
+}
+
+.v3-roll__inner::after {
+  content: attr(data-char);
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 0.3em);
+  translate: -50% 0;
+  white-space: nowrap;
+  font-family: var(--roll-font, inherit);
+  font-style: var(--roll-style, inherit);
+  font-weight: var(--roll-weight, inherit);
+  color: var(--roll-color, var(--accent));
+}
+
+.v3-roll__word:hover .v3-roll__inner,
+.v3-roll:focus-visible .v3-roll__inner {
+  translate: 0 calc(-100% - 0.3em);
+}
+
+/* The random-colour set, one hue family per slot, tuned per theme. Every
+   value passes AA on its own ground (checked 2026-09-23): paper — purple
+   6.03, magenta 6.11, teal 5.06, orange 5.11, blue 6.20; night — purple
+   7.43, magenta 8.17, teal 13.29, orange 11.66, blue 10.90. */
+.v3 {
+  --roll-c1: #5a3fe0;
+  --roll-c2: #b0156e;
+  --roll-c3: #0f766e;
+  --roll-c4: #b8410c;
+  --roll-c5: #1d4ed8;
+}
+@media (prefers-color-scheme: dark) {
+  :root.v3:not([data-theme='light']) {
+    --roll-c1: #a98dff;
+    --roll-c2: #ff7ab8;
+    --roll-c3: #5eead4;
+    --roll-c4: #fdba74;
+    --roll-c5: #93c5fd;
+  }
+}
+:root.v3[data-theme='dark'] {
+  --roll-c1: #a98dff;
+  --roll-c2: #ff7ab8;
+  --roll-c3: #5eead4;
+  --roll-c4: #fdba74;
+  --roll-c5: #93c5fd;
+}
+
+/* The link arrow (Arrow.astro): two copies in one clipped box. On hover the
+   first flies out top-right while the second flies in from bottom-left;
+   reads as "go", never loops. Round 6 made it for the contact heading;
+   2026-09-28 it became every link's arrow (his call, for consistency), so
+   the hover rules key off any link, not only .v3-roll. Lives here, not in
+   Arrow.astro, because Icon.astro's set:html SVGs carry no scope attribute. */
+.v3-arrow {
+  display: inline-grid;
+  vertical-align: -0.02em;
+  inline-size: 0.72em;
+  block-size: 0.72em;
+  overflow: clip;
+  color: var(--accent);
+}
+
+.v3-arrow .v3-icon {
+  grid-area: 1 / 1;
+  inline-size: 100%;
+  block-size: 100%;
+  stroke-width: 2.25;
+  transition: translate var(--dur-slow) var(--ease-out-expo);
+}
+
+.v3-arrow__b {
+  translate: -110% 110%;
+}
+
+a:hover .v3-arrow__a,
+a:focus-visible .v3-arrow__a {
+  translate: 110% -110%;
+}
+
+a:hover .v3-arrow__b,
+a:focus-visible .v3-arrow__b {
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v3-arrow .v3-icon {
+    transition: none;
+  }
+  .v3-roll__inner {
+    transition: none;
+  }
+  .v3-roll__word:hover .v3-roll__inner,
+  .v3-roll:focus-visible .v3-roll__inner {
+    translate: none;
+  }
+  .v3-roll:hover,
+  .v3-roll:focus-visible {
+    text-decoration: underline;
+  }
+}

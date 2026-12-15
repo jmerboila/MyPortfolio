@@ -1,0 +1,199 @@
+---
+/* WorkStage: "My selected work" as the pieces where they live (Jayson, 2026-12-11, graphic page: "this
+   should not be a phone. A mock up of something maybe?"). One large frame shows the picked case: a
+   licence-checked photo mockup (Mockups-Design.com, tagged "Mockup" on the image and in the caption), or
+   its real files side by side on paper. Under it: the case type, title, brief, his role (from the case),
+   the result, and a link to the full case. It replaces "Best work for this role".
+   The picker is PostPicker under the shelf heading; scripts/v5-stage.ts swaps the slots (every slot is
+   one shape, so the frame never turns). Without JS the first piece shows. */
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Arrow from '../v3/Arrow.astro';
+import { href } from '../../lib/url';
+import { projectPath, v5Path } from '../../lib/work-path';
+
+interface Props {
+  items: {
+    entry: CollectionEntry<'work'>;
+    images: { src: ImageMetadata; alt: string }[];
+    mockup: boolean;
+    caption: string;
+    brief: string;
+    result: string;
+  }[];
+}
+const { items } = Astro.props;
+---
+
+<div class="v5-stage v5-works" data-v5-stage>
+  <div class="v5-works__view">
+    <div class="v5-works__frame" data-v5-phone>
+      {
+        items.map((p, i) => (
+          <figure class:list={['v5-works__slot', p.mockup ? 'is-mockup' : 'is-files']} data-v5-slot={p.entry.id} data-shape="landscape" hidden={i > 0}>
+            <div class="v5-works__media">
+              {p.images.map((img) => (
+                <Image class="v5-works__img" src={img.src} alt={img.alt} widths={[640, 1000, 1600]} sizes="(min-width: 64rem) 46rem, 92vw" loading={i === 0 ? 'eager' : 'lazy'} />
+              ))}
+            </div>
+            {p.mockup && <span class="v5-works__tag" aria-hidden="true">Mockup</span>}
+            <figcaption class="v5-works__caption">{p.caption}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+  <div class="v5-works__details" aria-live="polite">
+    {
+      items.map((p, i) => (
+        <div class="v5-detail" data-v5-detail={p.entry.id} hidden={i > 0}>
+          <p class="v5-detail__kind">{p.entry.data.category}</p>
+          <h3 class="v5-detail__title">{p.entry.data.title}</h3>
+          <dl class="v5-works__facts">
+            <div><dt>Brief</dt><dd>{p.brief}</dd></div>
+            {p.entry.data.role && <div><dt>My role</dt><dd>{p.entry.data.role}</dd></div>}
+            <div><dt>Result</dt><dd>{p.result}</dd></div>
+          </dl>
+          <a class="v5-works__case" href={href(v5Path(projectPath(p.entry)))}>
+            See the full case <Arrow />
+          </a>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .v5-works {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .v5-works__frame {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--v5-radius);
+    overflow: hidden;
+    background: var(--v5-card);
+    box-shadow:
+      0 1px 0 rgb(21 21 21 / 0.04),
+      0 30px 60px -36px rgb(21 21 21 / 0.45);
+  }
+  .v5-works__slot {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+  .v5-works__slot[hidden] {
+    display: none;
+  }
+  .v5-works__media {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4%;
+  }
+  /* A mockup fills the frame; real files sit whole, side by side, on paper. */
+  .is-mockup .v5-works__media :global(.v5-works__img) {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .is-files .v5-works__media {
+    padding: 7% 6%;
+  }
+  .is-files .v5-works__media :global(.v5-works__img) {
+    min-inline-size: 0;
+    max-block-size: 100%;
+    inline-size: auto;
+    block-size: auto;
+    max-inline-size: 100%;
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 14px 30px -18px rgb(21 21 21 / 0.45);
+  }
+  .is-files .v5-works__media:has(> :nth-child(2)) :global(.v5-works__img) {
+    max-inline-size: 48%;
+  }
+  .v5-works__tag {
+    position: absolute;
+    inset-block-start: 0.85rem;
+    inset-inline-start: 0.85rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.88);
+    color: #151515;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .v5-works__caption {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    padding: 2rem 1rem 0.8rem;
+    background: linear-gradient(transparent, rgb(12 12 12 / 0.6));
+    color: #fff;
+    font-size: 0.9rem;
+    line-height: 1.35;
+  }
+  .is-files .v5-works__caption {
+    padding-block-start: 0.6rem;
+    background: none;
+    color: var(--v5-muted);
+  }
+  .v5-detail {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .v5-detail__kind {
+    margin: 0 0 0.3rem;
+    color: var(--v5-accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .v5-detail__title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .v5-works__facts {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0.3rem 0 0;
+  }
+  .v5-works__facts div {
+    display: grid;
+    gap: 0.1rem;
+  }
+  .v5-works__facts dt {
+    color: var(--v5-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .v5-works__facts dd {
+    margin: 0;
+    max-inline-size: 52ch;
+    font-size: 1.05rem;
+    line-height: 1.45;
+  }
+  .v5-works__case {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block-start: 0.4rem;
+    color: var(--v5-accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .v5-works__case:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

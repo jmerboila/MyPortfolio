@@ -1,0 +1,48 @@
+---
+/* ============================================================================
+   V5Layout.astro: the v5 shell (2026-12-09). Role pages first; case pages,
+   home and /work/ move here in the rollout. Same SeoHead and GTM as v4;
+   the look is src/styles/v5/base.css. Spec:
+   docs/superpowers/specs/2026-12-08-v5-design.md.
+   ========================================================================= */
+import type { Props as SeoProps } from '../components/SeoHead.astro';
+import SeoHead from '../components/SeoHead.astro';
+import GoogleTagManager from '../components/GoogleTagManager.astro';
+import V5Footer from '../components/v5/V5Footer.astro';
+import CopyGuard from '../components/CopyGuard.astro';
+import { SEO } from '../config/site';
+
+import '@fontsource-variable/inter-tight/wght.css';
+/* Serif: the contact heading only (Jayson, 2026-12-09: one font elsewhere). */
+import '@fontsource/instrument-serif/400-italic.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/roll-arrow.css';
+import '../styles/v5/base.css';
+
+type Props = SeoProps;
+const seo = Astro.props;
+---
+
+<!doctype html>
+<html lang={SEO.lang} class="v5" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SeoHead {...seo} />
+    <meta name="theme-color" content="#f5f3ee" />
+  </head>
+
+  <body id="top">
+    <CopyGuard />
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <V5Footer />
+    <script>
+      import '../scripts/video';
+    </script>
+    <GoogleTagManager />
+  </body>
+</html>

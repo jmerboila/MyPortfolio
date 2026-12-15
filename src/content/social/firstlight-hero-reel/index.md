@@ -1,7 +1,7 @@
 ---
 # First Light hero Reel, scheduled for Instagram Mon 2026-11-02 2 PM (Meta Business Suite),
-# Facebook 9 AM, TikTok 8 PM. Source: C:\dev\Hyperlapse\first-light\renders\first-light_ae_modern.mp4,
-# web copy re-encoded to 720x1280 (2026-11-02). Music: "Essence" by Fran-Ruiz (Pixabay Content
+# Facebook 9 AM, TikTok 8 PM. Source: C:\dev\Hyperlapse\first-light\renders\first-light_ae_upload.mp4 (same frames as _ae_modern),
+# web copy re-encoded to 1080x1920 CRF 27 (2026-12-11; was 720x1280). Music: "Essence" by Fran-Ruiz (Pixabay Content
 # License, no Content ID label when checked 2026-10-31). Caption shortened to the hook and one line.
 type: instagram-reel
 title: "First Light: text behind the bridges"

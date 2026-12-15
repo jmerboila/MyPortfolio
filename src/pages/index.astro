@@ -1,129 +1,69 @@
 ---
-/* ============================================================================
-   The homepage, v4: the White Room (live at / since the v4 swap; v3 is in git history).
-   Ported 2026-11-17 from the hand-built preview in C:\dev\White Room Scene
-   (portfolio.html). The copy now comes from the real config and components
-   (lifecycle.ts, stage-proof.ts, StoryLoop, StageProof, Contact), so it can
-   no longer drift from the live site.
-   Spec: docs/superpowers/specs/2026-11-17-v4-rebuild-design.md
-   ========================================================================= */
-import { Image } from 'astro:assets';
-import meshPortrait from '../assets/jayson-mesh-portrait.webp';
-import { PERSON } from '../config/site';
-import { STAGES } from '../config/lifecycle';
-import { STAGE_PROOF } from '../config/stage-proof';
-import StoryLoop from '../components/v3/StoryLoop.astro';
-import StageProof from '../components/v3/StageProof.astro';
-import Contact from '../components/v3/Contact.astro';
+/* The home (v5, Jayson; live since 2026-12-14): blank paper, the mesh head fades in at the centre and settles,
+   his name word by word, then the work wheel (components/v5/WorkWheel.astro), then contact and footer in dark.
+   The Roles doors are off the home for now (his call, to revisit). Old ?for= links from applications land on
+   the matching role page once it is live (a static host cannot redirect on a query). */
+import { getCollection } from 'astro:content';
+import { rolePath } from '../lib/work-path';
+import V5Layout from '../layouts/V5Layout.astro';
+import WorkWheel from '../components/v5/WorkWheel.astro';
+import { showItems } from '../lib/showcase';
+import ContactBand from '../components/v5/ContactBand.astro';
+import HomeHero from '../components/v5/HomeHero.astro';
 
-import V4Layout from '../layouts/V4Layout.astro';
-
-const words = PERSON.name.split(' ');
-const INTRO_LINES = [
-  { key: 'social', line: 'I find what stops the scroll, then plan the right post for each platform and learn from every result.' },
-  { key: 'content', line: 'I shoot, edit and shape short videos and posts that people stop for.' },
-  { key: 'marketing', line: 'I turn a goal into a plan, the plan into content, and the results into a smarter next move.' },
-  { key: 'design', line: 'I design posts, posters and brand pieces that look sharp and say one thing clearly.' },
-  { key: 'web', line: 'I build fast websites that people, search engines and AI answers all understand.' },
-];
+const items = await showItems();
+/* v4 keys and aliases (src/config, 2026-11-17) to the v5 role pages. */
+const ALIAS = { social: 'social', smm: 'social', content: 'content', creator: 'content', video: 'content', marketing: 'marketing', design: 'graphic', graphic: 'graphic', web: 'web', ux: 'web', seo: 'seo', motion: 'motion' };
+/* Each key to its role page path under /as/ (the title slug, e.g. graphic-designer). */
+const slugs = Object.fromEntries((await getCollection('roles', ({ data }) => !data.draft)).map((r) => [r.id, rolePath(r.data.title).slice(4, -1)]));
+const FOR = Object.fromEntries(Object.entries(ALIAS).filter(([, id]) => slugs[id]).map(([k, id]) => [k, slugs[id]]));
 ---
 
-<V4Layout pageType="ProfilePage" ogType="profile" stops={STAGES} startId="top" railHome railLabel="Project stages">
-      <section class="panel" id="top">
-        <div class="hero-root pf-hero">
-          <svg class="v3-hero__defs" aria-hidden="true" focusable="false" width="0" height="0">
-            <filter id="v3-hero-outline" color-interpolation-filters="sRGB">
-              <feMorphology in="SourceAlpha" operator="erode" radius="1.25" result="core"></feMorphology>
-              <feComposite in="SourceGraphic" in2="core" operator="out"></feComposite>
-            </filter>
-          </svg>
-          <div class="v3-hero__namewrap">
-            <h1 class="v3-hero__title" aria-label={PERSON.name}>{words.map((w) => <span class="v3-hero__word" aria-hidden="true">{w}</span>)}</h1>
-            <div class="v3-hero__head">
-              <Image class="v3-hero__head-img" src={meshPortrait} widths={[480, 726]} sizes="(min-width: 64rem) 30rem, 70vw" loading="eager" fetchpriority="high"
-                alt="Jayson's head rendered as a grey 3D polygon mesh, a fine wireframe traced over his face beneath swept-back hair." />
-            </div>
-            <div class="v3-hero__title v3-hero__title--outline" aria-hidden="true">{words.map((w) => <span class="v3-hero__word">{w}</span>)}</div>
-            <p class="v3-hero__role">Social media, design and digital marketing in Toronto.</p>
-            <p class="v3-hero__line v3-type" data-endings='["look good.","get found.","grow online."]'>
-              <span class="v3-type__full">I help businesses look good, get found and grow online.</span>
-              <span class="v3-type__anim" aria-hidden="true">
-                <span class="v3-type__sizer">I help businesses <em class="v3-type__ending">grow online.</em></span>
-                <span class="v3-type__live">I help businesses <em class="v3-type__ending" data-type-text>look good.</em><span class="v3-type__caret"></span></span>
-              </span>
-            </p>
-          </div>
-        </div>
-      </section>
+<V5Layout pageType="ProfilePage" ogType="profile">
+  <script is:inline define:vars={{ FOR }}>
+    const key = new URLSearchParams(location.search).get('for');
+    if (key && FOR[key.toLowerCase()]) location.replace(`${location.pathname.replace(/\/$/, '')}/as/${FOR[key.toLowerCase()]}/`);
+  </script>
 
-      <section class="panel" id="about" aria-labelledby="brief-title">
-        <div class="sec brief">
-          <h2 id="brief-title">Hi, I'm Jayson.</h2>
-          {/* one line per kind of role Jayson applies for (JobHunt 2026 tracker, 2026-11-17). They take turns;
-              a link with ?for=social|content|marketing|design|web (sent with an application) shows just that one. */}
-          <p class="brief__lines">
-            {INTRO_LINES.map(({ key, line }, i) => <span class:list={['brief__line', { 'is-on': i === 0 }]} data-for={key}>{line}</span>)}
-          </p>
-          <p class="brief__tail">Every project shows the brief, the build and the lessons.</p>
-        </div>
-      </section>
+  <HomeHero intro />
+  <WorkWheel items={items} ideas={[1, 2, 3, 4, 5]} />
 
-      <section class="panel" id="story" aria-labelledby="v3-story-title">
-        <header class="v3-story__head">
-          <div class="v3-story__map">
-            <div class="v3-story__title">
-              <h2 id="v3-story-title">How a project runs</h2>
-              <p>Seven steps, from the first chat to real results.</p>
-            </div>
-            <StoryLoop />
-          </div>
-        </header>
-      </section>
+  <div class="home-screen">
+    <ContactBand ask="Got something epic in mind?" answer="Let's build it." title="Hiring" role="home" />
+  </div>
 
-      {STAGES.map(({ id, n, label, headline, body, gets }) => {
-        const proof = STAGE_PROOF[id];
-        const head = (
-          <div class="stage__head"><span class="stage__n" aria-hidden="true">{n}</span><span class="stage__label" id={`${id}-label`}>{label}</span></div>
-        );
-        const text = (
-          <Fragment>
-            <h3 id={`${id}-title`} class="stage__title">{headline}</h3>
-            <p class="stage__body">{body}</p>
-            <hr class="stage__rule" />
-            <p class="stage__gets"><span>You get</span> {gets}</p>
-          </Fragment>
-        );
-        return (
-          <section class="panel" id={id} aria-labelledby={`${id}-label ${id}-title`}>
-            {proof ? (
-              <div class="sec stage stage--proof">
-                <div class="stage__text">{head}{text}</div>
-                <div class="stage__proof"><StageProof proof={proof} /></div>
-              </div>
-            ) : (
-              <div class="sec stage">{head}<div class="stage__text">{text}</div></div>
-            )}
-          </section>
-        );
-      })}
+  <script>
+    import('../scripts/v5-motion');
+    import('../scripts/home-wheel');
+  </script>
+</V5Layout>
 
-      {/* Contact renders its own <section id="contact">, so this panel is a plain wrapper */}
-      <div class="panel">
-        <div class="sec contact"><Contact /></div>
-      </div>
-</V4Layout>
-
-<script>
-  // the intro line: the role a ?for= link names (kept for the visit), otherwise each in turn; reduced motion keeps the first
-  const lines = [...document.querySelectorAll<HTMLElement>('.brief__line')];
-  const ALIAS: Record<string, string> = { smm: 'social', video: 'content', creator: 'content', graphic: 'design', seo: 'web', ux: 'web' };
-  let want = new URLSearchParams(location.search).get('for')?.toLowerCase() ?? '';
-  try { if (want) sessionStorage.setItem('intro-for', want); else want = sessionStorage.getItem('intro-for') ?? ''; } catch {}
-  const pick = lines.findIndex((l) => l.dataset.for === (ALIAS[want] ?? want));
-  const show = (k: number) => lines.forEach((l, i) => l.classList.toggle('is-on', i === k));
-  if (pick >= 0) { show(pick); lines[0].parentElement!.classList.add('is-fixed'); }
-  else if (lines.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let k = 0;
-    setInterval(() => { if (!document.hidden) show((k = (k + 1) % lines.length)); }, 4500);
+<style>
+  /* Each section on its own screen (Jayson, 2026-12-11): contact fills the screen, centred.
+     After the wheel, contact and footer go dark (Jayson, 2026-12-11): a dark band, not a dark mode. */
+  .home-screen,
+  :global(html:has(.home-screen) .v5-footer) {
+    --v5-ink: #f5f3ee;
+    --v5-muted: #a9a59d;
+    --v5-line: rgb(245 243 238 / 0.16);
+    background: #121212;
+    color: var(--v5-ink);
   }
-</script>
+  .home-screen {
+    display: grid;
+    align-content: center;
+    min-block-size: 100svh;
+  }
+  /* Lighter accents for the dark ground (the light ones fall under 4.5:1 there). */
+  .home-screen :global(.v5-contact) {
+    --accent: #8b98ff;
+    --roll-c1: #b3a4ff;
+    --roll-c2: #ff8cc6;
+    --roll-c3: #5fd4c4;
+    --roll-c4: #ffa56b;
+    --roll-c5: #8fb0ff;
+  }
+  :global(html:has(.home-screen) .v5-footer) {
+    border-top: 0;
+  }
+</style>

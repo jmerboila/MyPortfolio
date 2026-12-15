@@ -62,7 +62,8 @@ export default defineConfig({
       /* Case studies and the homepage are the pages worth surfacing. The
          filter keeps utility routes and redirect pages out of the index. */
       /* /caswells/ is unlisted: sent with an application, never surfaced. */
-      filter: (page) => !page.includes('/404') && !page.includes('/caswells/') && !REDIRECT_URLS.has(page),
+      /* /v5/ is the v5 pilot (2026-12-09): noindex until the swap. */
+      filter: (page) => !page.includes('/404') && !page.includes('/caswells/') && !page.includes('/v5/') && !REDIRECT_URLS.has(page),
     }),
   ],
 

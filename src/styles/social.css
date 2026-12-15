@@ -1108,3 +1108,25 @@ button.sp-rail__item:focus-visible {
     transition: none;
   }
 }
+
+/* -- TikTok photo mode (v5, 2026-12-09) ------------------------------------ */
+.sp-vert > .sp-tt__photos {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  background: #000000;
+}
+
+.sp-tt__photos .sp-carousel__slide > img {
+  object-fit: contain;
+}
+
+/* The overlay sits above the photos; let swipes and the arrows through. */
+.sp-tt__photos .sp-carousel__nav {
+  z-index: 3;
+}
+
+.sp-tt__photos .sp-carousel__count {
+  z-index: 3;
+  inset-block-start: 3.25rem;
+}

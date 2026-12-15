@@ -1,0 +1,126 @@
+---
+/* PostPicker: the previews that choose the post in PostStage's phone
+   (Jayson, 2026-12-09, round 8: "put the thumbnails under my selected work
+   div" so the phone takes the whole column). Previews only; the proper title
+   shows on hover or focus and is always the button's name. Each tile carries
+   the post's #post-<id> anchor, so the "What I achieved" links land on it.
+   scripts/v5-stage.ts finds these buttons in the same shelf as the stage.
+   2026-12-11: takes plain items, so WorkStage (the graphic page's mockups) uses it too. */
+import { Image } from 'astro:assets';
+
+interface Props {
+  items: { id: string; title: string; img: ImageMetadata }[];
+  label?: string;
+}
+const { items, label = 'Choose a post to show in the phone' } = Astro.props;
+---
+
+<ul class="v5-picker" aria-label={label}>
+  {
+    items.map((p, i) => (
+      <li>
+        <button type="button" class="v5-pick" id={`post-${p.id}`} data-v5-pick={p.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+          <Image class="v5-pick__img" src={p.img} alt="" widths={[160, 240]} sizes="9rem" loading="lazy" />
+          <span class="v5-pick__title">{p.title}</span>
+        </button>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  /* One sideways row on narrow screens; two across under the heading on wide ones. */
+  .v5-picker {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 6.5rem;
+    gap: 0.9rem;
+    margin: 1.25rem 0 0;
+    /* room for the chosen tile's ring, which overflow would clip */
+    padding: 0.35rem 0.35rem 0.5rem;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .v5-pick {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--v5-radius) * 0.75);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+  }
+  .v5-pick:hover,
+  .v5-pick:focus-visible,
+  .v5-pick[aria-pressed='true'] {
+    opacity: 1;
+  }
+  .v5-pick :global(.v5-pick__img) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: inherit;
+    outline: 2px solid transparent;
+    outline-offset: 3px;
+    transition: outline-color 0.3s ease;
+  }
+  .v5-pick[aria-pressed='true'] :global(.v5-pick__img) {
+    outline-color: var(--v5-accent);
+  }
+  .v5-pick:focus-visible {
+    outline: 2px solid var(--v5-accent);
+    outline-offset: 6px;
+  }
+  /* The name, only on hover or keyboard focus (it is always the button's name).
+     Round 9: the whole tile dims and blurs behind it, so it reads on any picture. */
+  .v5-pick__title {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 0.75rem;
+    border-radius: calc(var(--v5-radius) * 0.75);
+    background: rgb(12 12 12 / 0.62);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-wrap: balance;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .v5-pick:hover .v5-pick__title,
+  .v5-pick:focus-visible .v5-pick__title {
+    opacity: 1;
+  }
+
+  @media (min-width: 64rem) {
+    /* Heading + 8 tiles are taller than a laptop screen: a sticky column would hide the last row. */
+    :global(.shelf__info:has(.v5-picker)) {
+      position: static;
+    }
+    .v5-picker {
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-flow: row;
+      grid-auto-columns: auto;
+      overflow: visible;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .v5-pick,
+    .v5-pick :global(.v5-pick__img) {
+      transition: none;
+    }
+  }
+</style>

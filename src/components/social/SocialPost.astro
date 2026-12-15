@@ -35,7 +35,7 @@ function assertNever(x: never): never {
         <InstagramPost data={data} id={id} />
       ) : data.type === 'instagram-reel' ? (
         <InstagramReel data={data} id={id} />
-      ) : data.type === 'tiktok-video' ? (
+      ) : data.type === 'tiktok-video' || data.type === 'tiktok-photo' ? (
         <TikTokVideo data={data} id={id} />
       ) : (
         assertNever(data)

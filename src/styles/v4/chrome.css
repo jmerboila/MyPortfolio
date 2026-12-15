@@ -1,11 +1,6 @@
-/* v4 chrome shared by every v4 page (room galleries and reading pages): copy protection, the studio cove
+/* v4 chrome shared by every v4 page (room galleries and reading pages): the studio cove
    behind everything, the top menu and the footer. Split out of room.css on 2026-11-17. */
 :root { --hz: 70%; }   /* horizon; room.css and read.css tune it */
-/* Copy protection: a deterrent, not a lock (from the White Room preview). */
-  body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }   /* no select, no iOS long-press menu */
-  input, textarea, [contenteditable], a[href^="mailto:"], a[href^="tel:"] { -webkit-user-select: text; user-select: text; }
-  img, svg { -webkit-user-drag: none; }
-  @media print { body > * { display: none !important; } body::after { content: "© JM Design. All rights reserved."; display: block; padding: 2rem; font: 16px/1.4 system-ui, sans-serif; } }
 
   /* ---- room: a seamless white studio cove (one surface bending from wall into floor, so there is
      no seam), lit by a big softbox above and in front of the camera. It never moves. ---- */

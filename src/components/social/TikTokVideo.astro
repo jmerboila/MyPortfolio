@@ -10,6 +10,10 @@
    be an ambient loop with no pause control of its own — the thing
    src/scripts/motion.ts documents the site as having removed.
 
+   Photo mode (type tiktok-photo, 2026-12-09): the same chrome over a native
+   scroll-snap carousel (the Instagram one's markup, so social.ts drives it),
+   each image shown whole on black, the way TikTok letterboxes photos.
+
    Start new vertical-video platforms (YouTube Shorts, Facebook Reels) by
    copying this file; the rail and bottom block are the shared shape.
    ========================================================================= */
@@ -19,7 +23,7 @@ import SocialIcon from './SocialIcon.astro';
 import SocialVideo from './SocialVideo.astro';
 import { SOCIAL_ACCOUNTS, captionParts, compactCount } from '../../config/social';
 
-type Data = Extract<CollectionEntry<'social'>['data'], { type: 'tiktok-video' }>;
+type Data = Extract<CollectionEntry<'social'>['data'], { type: 'tiktok-video' | 'tiktok-photo' }>;
 
 interface Props {
   data: Data;
@@ -29,16 +33,56 @@ interface Props {
 const { data, id } = Astro.props;
 const account = SOCIAL_ACCOUNTS.tiktok;
 const { stats } = data;
+const slides = data.type === 'tiktok-photo' ? data.slides : null;
+const n = slides?.length ?? 0;
 ---
 
-<article class="sp-vert sp-tt" aria-label={`TikTok video: ${data.title}`}>
-  <SocialVideo
-    src={data.video.src}
-    poster={data.video.poster}
-    alt={data.video.alt}
-    label={data.title}
-    captions={data.video.captions}
-  >
+<article class="sp-vert sp-tt" aria-label={`TikTok ${slides ? 'photo post' : 'video'}: ${data.title}`}>
+  {
+    data.type === 'tiktok-video' ? (
+      <SocialVideo
+        src={data.video.src}
+        poster={data.video.poster}
+        alt={data.video.alt}
+        label={data.title}
+        captions={data.video.captions}
+      />
+    ) : (
+      <div class="sp-carousel sp-tt__photos" data-sp-carousel>
+        <div
+          class="sp-carousel__track"
+          data-sp-track
+          tabindex={n > 1 ? 0 : undefined}
+          aria-label={n > 1 ? `${data.title}, ${n} slides. Use arrow keys to move.` : undefined}
+        >
+          {slides!.map((slide, i) => (
+            <div
+              class="sp-carousel__slide"
+              aria-roledescription={n > 1 ? 'slide' : undefined}
+              aria-label={n > 1 ? `${i + 1} of ${n}` : undefined}
+              role={n > 1 ? 'group' : undefined}
+            >
+              {slide.image && (
+                <Image src={slide.image} alt={slide.alt} widths={[360, 540, 720]} sizes="(min-width: 44rem) 22rem, 100vw" loading="lazy" />
+              )}
+            </div>
+          ))}
+        </div>
+        {n > 1 && (
+          <>
+            <span class="sp-carousel__count" data-sp-count aria-hidden="true">1/{n}</span>
+            <button type="button" class="sp-carousel__nav sp-carousel__nav--prev" data-sp-prev aria-label="Previous slide" hidden>
+              <SocialIcon name="chevron-left" size={16} />
+            </button>
+            <button type="button" class="sp-carousel__nav sp-carousel__nav--next" data-sp-next aria-label="Next slide">
+              <SocialIcon name="chevron-right" size={16} />
+            </button>
+            <span class="visually-hidden" data-sp-live aria-live="polite" />
+          </>
+        )}
+      </div>
+    )
+  }
     <span class="sp-vert__scrim" aria-hidden="true"></span>
 
     <div class="sp-vert__top sp-tt__top" aria-hidden="true">
@@ -104,5 +148,4 @@ const { stats } = data;
         )
       }
     </div>
-  </SocialVideo>
 </article>

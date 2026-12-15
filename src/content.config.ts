@@ -584,11 +584,141 @@ const social = defineCollection({
       slidesPost.extend({ type: z.literal('instagram-post') }),
       videoPost.extend({ type: z.literal('instagram-reel') }),
       videoPost.extend({ type: z.literal('tiktok-video') }),
+      /* TikTok photo mode: images swiped inside the 9:16 frame (v5, 2026-12-09). */
+      slidesPost.extend({ type: z.literal('tiktok-photo') }),
     ]);
   },
 });
 
-export const collections = { work, social };
+/* v5 role front doors (2026-12-09): one YAML per role page /as/<role>/ (was /for/, renamed 2026-12-10).
+   Slugs are references, so a missing or misspelt project or post fails the build. */
+const roles = defineCollection({
+  loader: glob({ base: './src/content/roles', pattern: '*.yaml' }),
+  schema: ({ image }) =>
+    z.object({
+    slug: z.string(),
+    title: z.string(),
+    /* Draft roles show only under /v5/as/ (local preview); approved ones get /as/<role>/ (2026-12-14). */
+    draft: z.boolean().default(false),
+    promise: z.string(),
+    /* When the analytics were read (Jayson, 2026-12-09: show it). Shown on every source line: his
+       exception to the no-visible-dates rule, analytics reads only. */
+    statsRead: z.coerce.date().optional(),
+    requirements: z
+      .array(z.object({ figure: z.string(), text: z.string(), source: z.string(), post: z.string().optional() }))
+      .min(5)
+      .max(6),
+    /* The shelf lines under "What I achieved" and "How I work" (2026-12-10: per role; the defaults are the
+       social page's words, where every number is an organic post). */
+    achieved: z
+      .object({
+        idea: z.string(),
+        note: z.string().optional(),
+      })
+      .default({
+        idea: 'Real results from my own accounts, read in each app\'s analytics. Click one to see the post.',
+        note: 'All organic, no ad spend: posts I made to study how content grows on its own. Paid ad work for clients is not included.',
+      }),
+    howIdea: z.string().default('How I work, on every post.'),
+    /* Optional since 2026-12-09: the social page leads with posts that performed. */
+    projects: z.array(reference('work')).max(4).default([]),
+    /* "My selected work" as the pieces themselves, not the phone (Jayson, 2026-12-11, graphic page): each
+       case shown where it lives (a licence-checked mockup, tagged "Mockup") or as its real files side by
+       side, with the brief and the result; the role line comes from the case. Replaces "Best work". */
+    work: z
+      .array(
+        z.object({
+          project: reference('work'),
+          images: z.array(z.object({ src: image(), alt: z.string() })).min(1).max(2),
+          mockup: z.boolean().default(false),
+          caption: z.string(),
+          brief: z.string(),
+          result: z.string(),
+        }),
+      )
+      .max(6)
+      .default([]),
+    /* A post, and what it achieved: `result` the headline number, `stat` a
+       second number, `note` one plain line on what it proves, `source` the
+       native analytics it came from (2026-12-09: never Buffer, no medians). */
+    posts: z
+      .array(
+        z.object({
+          post: reference('social'),
+          /* When this post's numbers were read, if not on statsRead (2026-12-10). */
+          read: z.coerce.date().optional(),
+          /* The joined-slides drag strip; off for carousels that are not seamless (Jayson, 2026-12-10). */
+          strip: z.boolean().default(true),
+          result: z.string().optional(),
+          stat: z.string().optional(),
+          /* Shown above the title: the format and where it ran, e.g. "TikTok carousel". */
+          kind: z.string(),
+          note: z.string().optional(),
+          source: z.string().optional(),
+          /* Analytics screenshots shown under the post, before the source
+             (2026-12-09): no-follower copies, dates and third-party logos cropped off. */
+          shots: z.array(z.object({ src: image(), alt: z.string() })).default([]),
+          /* Round 10/11: each post's analytics redrawn as live cards (the numbers its screenshot shows;
+             chart curves traced from it). `app` picks the look: TikTok Studio or Meta Business Suite. */
+          cards: z
+            .array(
+              z.discriminatedUnion('type', [
+                z.object({
+                  type: z.literal('counts'),
+                  items: z.array(z.object({ icon: z.enum(['views', 'likes', 'comments', 'shares', 'saves']), label: z.string(), value: z.string() })),
+                }),
+                z.object({ type: z.literal('bars'), title: z.string(), items: z.array(z.object({ label: z.string(), value: z.number() })) }),
+                z.object({
+                  type: z.literal('tiles'),
+                  app: z.enum(['tiktok', 'meta']).default('tiktok'),
+                  title: z.string().optional(),
+                  items: z.array(z.object({ label: z.string(), value: z.string() })),
+                }),
+                z.object({
+                  type: z.literal('split'),
+                  label: z.string(),
+                  value: z.string(),
+                  items: z.array(z.object({ icon: z.enum(['tiktok', 'facebook', 'instagram']), value: z.string(), text: z.string() })),
+                }),
+                z.object({ type: z.literal('stat'), note: z.string(), label: z.string().optional(), value: z.string().optional() }),
+                z.object({
+                  type: z.literal('line'),
+                  app: z.enum(['tiktok', 'meta']).default('meta'),
+                  alt: z.string(),
+                  title: z.string().optional(),
+                  note: z.string().optional(),
+                  label: z.string().optional(),
+                  value: z.string().optional(),
+                  xMax: z.number(),
+                  yMax: z.number(),
+                  ticks: z.array(z.object({ at: z.number(), label: z.string() })),
+                  x: z.array(z.object({ at: z.number(), label: z.string() })),
+                  series: z.array(z.object({ label: z.string(), tone: z.enum(['blue', 'grey']), points: z.array(z.tuple([z.number(), z.number()])) })),
+                  mark: z.object({ x: z.number(), y: z.number(), label: z.string(), value: z.string() }).optional(),
+                  legend: z.boolean().default(true),
+                }),
+              ]),
+            )
+            .default([]),
+        }),
+      )
+      .default([]),
+    /* Hero (2026-12-09): platform logos set into the title, and the kit he
+       makes it with. Neither is a link (his call). */
+    platforms: z.array(z.object({ icon: z.enum(['tiktok', 'instagram', 'facebook']), handle: z.string() })).default([]),
+    tools: z
+      .array(z.object({ name: z.string(), icon: z.enum(['capcut', 'edits', 'canva', 'photoshop', 'illustrator', 'after-effects', 'premiere', 'davinci-resolve', 'buffer', 'metricool', 'tiktok-studio', 'meta-business-suite', 'dji', 'indesign', 'vscode', 'html5', 'css', 'javascript', 'astro', 'github', 'google-analytics', 'search-console', 'tag-manager', 'creative-cloud', 'figma']) }))
+      .default([]),
+    /* How I work: the process has a name, each step a one-word name (2026-12-09). */
+    process: z.string(),
+    how: z.array(z.object({ name: z.string(), text: z.string() })).min(4).max(10),
+    /* The closing heading, the v3 contact line tailored per role (Jayson, 2026-12-09):
+       `ask` in sans, `answer` in the serif italic with the arrow. */
+    contact: z.object({ ask: z.string(), answer: z.string() }),
+    }),
+});
+
+export const collections = { work, social, roles };
 
 /* ---------------------------------------------------------------------------
    Which case-study fields is an entry still missing?

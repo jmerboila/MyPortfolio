@@ -1,0 +1,144 @@
+/* ============================================================================
+   v5 look (2026-12-09): simple, minimal, premium. Warm paper, near-black ink,
+   the brand accent used sparingly, one font (Inter Tight); the serif appears
+   only in the contact heading (ContactBand.astro, his call). Native scroll;
+   calm GSAP motion (scripts/v5-motion.ts) is a progressive enhancement that
+   switches off under reduced motion.
+   Loaded after tokens.css/base.css/shelves.css, so it re-skins the shared
+   Shelf component without forking it.
+   ========================================================================= */
+
+@view-transition {
+  navigation: auto;
+}
+
+.v5 {
+  --v5-paper: #f5f3ee;
+  --v5-card: #ffffff;
+  --v5-ink: #151515;
+  --v5-muted: #55524c;
+  --v5-line: rgb(21 21 21 / 0.14);
+  --v5-accent: var(--accent, #5b3df5);
+  --v5-radius: 14px;
+  --v5-max: 76rem;
+  --v5-gutter: clamp(1.25rem, 4vw, 3rem);
+  --v5-sans: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
+
+  background: var(--v5-paper);
+  color: var(--v5-ink);
+  font-family: var(--v5-sans);
+  /* The shared Shelf reads these. */
+  --text: var(--v5-ink);
+  --text-muted: var(--v5-muted);
+  --border: var(--v5-line);
+}
+
+.v5 body {
+  background: var(--v5-paper);
+  color: var(--v5-ink);
+  margin: 0;
+}
+
+.v5-wrap {
+  max-width: var(--v5-max);
+  margin-inline: auto;
+  padding-inline: var(--v5-gutter);
+}
+
+.v5 :focus-visible {
+  outline: 3px solid var(--v5-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+  scroll-margin-block: 6rem;
+}
+
+/* Buttons: at least 44px tall, well over WCAG 2.5.8's 24px. */
+.v5 .v5-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 44px;
+  padding: 0.7em 1.3em;
+  border-radius: 999px;
+  background: var(--v5-ink);
+  color: var(--v5-paper);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.v5 .v5-btn:hover {
+  background: var(--v5-accent);
+}
+.v5 .v5-btn--ghost {
+  background: transparent;
+  color: var(--v5-ink);
+  box-shadow: inset 0 0 0 1.5px var(--v5-ink);
+}
+.v5 .v5-btn--ghost:hover {
+  background: var(--v5-ink);
+  color: var(--v5-paper);
+}
+
+.v5 a {
+  color: inherit;
+}
+
+/* Author display rules beat the browser's [hidden]; keep hidden hidden. */
+.v5 [hidden] {
+  display: none !important;
+}
+
+/* Shelves, re-skinned: hairline above, number and title left, content right. */
+.v5 .shelf {
+  border-top: 1px solid var(--v5-line);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+.v5 .shelf__label {
+  color: var(--v5-accent);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.v5 .shelf__title {
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+/* Footer */
+.v5-footer {
+  border-top: 1px solid var(--v5-line);
+  padding-block: 2.5rem 3rem;
+  font-size: 0.95rem;
+  color: var(--v5-muted);
+}
+.v5-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: center;
+  justify-content: center; /* Jayson, 2026-12-10: the one line sits centred. */
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  .v5 *,
+  .v5 *::before,
+  .v5 *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Project cards (ProjectCard.astro): role pages, home and /work/ (moved here 2026-12-10). */
+.v5-cards {
+  display: grid;
+  gap: 1.25rem;
+}
+@media (min-width: 40rem) {
+  .v5-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

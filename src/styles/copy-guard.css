@@ -1,0 +1,5 @@
+/* Copy protection for CopyGuard.astro: a deterrent, not a lock. Moved out of v4/chrome.css 2026-12-14. */
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }   /* no select, no iOS long-press menu */
+input, textarea, [contenteditable], a[href^="mailto:"], a[href^="tel:"] { -webkit-user-select: text; user-select: text; }
+img, svg { -webkit-user-drag: none; }
+@media print { body > * { display: none !important; } body::after { content: "© JM Design. All rights reserved."; display: block; padding: 2rem; font: 16px/1.4 system-ui, sans-serif; } }

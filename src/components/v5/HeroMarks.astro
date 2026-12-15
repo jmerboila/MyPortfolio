@@ -1,0 +1,97 @@
+---
+/* HeroMarks: his accounts as poster elements (Jayson, 2026-12-09: "put the
+   social media accounts as a poster"). Each row is the real logo on its app
+   tile (TikTok note with its cyan and red offsets on black, Instagram glyph on
+   the app gradient; glyphs from simple-icons, CC0, never redrawn; Facebook is
+   its full blue Google Play app icon, Jayson's pick 2026-12-10), the platform name and his handle. Not links (his call).
+   v5-motion.ts pops the tiles in once after the title rises. */
+import { BRAND_ICONS } from '../../lib/brand-icons';
+import facebookIcon from '../../assets/apps/facebook.png?url';
+
+type Mark = 'tiktok' | 'instagram' | 'facebook';
+interface Props {
+  accounts: { icon: Mark; handle: string }[];
+}
+const { accounts } = Astro.props;
+const NAMES: Record<Mark, string> = { tiktok: 'TikTok', instagram: 'Instagram', facebook: 'Facebook' };
+---
+
+<ul class="v5-accounts">
+  {
+    accounts.map((a) => (
+      <li class="v5-account" data-v5-fade>
+        {a.icon === 'facebook' ? (
+          <img class="v5-mark v5-mark--facebook" data-v5-mark aria-hidden="true" src={facebookIcon} alt="" width="52" height="52" />
+        ) : (
+          <span class={`v5-mark v5-mark--${a.icon}`} data-v5-mark aria-hidden="true" set:html={BRAND_ICONS[a.icon]} />
+        )}
+        <span class="v5-account__text">
+          <span class="v5-account__platform">{NAMES[a.icon]}</span>
+          <span class="v5-account__handle">{a.handle}</span>
+        </span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .v5-accounts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--v5-ink);
+  }
+  .v5-account {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--v5-line);
+  }
+  .v5-account__text {
+    display: grid;
+    gap: 0.1rem;
+  }
+  .v5-account__platform {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--v5-muted);
+  }
+  .v5-account__handle {
+    font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .v5-mark {
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: 3.25rem;
+    block-size: 3.25rem;
+    border-radius: 0.85rem;
+    box-shadow:
+      0 1px 2px rgb(21 21 21 / 0.12),
+      0 10px 22px -10px rgb(21 21 21 / 0.4);
+  }
+  .v5-mark :global(svg) {
+    inline-size: 52%;
+    block-size: 52%;
+  }
+  .v5-mark--tiktok {
+    background: #000;
+    color: #fff;
+  }
+  .v5-mark--tiktok :global(svg) {
+    filter: drop-shadow(-1.5px -1px 0 #25f4ee) drop-shadow(1.5px 1px 0 #fe2c55);
+  }
+  .v5-mark--instagram {
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+    color: #fff;
+  }
+  .v5-mark--facebook {
+    object-fit: cover;
+  }
+</style>

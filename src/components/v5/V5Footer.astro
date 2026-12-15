@@ -1,0 +1,18 @@
+---
+/* V5Footer: every v5 page ends here. His brand line (Jayson, 2026-12-09),
+   "JM Design" exactly as his logo file and case page name it. The copyright
+   year is the one visible date he wants (2026-12-09): the build writes the
+   year, and the inline script updates it in the visitor's browser, so it
+   rolls over on 1 January without a rebuild. The contact rows above carry
+   EMAIL, CALL and CONNECT. */
+import { PERSON } from '../../config/site';
+---
+
+<footer class="v5-footer">
+  <div class="v5-wrap v5-footer__inner">
+    <p>&copy; <span data-year>{new Date().getFullYear()}</span> JM Design. Designed and built by {PERSON.name}.</p>
+    <script is:inline>
+      for (const el of document.querySelectorAll('[data-year]')) el.textContent = String(new Date().getFullYear());
+    </script>
+  </div>
+</footer>

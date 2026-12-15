@@ -1,0 +1,20 @@
+---
+/* CopyGuard: the copy-protection deterrent on every v4 and v5 page (v4, 2026-11-17; v5, 2026-12-14): no
+   right-click, drag, view source, save or print. A deterrent, not a lock: anything a browser can show can
+   still be saved. Styles: src/styles/copy-guard.css. Video rules: src/scripts/video.ts. */
+import '../styles/copy-guard.css';
+---
+
+<script is:inline>
+  (() => {
+    const editable = (t) => t instanceof Element && t.closest('input, textarea, [contenteditable]');
+    addEventListener('contextmenu', (e) => { if (!editable(e.target)) e.preventDefault(); });
+    addEventListener('dragstart', (e) => { if (e.target instanceof Element && e.target.closest('img, svg, a')) e.preventDefault(); });
+    addEventListener('keydown', (e) => {
+      const mod = e.ctrlKey || e.metaKey, c = e.code;
+      if (e.key === 'F12' || (mod && ['KeyU', 'KeyS', 'KeyP'].includes(c)) || (mod && (e.shiftKey || e.altKey) && ['KeyI', 'KeyJ', 'KeyC'].includes(c))) {
+        e.preventDefault(); e.stopPropagation();
+      }
+    }, true);
+  })();
+</script>

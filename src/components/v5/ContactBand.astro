@@ -1,0 +1,248 @@
+---
+/* ContactBand: the last section of a v5 page (Jayson, 2026-12-09).
+   The v3 contact heading as in his screenshot: a sans question, then the
+   answer in the serif italic with the arrow, each word rolling into a random
+   font and colour on hover (roll-arrow.css + scripts/roll.ts). It is the one
+   place v5 pairs two fonts (his call). The heading is tailored per role
+   (roles/<role>.yaml `contact`) and opens an email with the role in the
+   subject. No note line under it (his call). Below it, Bruno Cisco style
+   rows: EMAIL, CALL, CONNECT. Links to other sites open in a new tab and say so
+   to screen readers (Jayson's rule, 2026-12-10; W3C technique G201). The arrow flies in and nudges twice when the
+   heading scrolls in (v5-motion.ts). Bot protection (2026-12-10): the email
+   and phone are only scrambled in the HTML (lib/conceal.ts); scripts/v5-contact.ts
+   decodes the email and shows the phone on "Show number". With JS off the
+   email links to LinkedIn and the phone reads "On request". */
+import Arrow from '../v3/Arrow.astro';
+import { PERSON, SOCIALS } from '../../config/site';
+import { conceal } from '../../lib/conceal';
+
+interface Props {
+  ask: string;
+  answer: string;
+  title: string;
+  role: string;
+}
+const { ask, answer, title, role } = Astro.props;
+const linkedin = SOCIALS.find((s) => s.label === 'LinkedIn')!;
+const mailto = `mailto:${PERSON.email}?subject=${encodeURIComponent(`${title} role`)}`;
+const emailCode = conceal(mailto);
+const emailTextCode = conceal(PERSON.email);
+
+/* Per-character split for the roll; --j restarts in each word so every
+   word rolls at once (same markup as v3 Contact.astro). */
+const split = (text: string) => text.split(' ').map((word) => [...word]);
+---
+
+<section id="contact" class="v5-contact" aria-labelledby="v5-contact-title">
+  <div class="v5-wrap">
+    <h2 id="v5-contact-title" class="v5-contact__title">
+      <a class="v3-roll" href={linkedin.url} data-v5-email={emailCode} data-cta="contact" data-contact="email" data-role={role} target="_blank" rel="noopener">
+        <span class="visually-hidden">{ask} {answer}</span>
+        <span class="visually-hidden" data-v5-newtab> (opens in a new tab)</span>
+        <span aria-hidden="true">
+          {[ask, answer].map((line, li) => {
+            const words = split(line).map((chars, wi) => (
+              <>
+                {wi > 0 && ' '}
+                <span class="v3-roll__word" data-roll-word>
+                  {chars.map((c, ci) => (
+                    <span class="v3-roll__char" style={`--j:${ci}`}>
+                      <span class="v3-roll__inner" data-char={c}>{c}</span>
+                    </span>
+                  ))}
+                </span>
+              </>
+            ));
+            return li === 0 ? (
+              <span class="v5-contact__line">{words}</span>
+            ) : (
+              <em class="v5-contact__line">
+                {words} <span data-v5-arrow><Arrow /></span>
+              </em>
+            );
+          })}
+        </span>
+      </a>
+    </h2>
+
+    <dl class="v5-contact__rows">
+      <div class="v5-contact__row" data-v5-fade>
+        <dt>EMAIL</dt>
+        <dd>
+          <a href={linkedin.url} data-v5-email={emailCode} data-v5-email-text={emailTextCode} data-contact="email" data-role={role} target="_blank" rel="noopener">
+            <span data-v5-email-label>Message me on LinkedIn</span><span class="visually-hidden" data-v5-newtab> (opens in a new tab)</span> <Arrow />
+          </a>
+        </dd>
+      </div>
+      <div class="v5-contact__row" data-v5-fade>
+        <dt>CALL</dt>
+        <dd>
+          <span class="v5-contact__nojs" data-v5-nojs>On request</span>
+          <button type="button" data-v5-phone={PERSON.phoneCode} data-contact="call" data-role={role} hidden>
+            Show number <Arrow />
+          </button>
+        </dd>
+      </div>
+      <div class="v5-contact__row" data-v5-fade>
+        <dt>CONNECT</dt>
+        <dd>
+          <a href={linkedin.url} data-contact="connect" data-role={role} target="_blank" rel="me noopener">
+            LinkedIn<span class="visually-hidden" data-v5-newtab> (opens in a new tab)</span> <Arrow />
+          </a>
+        </dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/v5-contact';
+</script>
+
+<style>
+  .v5-contact {
+    padding-block: clamp(5rem, 14vw, 10rem) clamp(3rem, 8vw, 6rem);
+    /* The screenshot's bright blue; 5.9:1 on the paper. */
+    --accent: #2340ff;
+    --roll-c1: #5a3fe0;
+    --roll-c2: #b0156e;
+    --roll-c3: #0f766e;
+    --roll-c4: #b8410c;
+    --roll-c5: #1d4ed8;
+  }
+  .v5-contact__title {
+    font-size: clamp(2.75rem, 0.5rem + 9vw, 9rem);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    margin: 0;
+  }
+  .v5-contact__line {
+    display: block;
+    inline-size: fit-content;
+    text-wrap: balance;
+    pointer-events: auto;
+  }
+  /* The link is its lines, not the empty space beside them (Jayson, 2026-12-14). */
+  .v5-contact__title a {
+    pointer-events: none;
+  }
+  .v5-contact__title em {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--accent);
+  }
+  [data-v5-arrow] {
+    display: inline-block;
+  }
+  /* Like each word, the arrow moves only when the mouse is on it: roll-arrow.css runs it on any hover of
+     the link, so undo that until the arrow itself is hovered. Keyboard focus still moves it. */
+  .v5-contact__title a:hover:not(:focus-visible) [data-v5-arrow]:not(:hover) :global(.v3-arrow__a) {
+    translate: none;
+  }
+  .v5-contact__title a:hover:not(:focus-visible) [data-v5-arrow]:not(:hover) :global(.v3-arrow__b) {
+    translate: -110% 110%;
+  }
+  .v5-contact__rows {
+    display: grid;
+    margin: clamp(3rem, 8vw, 5.5rem) 0 0;
+    border-top: 1px solid var(--v5-line);
+  }
+  /* Rows (Jayson, 2026-12-09): no underlines. Each row is one quiet line
+     between hairlines; the whole row is the link, the arrow sits at the far
+     right, and on hover or focus the text eases right and the arrow turns
+     blue and nudges out. */
+  .v5-contact__row {
+    position: relative;
+    display: grid;
+    gap: 0.25rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--v5-line);
+  }
+  @media (min-width: 40rem) {
+    .v5-contact__row {
+      grid-template-columns: minmax(6rem, 10rem) 1fr;
+      align-items: center;
+      gap: 1rem;
+    }
+  }
+  .v5-contact__row dt {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--v5-muted);
+  }
+  .v5-contact__row dd {
+    margin: 0;
+  }
+  .v5-contact__row a,
+  .v5-contact__row button,
+  .v5-contact__nojs {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 44px;
+    font-size: clamp(1.25rem, 3vw, 2.25rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    inline-size: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  /* The whole row clicks through to the link. */
+  .v5-contact__row button[hidden] {
+    display: none;
+  }
+  .v5-contact__nojs {
+    cursor: auto;
+  }
+  .v5-contact__row a::after,
+  .v5-contact__row button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .v5-contact__row a :global(.v3-arrow),
+  .v5-contact__row button :global(.v3-arrow) {
+    flex: none;
+    transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+  }
+  .v5-contact__row:hover a,
+  .v5-contact__row:hover button,
+  .v5-contact__row a:focus-visible,
+  .v5-contact__row button:focus-visible {
+    translate: 0.5rem 0;
+  }
+  .v5-contact__row:hover a :global(.v3-arrow),
+  .v5-contact__row:hover button :global(.v3-arrow),
+  .v5-contact__row a:focus-visible :global(.v3-arrow),
+  .v5-contact__row button:focus-visible :global(.v3-arrow) {
+    color: var(--accent);
+    translate: 0.2rem -0.2rem;
+  }
+  .v5-contact__row a:focus-visible,
+  .v5-contact__row button:focus-visible {
+    outline: none;
+  }
+  .v5-contact__row:has(a:focus-visible, button:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .v5-contact__row a,
+    .v5-contact__row a :global(.v3-arrow) {
+      transition: none;
+    }
+  }
+</style>

@@ -3,9 +3,12 @@ type: instagram-post
 title: "2026 Ford Mustang GTD Seamless Carousel"
 piece: "Seamless Carousel"
 ratio: "4x5"
-caption: "Swipe slowly. Four panels, one car: the 2026 Ford Mustang GTD as one unbroken frame across the swipe.\n\n#MustangGTD #StreetLegalButJustBarely"
+# Caption from the live Instagram post (Meta Business Suite, read 2026-12-09): "Ford 2026 Mustang GTD
+# #Ford #2026 #Mustang #GTD #StreetLegalButJustBarely", trimmed to two hashtags like every caption on the
+# site (tests/build/social-build.test.ts). His first seamless carousel, designed in Canva and Photoshop (Jayson, 2026-12-09).
+caption: "Ford 2026 Mustang GTD #Mustang #StreetLegalButJustBarely"
 work: 2026-ford-mustang-gtd
-tools: ["Photoshop"]
+tools: ["Canva", "Photoshop"]
 order: 20
 slides:
   - image: "../../../assets/projects/social-mustang-gtd-1.webp"

@@ -25,7 +25,9 @@ const { entries, projects } = Astro.props;
    Print Media, 2026-10-27) takes its posts with it. */
 const social = projects.filter((p) => p.data.cats.includes('social'));
 const socialIds = new Set(social.map((p) => p.id));
-const shown = entries.filter((e) => !e.data.work || socialIds.has(e.data.work.id));
+/* A post joins this page through a project or a series. Posts with neither
+   (the v5 role pages' best performers, 2026-12-09) stay off it. */
+const shown = entries.filter((e) => (e.data.work ? socialIds.has(e.data.work.id) : Boolean(e.data.series)));
 const shelves = groupShelves(shown, social);
 /* A Social project with no posts (the UNF concepts, 2026-10-27: they never
    ran) still gets a shelf, with its cover in place of the posts. */

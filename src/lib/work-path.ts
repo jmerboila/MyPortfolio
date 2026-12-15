@@ -26,6 +26,15 @@ export const typePath = (type: string): string => `/work/${type}/`;
 /** Site-relative path of a project, e.g. /work/social/2026-ford-mustang-gtd/. */
 export const projectPath = (e: WorkLike): string => `${typePath(workType(e))}${e.id}/`;
 
+/** v5 preview pages live under /v5/ until the swap (2026-12-10).
+ *  shortcut: one prefix for every v5 link; drop it (identity) when v5 moves to the root. */
+export const v5Path = (path: string): string => `/v5${path}`;
+
+/** A role page's path from its title, e.g. Graphic Designer -> /as/graphic-designer/ (Jayson, 2026-12-10:
+ *  the address reads "as a graphic designer"). The yaml id (graphic) stays the internal key. */
+export const rolePath = (title: string): string =>
+  `/as/${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}/`;
+
 /** The types that have at least one project, in `order` (WORK_CATEGORIES).
  *  Drives the type pages and the footer menu, so a type appears on its own
  *  once its first project lands. */

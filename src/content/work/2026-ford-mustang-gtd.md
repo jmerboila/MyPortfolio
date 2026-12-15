@@ -41,6 +41,7 @@ client: "Self-initiated concept. Not affiliated with or endorsed by Ford Motor C
 year: "2026"
 tools:
   - "Photoshop"
+  - "Canva"
   - "After Effects"
 constraints:
   - "Four panels at 1080 × 1350 (4:5), Instagram's tallest feed crop"
@@ -99,7 +100,7 @@ campaign:
       posts: ["mustang-gtd-reel"]
     - heading: "The Seamless Carousel"
       body:
-        - "The carousel started as one continuous 4320 by 1350 artboard in Photoshop, then was sliced into four 1080 by 1350 panels."
+        - "My first seamless carousel. It started as one continuous 4320 by 1350 artboard, designed in Photoshop and Canva, then was sliced into four 1080 by 1350 panels."
         - "Because it is one image, the smoke and the horizon carry across every swipe, and the numbers arrive as you go: the lap time and top speed, then 815 horsepower."
         - "A plain carousel asks for a swipe. A seamless one makes stopping feel unfinished. It took three versions to get there."
       visual:

@@ -1,0 +1,169 @@
+---
+/* CleanPost: one social post shown as just the media (Jayson, 2026-12-09: "no
+   texts, symbols, just the post"). No app chrome, at the media's real size
+   ratio (--v5-ratio, from the image or poster file), rounded corners.
+   - Carousel: swipe, trackpad or arrow keys; the prev/next buttons stay
+     hidden until the pointer or focus is on the post (initSocial wires them,
+     so a [data-sp-feed] must wrap this).
+   - Video: never autoplays (Jayson, 2026-12-09). A round play button starts
+     it with sound; clicking the video pauses it and the button comes back;
+     it pauses when scrolled away (v5-motion.ts), and starting one pauses
+     any other (video.ts). */
+import type { CollectionEntry } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import SocialIcon from '../social/SocialIcon.astro';
+
+interface Props {
+  entry: CollectionEntry<'social'>;
+}
+const { data } = Astro.props.entry;
+const title = data.title;
+
+type Media = { kind: 'video'; src: string; poster: ImageMetadata; alt: string } | { kind: 'slides'; slides: { image: ImageMetadata; alt: string }[] };
+const media: Media =
+  'video' in data
+    ? { kind: 'video', src: data.video.src, poster: data.video.poster, alt: data.video.alt }
+    : data.slides[0]?.video
+      ? { kind: 'video', src: data.slides[0].video, poster: data.slides[0].poster!, alt: data.slides[0].alt }
+      : { kind: 'slides', slides: data.slides.filter((s) => s.image).map((s) => ({ image: s.image!, alt: s.alt })) };
+
+const first = media.kind === 'video' ? media.poster : media.slides[0]!.image;
+const ratio = `${first.width} / ${first.height}`;
+const landscape = first.width > first.height;
+const poster = media.kind === 'video' ? await getImage({ src: media.poster, width: landscape ? 1280 : 720, format: 'webp' }) : null;
+const n = media.kind === 'slides' ? media.slides.length : 0;
+---
+
+<div class:list={['v5-clip', { 'v5-clip--wide': landscape }]} style={`--v5-ratio: ${ratio}`}>
+  {
+    media.kind === 'video' ? (
+      <>
+        <video
+          class="v5-clip__media"
+          playsinline
+          preload="none"
+          disablepictureinpicture
+          poster={poster!.src}
+          aria-label={`${title}: ${media.alt}`}
+          data-v5-video
+        >
+          <source src={media.src} type="video/mp4" />
+        </video>
+        <button type="button" class="v5-clip__play" data-v5-play aria-label={`Play video: ${title}`}>
+          <svg class="v5-clip__icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+          <svg class="v5-clip__icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z" fill="currentColor" /></svg>
+        </button>
+      </>
+    ) : (
+      <div class="sp-carousel v5-clip__carousel" data-sp-carousel>
+        <div class="sp-carousel__track" data-sp-track tabindex={n > 1 ? 0 : undefined} aria-label={n > 1 ? `${title}, ${n} slides. Use arrow keys to move.` : title}>
+          {media.slides.map((s, i) => (
+            <div class="sp-carousel__slide" role={n > 1 ? 'group' : undefined} aria-roledescription={n > 1 ? 'slide' : undefined} aria-label={n > 1 ? `${i + 1} of ${n}` : undefined}>
+              <Image src={s.image} alt={s.alt} widths={[360, 540, 720]} sizes="(min-width: 56rem) 20rem, 90vw" loading={i === 0 ? 'eager' : 'lazy'} />
+            </div>
+          ))}
+        </div>
+        {n > 1 && (
+          <>
+            <button type="button" class="sp-carousel__nav sp-carousel__nav--prev" data-sp-prev aria-label="Previous slide" hidden>
+              <SocialIcon name="chevron-left" size={16} />
+            </button>
+            <button type="button" class="sp-carousel__nav sp-carousel__nav--next" data-sp-next aria-label="Next slide">
+              <SocialIcon name="chevron-right" size={16} />
+            </button>
+            <span class="visually-hidden" data-sp-live aria-live="polite" />
+          </>
+        )}
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .v5-clip {
+    position: relative;
+    aspect-ratio: var(--v5-ratio);
+    border-radius: var(--v5-radius);
+    overflow: hidden;
+    background: #e9e6df;
+    box-shadow: 0 1px 2px rgb(21 21 21 / 0.06), 0 18px 40px -24px rgb(21 21 21 / 0.35);
+  }
+  .v5-clip__media,
+  .v5-clip__carousel,
+  .v5-clip__carousel :global(.sp-carousel__track) {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .v5-clip__media {
+    object-fit: cover;
+    cursor: pointer;
+  }
+  .v5-clip__play {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    display: grid;
+    place-items: center;
+    inline-size: 64px;
+    block-size: 64px;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.92);
+    color: var(--v5-ink);
+    box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.45);
+    cursor: pointer;
+    transition: scale 0.3s ease, opacity 0.3s ease;
+  }
+  .v5-clip__play svg {
+    inline-size: 26px;
+    block-size: 26px;
+  }
+  .v5-clip__icon-play {
+    margin-inline-start: 3px;
+  }
+  .v5-clip__icon-pause,
+  .v5-clip[data-playing] .v5-clip__icon-play {
+    display: none;
+  }
+  .v5-clip[data-playing] .v5-clip__icon-pause {
+    display: block;
+  }
+  .v5-clip__play:hover {
+    scale: 1.06;
+  }
+  /* Playing: the button turns into an invisible pause button that shows on
+     hover or keyboard focus, so the video stays clean but can be stopped. */
+  .v5-clip[data-playing] .v5-clip__play {
+    opacity: 0;
+  }
+  .v5-clip[data-playing]:hover .v5-clip__play,
+  .v5-clip[data-playing] .v5-clip__play:focus-visible {
+    opacity: 1;
+  }
+  .v5-clip :global(.sp-carousel__slide) {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+  }
+  .v5-clip :global(.sp-carousel__slide img) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  /* Arrows only while the post has the pointer or keyboard focus. */
+  .v5-clip :global(.sp-carousel__nav) {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .v5-clip:hover :global(.sp-carousel__nav),
+  .v5-clip:has(:focus-visible) :global(.sp-carousel__nav) {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    .v5-clip :global(.sp-carousel__nav) {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,170 @@
+---
+/* /as/<role-title>/, e.g. /as/social-media-coordinator/: one page per approved role. Draft roles show only at
+   /v5/as/ (src/pages/v5/as/), noindex, with this same template. Data: src/content/roles/<role>.yaml. */
+import { getCollection, getEntries } from 'astro:content';
+import V5Layout from '../../layouts/V5Layout.astro';
+import RoleHeader from '../../components/v5/RoleHeader.astro';
+import ProofList from '../../components/v5/ProofList.astro';
+import ProjectCard from '../../components/v5/ProjectCard.astro';
+import ContactBand from '../../components/v5/ContactBand.astro';
+import PostStage from '../../components/v5/PostStage.astro';
+import PostPicker from '../../components/v5/PostPicker.astro';
+import WorkStage from '../../components/v5/WorkStage.astro';
+import Shelf from '../../components/v3/Shelf.astro';
+import { withMediaUrls } from '../../lib/social-media';
+import { rolePath, v5Path } from '../../lib/work-path';
+import { cover, slotId } from '../../components/v5/stage-items';
+import '../../styles/social.css';
+
+export async function getStaticPaths() {
+  const roles = await getCollection('roles', ({ data }) => !data.draft);
+  return roles.map((role) => ({ params: { role: rolePath(role.data.title).slice(4, -1) }, props: { role } }));
+}
+
+const { role } = Astro.props;
+const d = role.data;
+const preview = Astro.url.pathname.includes('/v5/');
+const path = preview ? v5Path(rolePath(d.title)) : rolePath(d.title);
+const projects = await getEntries(d.projects);
+const postEntries = await getEntries(d.posts.map((p) => p.post));
+const drafts = postEntries.filter((p) => p.data.draft).map((p) => p.id);
+if (drafts.length) throw new Error(`roles/${role.id}.yaml lists draft posts: ${drafts.join(', ')}`);
+const posts = postEntries.map(withMediaUrls).map((entry, i) => ({ entry, ...d.posts[i] }));
+/* The graphic page's mockup stage (2026-12-11): each piece with its case entry. */
+const workEntries = await getEntries(d.work.map((w) => w.project));
+const work = d.work.map((w, i) => ({ ...w, entry: workEntries[i]! }));
+/* Shelf numbers run in page order, whichever optional shelves show. */
+let shelf = 0;
+const next = () => shelf++;
+/* "Dec 9, 2026": when the numbers were read (statsRead in the role yaml). */
+const read = d.statsRead?.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+
+<V5Layout title={d.title} description={d.promise} path={path} noindex={preview}>
+  <RoleHeader title={d.title} accounts={d.platforms} kit={d.tools} />
+
+  <div class="v5-wrap">
+    <div class="v5-reveal">
+      <Shelf index={next()} id="asks" title="What I achieved" idea={d.achieved.idea} note={d.achieved.note}>
+        <ProofList items={d.requirements} />
+      </Shelf>
+    </div>
+
+    {
+      posts.length > 0 && (
+        <div class="v5-reveal">
+          <Shelf index={next()} id="posts" title="My selected work" idea="Pick a post to see it in the phone. Lifetime numbers from each app's own analytics.">
+            <PostPicker slot="info" items={posts.map((p) => ({ id: slotId(p.entry), title: p.entry.data.title, img: cover(p.entry.data) }))} />
+            <PostStage posts={posts} read={read} />
+          </Shelf>
+        </div>
+      )
+    }
+
+    {
+      work.length > 0 && (
+        <div class="v5-reveal">
+          <Shelf index={next()} id="work" title="My selected work" idea="Pick a piece to see it where it lives. Each opens the full case.">
+            <PostPicker slot="info" label="Choose a piece to show" items={work.map((w) => ({ id: w.entry.id, title: w.entry.data.title, img: w.images[0]!.src }))} />
+            <WorkStage items={work} />
+          </Shelf>
+        </div>
+      )
+    }
+
+    {
+      projects.length > 0 && (
+        <div class="v5-reveal">
+          <Shelf index={next()} id="projects" title="Best work for this role" idea="Best match first. Each opens the full case.">
+            <div class="v5-cards">
+              {projects.map((p, i) => <ProjectCard entry={p} first={i === 0} />)}
+            </div>
+          </Shelf>
+        </div>
+      )
+    }
+
+    <div class="v5-reveal">
+      <Shelf index={next()} id="how" title={d.process} idea={d.howIdea}>
+        <ol class="v5-how">
+          {d.how.map((step, i) => (
+            <li class="v5-how__step">
+              <span class="v5-how__num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="v5-how__name">{step.name}</span>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </Shelf>
+    </div>
+  </div>
+
+  <ContactBand ask={d.contact.ask} answer={d.contact.answer} title={d.title} role={role.id} />
+
+  <script>
+    import { initSocial } from '../../scripts/social';
+    initSocial();
+    import('../../scripts/v5-motion');
+    import '../../scripts/v5-stage';
+  </script>
+
+  <script is:inline define:vars={{ role: role.id }}>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'role_view', role });
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[data-contact]');
+      if (a) window.dataLayer.push({ event: 'contact_click', role, channel: a.dataset.contact });
+    });
+  </script>
+</V5Layout>
+
+<style>
+  .v5-how {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 48rem) {
+    .v5-how {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .v5-how li {
+    background: var(--v5-card);
+    border-radius: var(--v5-radius);
+    padding: 1.25rem;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    /* The result cards' shadow and lift on hover (Jayson, 2026-12-10), but not a link: no arrow, no pointer. */
+    box-shadow: 0 1px 0 rgb(21 21 21 / 0.04);
+    transition: translate 0.35s ease, box-shadow 0.35s ease;
+  }
+  .v5-how li:hover {
+    translate: 0 -3px;
+    box-shadow: 0 18px 40px -24px rgb(21 21 21 / 0.35);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .v5-how li {
+      transition: none;
+    }
+  }
+  .v5-how__num {
+    display: block;
+    color: var(--v5-accent);
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+  .v5-how__name {
+    display: block;
+    margin: 0.35rem 0 0.5rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .v5-how li p {
+    margin: 0;
+    color: var(--v5-muted);
+  }
+</style>

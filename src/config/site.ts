@@ -35,6 +35,10 @@ export const PERSON = {
   /* The published contact address — confirmed by Jayson 2026-09-24 over
      hello.devsign8@gmail.com (his account email, never published). */
   email: 'jmerboila@gmail.com',
+  /* The v5 CALL row (given by Jayson 2026-12-09), kept only scrambled so the number never sits in
+     this public repo or the page HTML (2026-12-10, docs/research/2026-12-10-contact-bot-protection.md).
+     Make a new code with conceal() in src/lib/conceal.ts. */
+  phoneCode: 'ODY4OCA4MTggNzM0IDEr',
   location: {
     city: 'Toronto',
     region: 'Ontario',

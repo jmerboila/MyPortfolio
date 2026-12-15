@@ -1,0 +1,593 @@
+---
+/* WorkWheel: the /v5/ home work (Jayson, 2026-12-11). The work cards sit on a wheel whose centre is
+   below the screen, so its top half shows; scrolling turns it clockwise, bringing each piece to the top.
+   A card opens the piece in a box shaped like the piece (9:16, 16:9, any) in the middle of the screen;
+   scrolling grows it to the full screen; X (or Esc) shrinks it back into its card.
+   Without JS, or under reduced motion, the cards are a plain grid of links to each case; the box still
+   opens on click when JS runs. Motion in scripts/home-wheel.ts.
+   ideas (DRAFT, Jayson, 2026-12-11; previews at /v5/cards/<n>/): 1 the top card plays and the rest step
+   back; 2 each piece in its own shape, no frame, one caption under the wheel; 3 the box grows out of the
+   card; 4 a glow in the piece's own colour; 5 tilt and shine with the cursor or the phone's tilt. */
+import { Image } from 'astro:assets';
+import Arrow from '../v3/Arrow.astro';
+import type { ShowItem } from '../../lib/showcase';
+import { href } from '../../lib/url';
+
+interface Props {
+  items: ShowItem[];
+  ideas?: number[];
+}
+const { items, ideas = [] } = Astro.props;
+/* A seamless carousel's slides (images only), for its box. */
+const slidesOf = (it: ShowItem) => (it.strip && 'slides' in it.strip.data ? it.strip.data.slides.filter((s) => s.image && !s.video).map((s) => s.image!) : []);
+---
+
+<section class:list={['ww', ideas.map((i) => `ww--i${i}`)]} data-ww data-ideas={ideas.join(' ')} aria-labelledby="ww-title" style={`--n-steps:${items.length - 1}`}>
+  <div class="ww__screen">
+    <div class="ww__head v5-wrap">
+      <h2 class="ww__title" id="ww-title">Selected work</h2>
+      {/* The top card's details sit under the heading (Jayson, 2026-12-11: in place of "Pick a piece to open it."). */}
+      {ideas.includes(2) && (
+        <p class="ww__now" data-ww-now aria-live="polite">
+          <span class="ww__now-n" data-ww-now-n></span>
+          <span class="ww__now-t" data-ww-now-t></span>
+          <span class="ww__now-k" data-ww-now-k></span>
+        </p>
+      )}
+    </div>
+    <ul class="ww__wheel" data-ww-wheel style={`--n:${items.length}`}>
+      {
+        items.map((it, i) => (
+          <li class="ww__slot" style={`--i:${i}`}>
+            <a
+              class="ww__card"
+              href={it.path ? href(it.path) : it.video?.src}
+              data-nocase={it.path ? undefined : ''}
+              data-ww-card
+              data-video={it.video?.src}
+              data-alt={it.video?.alt ?? it.image?.alt}
+              data-title={it.title}
+              data-kind={`${it.kind}. ${it.tools}.`}
+            >
+              <span class="ww__media">
+                {it.video ? (
+                  <img src={it.video.poster} alt="" loading="lazy" decoding="async" />
+                ) : (
+                  it.image && <Image src={it.image.src} alt="" widths={[480, 960, 1080]} sizes="20rem" loading="lazy" />
+                )}
+              </span>
+              {it.strip && (
+                /* The box shows a seamless carousel as its slides joined in a row, moved by a thin line
+                   and handle at the bottom of the photos (Jayson, 2026-12-11: "a small drag line and a
+                   drag handle only"). */
+                <template data-ww-strip>
+                  <div class="ww-box__slides" data-ww-slides>
+                    {slidesOf(it).map((img) => (
+                      <Image src={img} alt="" widths={[480, 960, 1080]} sizes="100vh" draggable="false" />
+                    ))}
+                  </div>
+                  <div
+                    class="ww-box__scrub"
+                    data-ww-scrub
+                    role="slider"
+                    tabindex="0"
+                    aria-label="Slide"
+                    aria-valuemin="1"
+                    aria-valuemax={slidesOf(it).length}
+                    aria-valuenow="1"
+                    style={`--n: ${slidesOf(it).length}`}
+                  >
+                    <span class="ww-box__thumb" />
+                  </div>
+                </template>
+              )}
+              <span class="ww__name">{it.title}</span>
+              <span class="ww__kind">{it.kind}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <dialog class="ww-box" data-ww-box aria-labelledby="ww-box-title">
+    <button class="ww-box__x" type="button" data-ww-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+    <div class="ww-box__stage">
+      <div class="ww-box__frame" data-ww-frame></div>
+      {/* Centred on the piece, on the first open of a visit (Jayson, 2026-12-11): an icon shows the
+          gesture, so the words stay short; it never blocks clicks and leaves once used. */}
+      <p class="ww-box__tip" data-ww-tip role="status">
+        <svg class="ww-box__ico ww-fine" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="6.5" y="2.5" width="11" height="19" rx="5.5" />
+          <path class="ww-box__wheel" d="M12 6.5v3" />
+        </svg>
+        <svg class="ww-box__ico ww-coarse" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="ww-box__swipe" d="M7 11l5-5 5 5M12 6v13" />
+        </svg>
+        <span class="ww-box__tip-main"><span class="ww-fine">Scroll</span><span class="ww-coarse">Swipe up</span> to see it bigger</span>
+        <span class="ww-box__tip-sub"><span class="ww-fine">Click</span><span class="ww-coarse">Tap</span> outside to close</span>
+      </p>
+      <div class="ww-box__cap" data-ww-cap>
+        <h3 class="ww-box__title" id="ww-box-title" data-ww-title></h3>
+        <p class="ww-box__kind" data-ww-kind></p>
+        <a class="ww-box__go" data-ww-link href="">Open the case <Arrow /></a>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<style>
+  .ww {
+    padding-block: clamp(3rem, 8vw, 6rem) clamp(6rem, 14vw, 12rem);
+  }
+  .ww__head {
+    display: grid;
+    justify-items: center;
+    gap: 0.4rem;
+    text-align: center;
+  }
+  .ww__title {
+    margin: 0;
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  /* Plain grid: no JS, reduced motion. */
+  .ww__wheel {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+    gap: 1.25rem;
+    max-inline-size: var(--v5-max);
+    margin: 2.5rem auto 0;
+    padding: 0 var(--v5-gutter);
+    list-style: none;
+  }
+  .ww__card {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.6rem 0.6rem 0.9rem;
+    border-radius: 14px;
+    background: var(--v5-card);
+    box-shadow:
+      0 2px 6px rgb(21 21 21 / 0.06),
+      0 24px 60px -26px rgb(21 21 21 / 0.45);
+    color: var(--v5-ink);
+    text-decoration: none;
+    transition:
+      translate 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+  .ww__card:hover {
+    translate: 0 -3px;
+    box-shadow:
+      0 2px 6px rgb(21 21 21 / 0.06),
+      0 30px 70px -26px rgb(21 21 21 / 0.55);
+  }
+  .ww__card:focus-visible {
+    outline: 3px solid var(--v5-accent);
+    outline-offset: 3px;
+  }
+  .ww__media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    margin-block-end: 0.5rem;
+    border-radius: 9px;
+    background: #e9e6df;
+  }
+  .ww__media :global(img) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .ww__name {
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .ww__kind {
+    font-size: 0.875rem;
+    color: var(--v5-muted);
+  }
+
+  /* The wheel (JS adds .is-live under no-preference): a tall section, a sticky screen, the wheel's
+     centre below its bottom edge. Card i starts i steps anticlockwise, so turning clockwise brings
+     the cards to the top in order. */
+  /* The wheel grows with the number of cards: its rim is at least long enough for every card at its
+     widest (a 4:5 card, 51svh or 78vw) plus a 2rem gap, so more cards never crowd; a few cards keep
+     the base size. Each card gets 80svh of scroll, down to 50svh when there are many (2026-12-11). */
+  .ww:global(.is-live) {
+    --n: calc(var(--n-steps, 7) + 1);
+    --r: max(min(96svh, 112vw), calc(var(--n) * (min(51svh, 78vw) + 2rem) / 6.2832));
+    --card: min(37svh, 48vw);
+    block-size: calc(100svh + var(--n-steps, 7) * clamp(50svh, 640svh / var(--n), 80svh));
+    padding: 0;
+  }
+  .ww:global(.is-live) .ww__screen {
+    position: sticky;
+    top: 0;
+    block-size: 100svh;
+    overflow: hidden;
+    padding-block-start: clamp(2rem, 6svh, 4rem);
+  }
+  .ww:global(.is-live) .ww__wheel {
+    position: absolute;
+    inset-inline-start: 50%;
+    inset-block-start: calc(62svh + var(--r));
+    display: block;
+    inline-size: 0;
+    block-size: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .ww:global(.is-live) .ww__slot {
+    position: absolute;
+    inset: 0;
+    rotate: calc(var(--i) * -360deg / var(--n));
+  }
+  .ww:global(.is-live) .ww__card {
+    position: absolute;
+    inline-size: var(--card);
+    translate: -50% calc(-50% - var(--r));
+    transform-origin: 50% 50%;
+  }
+  .ww:global(.is-live) .ww__card:hover {
+    translate: -50% calc(-50% - var(--r) - 3px);
+  }
+
+  /* ---- Card ideas (DRAFT, previews at /v5/cards/<n>/) ---- */
+  .ww__media :global(video) {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  /* 1: the card at the top is in focus and plays; the others step back. */
+  .ww--i1:global(.is-live) .ww__card {
+    transition:
+      translate 0.35s ease,
+      box-shadow 0.35s ease,
+      scale 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.7s ease,
+      filter 0.7s ease;
+  }
+  .ww--i1:global(.is-live) .ww__card:not(.is-active) {
+    scale: 0.84;
+    opacity: 0.55;
+    filter: saturate(0.5);
+  }
+  /* 2: the piece in its own shape, no white frame; one caption under the wheel. */
+  .ww--i2 .ww__card {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .ww--i2 .ww__media {
+    aspect-ratio: var(--ar, 0.8);
+    margin: 0;
+    border-radius: 14px;
+    box-shadow:
+      0 2px 6px rgb(21 21 21 / 0.06),
+      0 24px 60px -26px rgb(21 21 21 / 0.45);
+  }
+  .ww--i2 .ww__name,
+  .ww--i2 .ww__kind {
+    position: absolute;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ww--i2:global(.is-live) .ww__card {
+    inline-size: auto;
+  }
+  /* Bigger cards (Jayson, 2026-12-11): 64svh tall, centred at 58svh, so the bottom sits 10% above the
+     screen's bottom edge and the top clears the heading and details. */
+  .ww--i2:global(.is-live) .ww__media {
+    /* Wide pieces stop at 58svh across, so a 16:9 card does not cover its neighbours. */
+    inline-size: min(calc(64svh * var(--ar, 0.8)), 78vw, 58svh);
+  }
+  .ww--i2:global(.is-live) .ww__wheel {
+    inset-block-start: calc(58svh + var(--r));
+  }
+  .ww--i2:global(.is-live) .ww__head {
+    position: relative;
+    z-index: 1;
+  }
+  .ww__now {
+    display: none;
+  }
+  .ww--i2:global(.is-live) .ww__now {
+    display: grid;
+    justify-items: center;
+    gap: 0.15rem;
+    margin: 0.35rem 0 0;
+    text-align: center;
+  }
+  .ww__now-n {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--v5-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .ww__now-t {
+    font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .ww__now-k {
+    font-size: 0.9rem;
+    color: var(--v5-muted);
+  }
+  /* 4: the shadow takes the piece's own colour (JS reads it from the poster; fainter for grey ones). */
+  .ww--i4:not(.ww--i2) .ww__card.has-glow,
+  .ww--i4.ww--i2 .ww__card.has-glow .ww__media {
+    box-shadow:
+      0 2px 6px rgb(21 21 21 / 0.06),
+      0 30px 80px -24px rgb(var(--glow, 21 21 21) / var(--glow-a, 0.65));
+  }
+  /* 5: a light catches the card where the cursor (or the phone's tilt) points; JS tilts it. */
+  .ww--i5 .ww__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / 0.38), transparent 55%);
+    opacity: var(--shine, 0);
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  /* The box: a modal dialog over paper; JS sizes the frame to the piece's own shape. */
+  .ww-box {
+    position: fixed;
+    inset: 0;
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: 100%;
+    max-block-size: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: hidden;
+  }
+  .ww-box[open] {
+    display: grid;
+    place-items: center;
+  }
+  .ww-box::backdrop {
+    background: rgb(245 243 238 / 0.94);
+    backdrop-filter: blur(6px);
+  }
+  .ww-box__stage {
+    position: relative;
+    display: grid;
+    justify-items: center;
+  }
+  .ww-box__frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #e9e6df;
+    box-shadow: 0 30px 80px -40px rgb(21 21 21 / 0.5);
+  }
+  .ww-box__frame :global(video),
+  .ww-box__frame :global(img) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+  /* A seamless carousel: its slides side by side, one frame wide each, moved by the strip. */
+  .ww-box__frame :global(.ww-box__slides) {
+    block-size: 100%;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .ww-box__frame :global(.ww-box__slides img) {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    -webkit-user-drag: none;
+  }
+  /* The drag line: a hairline across the bottom of the photos with a handle one slide long, so its
+     length says how many slides there are and its place says where you are. A tall clear hit area
+     makes the thin line easy to grab; the shadow keeps it readable on light and dark photos. */
+  .ww-box__frame :global(.ww-box__scrub) {
+    position: absolute;
+    inset: auto 50% 0.4rem auto;
+    translate: 50% 0;
+    inline-size: min(42%, 14rem);
+    block-size: 1.75rem;
+    cursor: grab;
+    touch-action: none;
+  }
+  .ww-box__frame :global(.ww-box__scrub:active) {
+    cursor: grabbing;
+  }
+  /* White with a faint dark edge, so line and handle read on white and on dark photos alike. */
+  .ww-box__frame :global(.ww-box__scrub)::before {
+    content: '';
+    position: absolute;
+    inset: calc(50% - 1px) 0 auto;
+    block-size: 2px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.6);
+    box-shadow:
+      0 0 0 1px rgb(21 21 21 / 0.14),
+      0 1px 3px rgb(21 21 21 / 0.2);
+  }
+  .ww-box__frame :global(.ww-box__thumb) {
+    position: absolute;
+    inset: calc(50% - 3px) auto auto var(--x, 0);
+    inline-size: calc(100% / var(--n));
+    block-size: 6px;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px rgb(21 21 21 / 0.16),
+      0 1px 6px rgb(21 21 21 / 0.4);
+    transition: scale 0.25s ease;
+  }
+  .ww-box__frame :global(.ww-box__scrub:hover .ww-box__thumb),
+  .ww-box__frame :global(.ww-box__scrub:active .ww-box__thumb) {
+    scale: 1 1.35;
+  }
+  .ww-box__frame :global(.ww-box__scrub:focus-visible) {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  .ww-box__frame:global(.is-moving) :global(.ww-box__scrub) {
+    opacity: 0;
+  }
+  /* While it moves between the card and the middle it crops like the card, never stretches. */
+  .ww-box__frame:global(.is-moving) :global(video),
+  .ww-box__frame:global(.is-moving) :global(img) {
+    object-fit: cover;
+  }
+  .ww-box__x {
+    position: fixed;
+    inset: 1rem 1rem auto auto;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    inline-size: 48px;
+    block-size: 48px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--v5-ink);
+    color: #fff;
+    box-shadow: 0 0 0 2px rgb(255 255 255 / 0.7);
+    cursor: pointer;
+  }
+  .ww-box__x svg {
+    inline-size: 22px;
+    block-size: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .ww-box__x:hover {
+    background: var(--v5-accent);
+  }
+  .ww-box__x:focus-visible,
+  .ww-box__go:focus-visible {
+    outline: 3px solid var(--v5-accent);
+    outline-offset: 3px;
+  }
+  /* Above the frame, centred, like the details over the wheel; it fades as the frame takes the full screen. */
+  .ww-box__cap {
+    position: absolute;
+    inset-block-end: calc(100% + 0.9rem);
+    display: grid;
+    justify-items: center;
+    gap: 0.1rem;
+    inline-size: max-content;
+    max-inline-size: min(30rem, 92vw);
+    text-align: center;
+  }
+  .ww-box__tip {
+    /* Centred by margin, not translate: the fade-in animates transform. */
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    justify-items: center;
+    gap: 0.2rem;
+    inline-size: max-content;
+    max-inline-size: 80%;
+    block-size: max-content;
+    margin: auto;
+    padding: 1rem 1.25rem 0.9rem;
+    border-radius: 16px;
+    background: rgb(21 21 21 / 0.62);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #fff;
+    text-align: center;
+    pointer-events: none;
+    visibility: hidden;
+  }
+  .ww-box__ico {
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    margin-block-end: 0.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ww-box__tip-main {
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .ww-box__tip-sub {
+    font-size: 0.8rem;
+    opacity: 0.75;
+  }
+  /* The words and icon for a mouse, or for touch. */
+  .ww-coarse {
+    display: none;
+  }
+  @media (pointer: coarse) {
+    .ww-fine {
+      display: none;
+    }
+    .ww-coarse {
+      display: inline;
+    }
+    .ww-box__ico.ww-coarse {
+      display: block;
+    }
+  }
+  /* The wheel rolls down, the arrow rises: the gesture, shown. */
+  @media (prefers-reduced-motion: no-preference) {
+    .ww-box__wheel {
+      animation: ww-roll 1.4s ease-in-out infinite;
+    }
+    .ww-box__swipe {
+      animation: ww-rise 1.4s ease-in-out infinite;
+    }
+  }
+  @keyframes ww-roll {
+    0%, 15% { translate: 0 0; opacity: 1; }
+    60% { translate: 0 4px; opacity: 0; }
+    100% { translate: 0 0; opacity: 0; }
+  }
+  @keyframes ww-rise {
+    0%, 15% { translate: 0 3px; opacity: 0; }
+    50% { opacity: 1; }
+    100% { translate: 0 -3px; opacity: 0; }
+  }
+  .ww-box__title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+  .ww-box__kind {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--v5-muted);
+  }
+  .ww-box__go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-block-size: 44px;
+    color: var(--v5-ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+</style>

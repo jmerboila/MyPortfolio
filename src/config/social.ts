@@ -72,6 +72,7 @@ export const POST_TYPES = {
   'instagram-post': { account: 'instagram' },
   'instagram-reel': { account: 'instagram' },
   'tiktok-video': { account: 'tiktok' },
+  'tiktok-photo': { account: 'tiktok' },
 } as const satisfies Record<SocialType, PostTypeInfo>;
 
 /* What a post IS (Reel, Post or Carousel), not which platform it's on. Used
@@ -83,7 +84,7 @@ export type Category = keyof typeof KIND_LABELS;
  *  image or video is a Post, several a Carousel, a vertical video a Reel. */
 export function postCategory(data: CollectionEntry<'social'>['data']): Category {
   if (data.category) return data.category;
-  if (data.type === 'instagram-post') return data.slides.length > 1 ? 'carousel' : 'post';
+  if (data.type === 'instagram-post' || data.type === 'tiktok-photo') return data.slides.length > 1 ? 'carousel' : 'post';
   return 'reel';
 }
 

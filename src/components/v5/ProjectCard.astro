@@ -1,0 +1,69 @@
+---
+/* ProjectCard: a project for this role. Cover, name, "Role:", tools and one
+   outcome line. The outcome is the project's own summary, so no number appears
+   here that is not on the case page (ledger ruling, 2026-12-09). */
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { href } from '../../lib/url';
+import { projectPath, v5Path } from '../../lib/work-path';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+  first?: boolean;
+}
+const { entry, first = false } = Astro.props;
+const d = entry.data;
+---
+
+<article class="v5-card">
+  <a class="v5-card__link" href={href(v5Path(projectPath(entry)))}>
+    <Image class="v5-card__img" src={d.cover} alt={d.coverAlt} widths={[480, 800]} sizes="(min-width: 64rem) 36rem, 92vw" loading={first ? 'eager' : 'lazy'} />
+    <h3 class="v5-card__title">{d.title}</h3>
+  </a>
+  <p class="v5-card__kind">{d.category}</p>
+  {d.role && <p class="v5-card__role"><strong>Role:</strong> {d.role}</p>}
+  {d.tools.length > 0 && <p class="v5-card__tools">{d.tools.join(', ')}</p>}
+  <p class="v5-card__outcome">{d.summary}</p>
+</article>
+
+<style>
+  .v5-card {
+    background: var(--v5-card);
+    border-radius: var(--v5-radius);
+    padding: 0.75rem 0.75rem 1.25rem;
+  }
+  .v5-card__link {
+    text-decoration: none;
+    display: block;
+  }
+  .v5-card__link :global(.v5-card__img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: calc(var(--v5-radius) - 4px);
+    display: block;
+  }
+  .v5-card__title {
+    font-size: 1.35rem;
+    letter-spacing: -0.01em;
+    margin: 1rem 0.5rem 0.25rem;
+  }
+  .v5-card__link:hover .v5-card__title {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .v5-card p {
+    margin: 0.3rem 0.5rem 0;
+    line-height: 1.45;
+  }
+  .v5-card__kind {
+    color: var(--v5-accent);
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+  .v5-card__tools {
+    color: var(--v5-muted);
+    font-size: 0.9rem;
+  }
+</style>

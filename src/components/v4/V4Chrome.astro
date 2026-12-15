@@ -6,6 +6,7 @@ import { PERSON } from '../../config/site';
 import { CONTACT_HREF } from '../../config/lifecycle';
 import { href } from '../../lib/url';
 import JMMark from '../JMMark.astro';
+import CopyGuard from '../CopyGuard.astro';
 
 interface Props {
   /** Which menu link is the current page. */
@@ -16,18 +17,9 @@ const here = Astro.url.pathname;
 const workCurrent = nav === 'work' ? (here.replace(/\/$/, '').endsWith('/work') ? 'page' : 'true') : undefined;
 ---
 
-{/* Copy protection: a deterrent, not a lock (right-click, drag, view source, save, print). */}
+<CopyGuard />
 <script is:inline>
   (() => {
-    const editable = (t) => t instanceof Element && t.closest('input, textarea, [contenteditable]');
-    addEventListener('contextmenu', (e) => { if (!editable(e.target)) e.preventDefault(); });
-    addEventListener('dragstart', (e) => { if (e.target instanceof Element && e.target.closest('img, svg, a')) e.preventDefault(); });
-    addEventListener('keydown', (e) => {
-      const mod = e.ctrlKey || e.metaKey, c = e.code;
-      if (e.key === 'F12' || (mod && ['KeyU', 'KeyS', 'KeyP'].includes(c)) || (mod && (e.shiftKey || e.altKey) && ['KeyI', 'KeyJ', 'KeyC'].includes(c))) {
-        e.preventDefault(); e.stopPropagation();
-      }
-    }, true);
     /* the Work pill shows the next line in the list on every visit */
     const LINES = ['See Selected Works', 'See the Magic', 'Unleash the Good Stuff', 'Dive Into the Work',
       'Explore the Craft', 'Witness the Work', 'Inspect the Craft', 'Unleash the Archive'];
