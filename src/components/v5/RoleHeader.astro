@@ -5,16 +5,21 @@
    is 4.88x its font size wide, measured 2026-12-09); his accounts (HeroMarks)
    sit in the open space beside the short words, with the kit he makes it with
    under them as real app icons (AppIcons). No promise line, no Email button, no links, no post (his calls).
-   The mesh head is home-only; no name line; nothing that goes stale. */
+   The mesh head is home-only; nothing that goes stale. His name sits small at the top left as the way Home
+   (Jayson, 2026-12-15) and trades places with the title on the way (HeroSwap.astro). */
 import AppIcons from './AppIcons.astro';
 import HeroMarks from './HeroMarks.astro';
+import { PERSON } from '../../config/site';
+import { href } from '../../lib/url';
 
 interface Props {
+  /** The yaml id (social), shared with the home's role line for the swap. */
+  id: string;
   title: string;
   accounts?: { icon: 'tiktok' | 'instagram' | 'facebook'; handle: string }[];
   kit?: { name: string; icon: 'capcut' | 'edits' | 'canva' | 'photoshop' | 'illustrator' | 'after-effects' | 'premiere' | 'davinci-resolve' | 'buffer' | 'metricool' | 'tiktok-studio' | 'meta-business-suite' | 'dji' | 'indesign' | 'vscode' | 'html5' | 'css' | 'javascript' | 'astro' | 'github' | 'google-analytics' | 'search-console' | 'tag-manager' | 'creative-cloud' | 'figma' }[];
 }
-const { title, accounts = [], kit = [] } = Astro.props;
+const { id, title, accounts = [], kit = [] } = Astro.props;
 const words = title.split(' ');
 /* The side column covers the first two lines and starts at 60% of the width, so it can sit on
    the title only when those lines are short (a word of 6 letters ends near 55%). "Content
@@ -24,9 +29,14 @@ const overlay = words.length >= 3 && words.slice(0, 2).every((w) => w.length <= 
 ---
 
 <header class="v5-hero">
+  <div class="v5-wrap">
+    <a class="v5-hero__name" href={href('/')} data-cta="name-home">
+      {PERSON.name.split(' ').map((w, i) => <>{i > 0 && ' '}<span data-swap={`name-${i}`}>{w}</span></>)}<span class="visually-hidden">, home</span>
+    </a>
+  </div>
   <div class:list={['v5-wrap v5-poster', { 'v5-poster--overlay': overlay }]}>
     <h1 class="v5-poster__title" data-v5-split>
-      {words.map((w, i) => <span class="v5-poster__word">{w}{i < words.length - 1 ? ' ' : ''}</span>)}
+      {words.map((w, i) => <span class="v5-poster__word" data-swap={`role-${id}-${i}`}>{w}{i < words.length - 1 ? ' ' : ''}</span>)}
     </h1>
     <div class="v5-poster__side">
       {accounts.length > 0 && <HeroMarks accounts={accounts} />}
@@ -41,10 +51,25 @@ const overlay = words.length >= 3 && words.slice(0, 2).every((w) => w.length <= 
     </div>
   </div>
 </header>
+<script is:inline>window.v5SwapIn();</script>
 
 <style>
   .v5-hero {
-    padding-block: clamp(3rem, 8vw, 6rem) clamp(2.5rem, 6vw, 5rem);
+    padding-block: clamp(0.75rem, 2vw, 1.5rem) clamp(2.5rem, 6vw, 5rem);
+  }
+  .v5-hero__name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28em;
+    min-block-size: 44px;
+    margin-block-end: clamp(1.25rem, 3vw, 2rem);
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 0.85;
+    /* Capitals like the home title, so each word keeps its shape while it moves. */
+    text-transform: uppercase;
+    text-decoration: none;
   }
   .v5-poster {
     container-type: inline-size;

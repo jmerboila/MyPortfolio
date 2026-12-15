@@ -2,8 +2,12 @@
 /* HomeHero: the v5 home hero, the v4 hero (Jayson, 2026-12-10): his name in capitals, the mesh head
    in front, an outline copy of the name on top. Motion in scripts/v5-motion.ts ([data-v5-hero]). */
 import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Arrow from '../v3/Arrow.astro';
 import meshPortrait from '../../assets/jayson-mesh-portrait.webp';
 import { PERSON } from '../../config/site';
+import { href } from '../../lib/url';
+import { rolePath } from '../../lib/work-path';
 
 interface Props {
   /** The /v5/ home (Jayson, 2026-12-11): the head fades in big at the centre and settles, then each word
@@ -12,14 +16,13 @@ interface Props {
 }
 const { intro = false } = Astro.props;
 const words = PERSON.name.split(' ');
+/* Approved roles under the name, each a link to its page (Jayson, 2026-12-15); the words trade places with the
+   role page's title on the way (HeroSwap.astro). */
+const roles = intro ? await getCollection('roles', ({ data }) => !data.draft) : [];
 ---
 
-{/* Hide the head and name before first paint only when the intro will run; JS reveals them,
-    and a 5 s CSS fallback shows them if it never does. */}
-{intro && <script is:inline>if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('v5-intro');</script>}
-
 {/* Same hero as v4 (Jayson, 2026-12-10): his name in capitals, the mesh head in front of it, an outline
-    copy of the name on top so the letters read through the head. No line under it. */}
+    copy of the name on top so the letters read through the head. */}
 <header class:list={['v5-home', { 'v5-home--screen': intro }]} data-v5-hero data-v5-intro={intro ? '' : undefined}>
   <svg class="v5-home__defs" aria-hidden="true" focusable="false" width="0" height="0">
     <filter id="v5-home-outline" color-interpolation-filters="sRGB">
@@ -28,13 +31,43 @@ const words = PERSON.name.split(' ');
     </filter>
   </svg>
   <div class="v5-wrap v5-home__inner">
-    <h1 class="v5-home__name" data-v5-split>{words.map((w, i) => <>{i > 0 && ' '}<span class="v5-home__word">{w}</span></>)}</h1>
+    <h1 class="v5-home__name" data-v5-split>{words.map((w, i) => <>{i > 0 && ' '}<span class="v5-home__word" data-swap={`name-${i}`}>{w}</span></>)}</h1>
     <div class="v5-home__head" data-v5-head>
       <Image class="v5-home__mesh" src={meshPortrait} alt="Jayson's head rendered as a grey 3D polygon mesh, a fine wireframe traced over his face beneath swept-back hair." widths={[480, 726]} sizes="(min-width: 64rem) 30rem, 70vw" loading="eager" fetchpriority="high" />
     </div>
     <div class="v5-home__name v5-home__name--outline" aria-hidden="true" data-v5-split>{words.map((w) => <span class="v5-home__word">{w}</span>)}</div>
+    {
+      roles.length > 0 && (
+        <ul class="v5-home__roles" role="list" data-v5-roles>
+          {roles.map((r) => (
+            <li>
+              <a class="v5-home__role" href={href(rolePath(r.data.title))} data-cta="hero-role" data-role={r.id}>
+                {r.data.title.split(' ').map((w, i) => <>{i > 0 && ' '}<span class="v5-home__roleword" data-swap={`role-${r.id}-${i}`}>{w}</span></>)} <Arrow />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
   </div>
 </header>
+{/* The intro plays on the first visit only (Jayson, 2026-12-15); coming from a role page the words glide in instead.
+    v5-intro hides the head and name before the first paint; JS reveals them, and a 5 s CSS fallback shows them
+    if it never does. With storage blocked the intro plays each time. */}
+{intro && (
+  <script is:inline>
+    window.v5SwapIn();
+    (() => {
+      let seen;
+      try {
+        seen = localStorage.getItem('v5-intro-seen');
+        localStorage.setItem('v5-intro-seen', '1');
+      } catch {}
+      const root = document.documentElement;
+      if (!seen && !root.classList.contains('v5-swap') && matchMedia('(prefers-reduced-motion: no-preference)').matches) root.classList.add('v5-intro');
+    })();
+  </script>
+)}
 
 <style>
   /* Ported from the v4 hero (src/styles/v4/hero.css), name and head only. */
@@ -61,7 +94,8 @@ const words = PERSON.name.split(' ');
     z-index: 0;
     align-self: end;
     margin: 0 0 4rem;
-    font-size: clamp(3.6rem, -0.3rem + 20.3vw, 13rem);
+    /* 21.4cqi: MERCADO (4.6x its font size) always fits the column; tablets broke it in two. */
+    font-size: min(clamp(3.6rem, -0.3rem + 20.3vw, 13rem), 21.4cqi);
     font-weight: 600;
     line-height: 0.85;
     letter-spacing: -0.04em;
@@ -71,6 +105,7 @@ const words = PERSON.name.split(' ');
   }
   .v5-home__word {
     display: block;
+    white-space: nowrap;
   }
   .v5-home__head {
     position: relative;
@@ -88,6 +123,29 @@ const words = PERSON.name.split(' ');
     filter: url(#v5-home-outline);
     pointer-events: none;
   }
+  .v5-home__roles {
+    grid-area: stage;
+    position: relative;
+    z-index: 3;
+    place-self: end center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .v5-home__role {
+    display: flex;
+    align-items: center;
+    gap: 0.28em;
+    min-block-size: 44px;
+    font-size: clamp(1.25rem, 0.9rem + 1.5vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 0.86;
+    text-decoration: none;
+  }
+  .v5-home__roleword {
+    display: inline-block;
+  }
   /* The /v5/ home shows each section on its own: the hero fills the screen (Jayson, 2026-12-11). */
   .v5-home--screen {
     box-sizing: border-box;
@@ -101,7 +159,8 @@ const words = PERSON.name.split(' ');
   }
   /* Intro: hidden only while the intro will run; JS shows them, the 5 s fallback is for JS that never runs. */
   :global(.v5-intro) .v5-home :global(.v5-home__mesh),
-  :global(.v5-intro) .v5-home__name {
+  :global(.v5-intro) .v5-home__name,
+  :global(.v5-intro) .v5-home__roles {
     visibility: hidden;
     animation: v5-intro-fallback 0s 5s forwards;
   }
@@ -121,6 +180,11 @@ const words = PERSON.name.split(' ');
       text-align: right;
       font-size: 13.4cqi;
     }
+    .v5-home__roles {
+      grid-area: 3 / 1 / 4 / 3;
+      place-self: start end;
+      margin-top: 0.75rem;
+    }
     .v5-home__head {
       grid-area: 1 / 2 / 4 / 4;
       place-self: center start;
@@ -129,7 +193,7 @@ const words = PERSON.name.split(' ');
   }
   @media (max-width: 39.99rem) {
     .v5-home__inner {
-      grid-template-areas: 'head' 'name';
+      grid-template-areas: 'head' 'name' 'roles';
     }
     .v5-home__head {
       grid-area: head;
@@ -139,6 +203,10 @@ const words = PERSON.name.split(' ');
       grid-area: name;
       align-self: start;
       margin: -1.1em 0 0;
+    }
+    .v5-home__roles {
+      grid-area: roles;
+      margin-top: 0.75rem;
     }
   }
 </style>

@@ -24,6 +24,8 @@
   --v5-gutter: clamp(1.25rem, 4vw, 3rem);
   --v5-sans: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
 
+  /* Keeps the scrollbar's room from the first paint, so HeroSwap measures the final places. */
+  scrollbar-gutter: stable;
   background: var(--v5-paper);
   color: var(--v5-ink);
   font-family: var(--v5-sans);

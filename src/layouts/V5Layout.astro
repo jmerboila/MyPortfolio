@@ -8,6 +8,7 @@ import type { Props as SeoProps } from '../components/SeoHead.astro';
 import SeoHead from '../components/SeoHead.astro';
 import GoogleTagManager from '../components/GoogleTagManager.astro';
 import V5Footer from '../components/v5/V5Footer.astro';
+import HeroSwap from '../components/v5/HeroSwap.astro';
 import CopyGuard from '../components/CopyGuard.astro';
 import { SEO } from '../config/site';
 
@@ -30,6 +31,7 @@ const seo = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <SeoHead {...seo} />
     <meta name="theme-color" content="#f5f3ee" />
+    <HeroSwap />
   </head>
 
   <body id="top">

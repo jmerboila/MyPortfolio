@@ -123,6 +123,12 @@ const IMG: Partial<Record<App, string>> = { capcut: capcutIcon, buffer: bufferIc
     opacity: 1;
     translate: -50% 0;
   }
+  /* No hover, no tip: unseen, it still made phones under 375px scroll sideways. */
+  @media (hover: none) {
+    .v5-app::after {
+      content: none;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .v5-app::after {
       transition: none;

@@ -40,14 +40,25 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 rollRandom();
 
 const EASE = 'expo.out';
+const swapped = document.documentElement.classList.contains('v5-swap');
+/* A role page reached by the swap waits its turn: name and role, then accounts and tools, then the sections.
+   Milliseconds from the start of the glide; HeroSwap.astro's CSS keeps each part hidden until then. */
+const SIDE_AT = 950;
+const PAGE_AT = 1700;
+const roleSwap = swapped && !!document.querySelector('.v5-hero');
+const until = (ms: number) => Math.max(0, ((window as { v5SwapAt?: number }).v5SwapAt ?? 0) + ms - performance.now());
 const once = (trigger: Element, start = 'top 85%') => ({ trigger, start, once: true });
 
-gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+const MOTION = '(prefers-reduced-motion: no-preference)';
+
+gsap.matchMedia().add(MOTION, () => {
   const restores: Array<() => void> = [];
   /* All: the home hero has an outline copy of the name that must rise with it. */
   for (const title of document.querySelectorAll<HTMLElement>('[data-v5-split]')) {
     /* The /v5/ home name has its own intro (heroIntro). */
     if (title.closest('[data-v5-intro]')) continue;
+    /* The title has just glided in from the home (HeroSwap.astro). */
+    if (swapped) continue;
     SplitText.create(title, {
       type: 'lines',
       mask: 'lines',
@@ -62,8 +73,20 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
 
   heroHead(restores);
 
-  gsap.from('.v5-hero [data-v5-fade]', { opacity: 0, y: 16, duration: 1, ease: EASE, delay: 0.35, stagger: 0.1 });
+  /* The accounts, the tools label, then the tool icons one by one. */
+  const delay = (normal: number, swap: number) => (roleSwap ? until(SIDE_AT) / 1000 + swap : normal);
+  gsap.from('.v5-hero [data-v5-fade]', { opacity: 0, y: 16, duration: 1, ease: EASE, delay: delay(0.35, 0.2), stagger: 0.1 });
+  gsap.from('[data-v5-mark]', { opacity: 0, scale: 0.5, y: '0.2em', duration: 1, ease: EASE, delay: delay(0.7, 0), stagger: 0.12 });
+  gsap.from('.v5-hero .v5-app', { opacity: 0, y: 10, scale: 0.85, duration: 0.8, ease: EASE, delay: delay(0.9, 0.3), stagger: 0.06 });
 
+  return () => {
+    for (const r of restores) r();
+  };
+});
+
+/* Everything below the hero. */
+const pageMotion = () => gsap.matchMedia().add(MOTION, () => {
+  const restores: Array<() => void> = [];
   /* Word by word: shelf titles, their one-liners and the text inside items. */
   const WORDS = '.shelf__label, .shelf__title, .shelf__idea, .v5-proof__text';
   for (const el of gsap.utils.toArray<HTMLElement>(`.v5-reveal :is(${WORDS})`)) {
@@ -119,12 +142,6 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   const foot = document.querySelector('.v5-footer__inner');
   if (foot) gsap.from(foot, { opacity: 0, y: 16, duration: 1, ease: EASE, scrollTrigger: once(foot, 'top bottom') });
 
-  /* The hero tool icons follow the accounts, one by one. */
-  gsap.from('.v5-hero .v5-app', { opacity: 0, y: 10, scale: 0.85, duration: 0.8, ease: EASE, delay: 0.9, stagger: 0.06 });
-
-  /* The logos in the title pop in one by one once the title has risen. */
-  gsap.from('[data-v5-mark]', { opacity: 0, scale: 0.5, y: '0.2em', duration: 1, ease: EASE, delay: 0.7, stagger: 0.12 });
-
   for (const el of gsap.utils.toArray<HTMLElement>('[data-v5-count]')) {
     const node = [...el.childNodes].find((n) => n.nodeType === Node.TEXT_NODE && /\d/.test(n.textContent ?? ''));
     const match = node?.textContent?.match(/\d[\d,]*/);
@@ -157,6 +174,9 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     for (const r of restores) r();
   };
 });
+/* Just before the CSS lets the sections show, so nothing flashes. */
+if (roleSwap) setTimeout(pageMotion, until(PAGE_AT - 50));
+else pageMotion();
 
 /* Post videos (Jayson, 2026-12-09): never autoplay. The play button starts
    one with sound and hides; clicking the video pauses it and the button
@@ -185,8 +205,10 @@ function heroHead(restores: Array<() => void>): void {
   const hero = document.querySelector<HTMLElement>('[data-v5-hero]');
   const head = document.querySelector<HTMLElement>('[data-v5-head]');
   if (!hero || !head) return;
-  if (hero.hasAttribute('data-v5-intro')) heroIntro(hero, head);
-  else gsap.from(head, { autoAlpha: 0, y: 24, duration: 1, delay: 0.6, ease: EASE });
+  if (hero.hasAttribute('data-v5-intro')) {
+    /* First visit only: HomeHero.astro sets the class. */
+    if (document.documentElement.classList.contains('v5-intro')) heroIntro(hero, head);
+  } else gsap.from(head, { autoAlpha: 0, y: 24, duration: 1, delay: 0.6, ease: EASE });
 
   const img = head.querySelector('img') ?? head;
   gsap.set(img, { transformPerspective: 800 });
@@ -293,6 +315,10 @@ function heroIntro(hero: HTMLElement, head: HTMLElement): void {
     for (const s of p.chars) tl.to(s.chars, { yPercent: 0, duration: 0.6, ease: 'expo.out', stagger: 0.035 }, at);
     if (viaCentre(i)) tl.to(p.els, { x: 0, y: 0, duration: 0.8, ease: 'expo.inOut' }, at + 0.55);
   });
+
+  /* The role line follows the name. */
+  const roles = hero.querySelector('[data-v5-roles]');
+  if (roles) tl.from(roles, { autoAlpha: 0, y: 16, duration: 0.8, ease: EASE }, '-=0.35');
 
   const hurry = () => tl.timeScale(4);
   for (const t of ['wheel', 'touchstart', 'keydown']) addEventListener(t, hurry, { once: true, passive: true });

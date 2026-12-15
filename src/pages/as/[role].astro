@@ -11,6 +11,8 @@ import PostStage from '../../components/v5/PostStage.astro';
 import PostPicker from '../../components/v5/PostPicker.astro';
 import WorkStage from '../../components/v5/WorkStage.astro';
 import Shelf from '../../components/v3/Shelf.astro';
+import Arrow from '../../components/v3/Arrow.astro';
+import { href } from '../../lib/url';
 import { withMediaUrls } from '../../lib/social-media';
 import { rolePath, v5Path } from '../../lib/work-path';
 import { cover, slotId } from '../../components/v5/stage-items';
@@ -41,7 +43,7 @@ const read = d.statsRead?.toLocaleDateString('en-US', { month: 'short', day: 'nu
 ---
 
 <V5Layout title={d.title} description={d.promise} path={path} noindex={preview}>
-  <RoleHeader title={d.title} accounts={d.platforms} kit={d.tools} />
+  <RoleHeader id={role.id} title={d.title} accounts={d.platforms} kit={d.tools} />
 
   <div class="v5-wrap">
     <div class="v5-reveal">
@@ -97,6 +99,8 @@ const read = d.statsRead?.toLocaleDateString('en-US', { month: 'short', day: 'nu
         </ol>
       </Shelf>
     </div>
+
+    <p class="v5-more v5-reveal"><a href={href('/work/')} data-cta="all-work">See all my work <Arrow /></a></p>
   </div>
 
   <ContactBand ask={d.contact.ask} answer={d.contact.answer} title={d.title} role={role.id} />
@@ -119,6 +123,21 @@ const read = d.statsRead?.toLocaleDateString('en-US', { month: 'short', day: 'nu
 </V5Layout>
 
 <style>
+  .v5-more {
+    margin: 0;
+    padding-block: clamp(1.5rem, 4vw, 2.5rem);
+    border-top: 1px solid var(--v5-line);
+  }
+  .v5-more a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    min-block-size: 44px;
+    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
   .v5-how {
     display: grid;
     gap: 1rem;
