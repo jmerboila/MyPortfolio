@@ -14,7 +14,7 @@
    ========================================================================= */
 import { getCollection, render } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
-import V4ReadLayout from '../../../layouts/V4ReadLayout.astro';
+import V5Layout from '../../../layouts/V5Layout.astro';
 import PageHead from '../../../components/v3/PageHead.astro';
 import LaunchStory from '../../../components/story/LaunchStory.astro';
 import LogoIdentity from '../../../components/logo/LogoIdentity.astro';
@@ -28,8 +28,7 @@ import Arrow from '../../../components/v3/Arrow.astro';
 import { absoluteUrl, SITE_ORIGIN, SEO } from '../../../config/site';
 import { withMediaUrls } from '../../../lib/social-media';
 import { sortPosts } from '../../../config/social';
-import { CATEGORY_LABELS, type WorkCategory } from '../../../content.config';
-import { projectPath, typePath, workType } from '../../../lib/work-path';
+import { projectPath, workType, v5Path } from '../../../lib/work-path';
 import '../../../styles/social.css';
 
 export async function getStaticPaths() {
@@ -53,9 +52,12 @@ export async function getStaticPaths() {
 }
 
 const { entry, prev, next } = Astro.props;
+/* Local preview at /v5/work/<type>/<project>/ (src/pages/v5/work/): the same page plus the TL;DR card, whose
+   copy waits for Jayson's approval. Noindex. Approved: show the card here and drop the preview. */
+const preview = Astro.url.pathname.includes('/v5/');
+const at = (p: string) => (preview ? v5Path(p) : p);
 const d = entry.data;
-const type = workType(entry) as WorkCategory;
-const path = projectPath(entry);
+const path = at(projectPath(entry));
 const { Content } = await render(entry);
 
 /* A launch story (2026-09-25) replaces the classic body: the story, then the
@@ -107,12 +109,7 @@ const share = await getImage({ src: shareSrc, width: Math.min(1200, shareSrc.wid
 const shareUrl = new URL(share.src, SITE_ORIGIN).href;
 const shareSize = { width: Number(share.attributes.width), height: Number(share.attributes.height) };
 
-const crumbs = [
-  { label: 'Home', path: '/' },
-  { label: 'Work', path: '/work/' },
-  { label: CATEGORY_LABELS[type], path: typePath(type) },
-  { label: d.shortTitle ?? d.title },
-];
+const crumbs = [{ label: 'Home', path: '/' }, { label: 'Work', path: '/work/' }, { label: d.shortTitle ?? d.title }];
 
 /* CreativeWork rather than Article: this is a piece of design work, not a
    piece of writing, and answer engines resolve the distinction. It points
@@ -133,7 +130,7 @@ const schema = [
     creator: personRef,
     author: personRef,
     inLanguage: SEO.lang,
-    isPartOf: { '@id': `${absoluteUrl(typePath(type))}#collection` },
+    isPartOf: { '@id': `${absoluteUrl('/work/')}#webpage` },
     ...(d.year ? { dateCreated: d.year } : {}),
     keywords: [...new Set([...d.tags, ...d.tools])].join(', '),
     genre: d.category,
@@ -149,7 +146,7 @@ const schema = [
 ];
 ---
 
-<V4ReadLayout
+<V5Layout
   title={seoTitle}
   description={description}
   path={path}
@@ -159,6 +156,7 @@ const schema = [
   ogImageSize={shareSize}
   ogType="article"
   breadcrumbs={crumbs}
+  noindex={preview}
 >
 
   <article class="project">
@@ -384,17 +382,17 @@ const schema = [
     {campaign && <CampaignCase d={d} posts={posts} />}
 
     <nav class="project__nav container" aria-label="More projects">
-      <a class="project__nav-link" href={href(projectPath(prev))} rel="prev">
+      <a class="project__nav-link" href={href(at(projectPath(prev)))} rel="prev">
         <span>Previous</span>
         <strong>{prev.data.shortTitle ?? prev.data.title}</strong>
       </a>
-      <a class="project__nav-link project__nav-link--next" href={href(projectPath(next))} rel="next">
+      <a class="project__nav-link project__nav-link--next" href={href(at(projectPath(next)))} rel="next">
         <span>Next</span>
         <strong>{next.data.shortTitle ?? next.data.title}</strong>
       </a>
     </nav>
   </article>
-</V4ReadLayout>
+</V5Layout>
 
 <script>
   import { initSocial } from '../../../scripts/social';

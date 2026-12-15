@@ -11,7 +11,12 @@ const BASE_PATH = '/MyPortfolio';
 
 const REDIRECTS = {
   '/v3': `${BASE_PATH}/`,
-  '/social': `${BASE_PATH}/work/social/`,
+  '/social': `${BASE_PATH}/as/social-media-coordinator/`,
+  /* The v4 category pages went with v4 (2026-12-15). */
+  '/work/social': `${BASE_PATH}/as/social-media-coordinator/`,
+  '/work/logo': `${BASE_PATH}/work/`,
+  '/work/web': `${BASE_PATH}/work/`,
+  '/work/print': `${BASE_PATH}/work/`,
   '/work/mustang-gtd': `${BASE_PATH}/work/social/2026-ford-mustang-gtd/`,
   '/work/2026-ford-mustang-gtd': `${BASE_PATH}/work/social/2026-ford-mustang-gtd/`,
   '/work/devsign8-ig-safe-zone-toolkit': `${BASE_PATH}/work/social/devsign8-ig-safe-zone-toolkit/`,
@@ -61,9 +66,8 @@ export default defineConfig({
     sitemap({
       /* Case studies and the homepage are the pages worth surfacing. The
          filter keeps utility routes and redirect pages out of the index. */
-      /* /caswells/ is unlisted: sent with an application, never surfaced. */
-      /* /v5/ is the v5 pilot (2026-12-09): noindex until the swap. */
-      filter: (page) => !page.includes('/404') && !page.includes('/caswells/') && !page.includes('/v5/') && !REDIRECT_URLS.has(page),
+      /* /v5/ is the local preview of drafts, never published. */
+      filter: (page) => !page.includes('/404') && !page.includes('/v5/') && !REDIRECT_URLS.has(page),
     }),
   ],
 

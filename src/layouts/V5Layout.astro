@@ -1,7 +1,6 @@
 ---
 /* ============================================================================
-   V5Layout.astro: the v5 shell (2026-12-09). Role pages first; case pages,
-   home and /work/ move here in the rollout. Same SeoHead and GTM as v4;
+   V5Layout.astro: the v5 shell (2026-12-09). Every page uses it (2026-12-15);
    the look is src/styles/v5/base.css. Spec:
    docs/superpowers/specs/2026-12-08-v5-design.md.
    ========================================================================= */
@@ -41,6 +40,7 @@ const seo = Astro.props;
     </main>
     <V5Footer />
     <script>
+      import '../scripts/track';
       import '../scripts/video';
     </script>
     <GoogleTagManager />

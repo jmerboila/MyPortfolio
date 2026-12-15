@@ -5,7 +5,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import { href } from '../../lib/url';
-import { projectPath, v5Path } from '../../lib/work-path';
+import { projectPath } from '../../lib/work-path';
 
 interface Props {
   entry: CollectionEntry<'work'>;
@@ -16,7 +16,7 @@ const d = entry.data;
 ---
 
 <article class="v5-card">
-  <a class="v5-card__link" href={href(v5Path(projectPath(entry)))}>
+  <a class="v5-card__link" href={href(projectPath(entry))}>
     <Image class="v5-card__img" src={d.cover} alt={d.coverAlt} widths={[480, 800]} sizes="(min-width: 64rem) 36rem, 92vw" loading={first ? 'eager' : 'lazy'} />
     <h3 class="v5-card__title">{d.title}</h3>
   </a>
