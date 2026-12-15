@@ -13,9 +13,12 @@ interface Props {
   /** The /v5/ home (Jayson, 2026-12-11): the head fades in big at the centre and settles, then each word
       of the name rises at the centre and slides into place. Motion: heroIntro in scripts/v5-motion.ts. */
   intro?: boolean;
+  /** The 404 (Jayson, 2026-12-15): the same poster with its own words and one link. It enters in about a second,
+      in CSS alone: nobody waits on an error page. */
+  notFound?: { title: string; link: string };
 }
-const { intro = false } = Astro.props;
-const words = PERSON.name.split(' ');
+const { intro = false, notFound } = Astro.props;
+const words = (notFound?.title ?? PERSON.name).split(' ');
 /* Approved roles under the name, each a link to its page (Jayson, 2026-12-15); the words trade places with the
    role page's title on the way (HeroSwap.astro). */
 const roles = intro ? await getCollection('roles', ({ data }) => !data.draft) : [];
@@ -23,7 +26,7 @@ const roles = intro ? await getCollection('roles', ({ data }) => !data.draft) : 
 
 {/* Same hero as v4 (Jayson, 2026-12-10): his name in capitals, the mesh head in front of it, an outline
     copy of the name on top so the letters read through the head. */}
-<header class:list={['v5-home', { 'v5-home--screen': intro }]} data-v5-hero data-v5-intro={intro ? '' : undefined}>
+<header class:list={['v5-home', { 'v5-home--screen': intro || notFound, 'v5-home--quick': notFound }]} data-v5-hero data-v5-intro={intro || notFound ? '' : undefined}>
   <svg class="v5-home__defs" aria-hidden="true" focusable="false" width="0" height="0">
     <filter id="v5-home-outline" color-interpolation-filters="sRGB">
       <feMorphology in="SourceAlpha" operator="erode" radius="1.25" result="core"></feMorphology>
@@ -31,7 +34,7 @@ const roles = intro ? await getCollection('roles', ({ data }) => !data.draft) : 
     </filter>
   </svg>
   <div class="v5-wrap v5-home__inner">
-    <h1 class="v5-home__name" data-v5-split>{words.map((w, i) => <>{i > 0 && ' '}<span class="v5-home__word" data-swap={`name-${i}`}>{w}</span></>)}</h1>
+    <h1 class="v5-home__name" data-v5-split>{words.map((w, i) => <>{i > 0 && ' '}<span class="v5-home__word" data-swap={intro ? `name-${i}` : undefined}>{w}</span></>)}</h1>
     <div class="v5-home__head" data-v5-head>
       <Image class="v5-home__mesh" src={meshPortrait} alt="Jayson's head rendered as a grey 3D polygon mesh, a fine wireframe traced over his face beneath swept-back hair." widths={[480, 726]} sizes="(min-width: 64rem) 30rem, 70vw" loading="eager" fetchpriority="high" />
     </div>
@@ -41,12 +44,35 @@ const roles = intro ? await getCollection('roles', ({ data }) => !data.draft) : 
         <ul class="v5-home__roles" role="list" data-v5-roles>
           {roles.map((r) => (
             <li>
-              <a class="v5-home__role" href={href(rolePath(r.data.title))} data-cta="hero-role" data-role={r.id}>
+              <a class="v5-home__role" href={href(rolePath(r.data.title))} data-cta="hero-role" data-role={r.id} data-tip="Click me, see my work :)" data-tip-at="below">
                 {r.data.title.split(' ').map((w, i) => <>{i > 0 && ' '}<span class="v5-home__roleword" data-swap={`role-${r.id}-${i}`}>{w}</span></>)} <Arrow />
               </a>
             </li>
           ))}
         </ul>
+      )
+    }
+    {
+      notFound && (
+        <p class="v5-home__roles">
+          {/* Each word rolls into a random font and colour on hover, like the contact heading (ContactBand.astro). */}
+          <a class="v5-home__role v3-roll" href={href('/')} data-cta="404-home">
+            <span class="visually-hidden">{notFound.link}</span>
+            <span aria-hidden="true">
+              {notFound.link.split(' ').map((word, i) => (
+                <>
+                  {i > 0 && ' '}
+                  <span class="v3-roll__word" data-roll-word>
+                    {[...word].map((c, j) => (
+                      <span class="v3-roll__char" style={`--j:${j}`}><span class="v3-roll__inner" data-char={c}>{c}</span></span>
+                    ))}
+                  </span>
+                </>
+              ))}
+            </span>
+            <Arrow />
+          </a>
+        </p>
       )
     }
   </div>
@@ -169,6 +195,30 @@ const roles = intro ? await getCollection('roles', ({ data }) => !data.draft) : 
       visibility: visible;
     }
   }
+  .v5-home--quick .v5-home__word {
+    animation: v5-home-in 0.9s 0.1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .v5-home--quick .v5-home__word:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  .v5-home--quick .v5-home__word:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  .v5-home--quick .v5-home__word:nth-child(4) {
+    animation-delay: 0.4s;
+  }
+  .v5-home--quick .v5-home__head {
+    animation: v5-home-in 0.9s backwards;
+  }
+  .v5-home--quick .v5-home__roles {
+    animation: v5-home-in 0.9s 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  @keyframes v5-home-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
   @media (min-width: 64rem) {
     .v5-home__inner {
       grid-template: 1fr auto 1fr / 54.5fr 7.5fr 38fr;
@@ -207,6 +257,48 @@ const roles = intro ? await getCollection('roles', ({ data }) => !data.draft) : 
     .v5-home__roles {
       grid-area: roles;
       margin-top: 0.75rem;
+    }
+  }
+  /* The 404 has four short lines, centred over one another with the link centred under them (Jayson, 2026-12-15):
+     head on top on phones and tablets, beside the text on wide screens, the pair in the middle of the page. */
+  .v5-home--quick .v5-home__inner {
+    grid-template: 'head' 'name' 'roles' / 1fr;
+  }
+  .v5-home--quick .v5-home__head {
+    grid-area: head;
+    block-size: min(40svh, 26rem);
+  }
+  .v5-home--quick .v5-home__name {
+    grid-area: name;
+    margin: -1.1em 0 0;
+    font-size: min(20vw, 13svh, 8rem);
+    text-align: center;
+  }
+  .v5-home--quick .v5-home__roles {
+    grid-area: roles;
+    place-self: start center;
+    margin-top: 0.75rem;
+  }
+  @media (min-width: 64rem) {
+    .v5-home--quick .v5-home__inner {
+      grid-template: 1fr auto auto 1fr / 1fr auto auto 1fr;
+    }
+    .v5-home--quick .v5-home__head {
+      grid-area: 1 / 3 / 5 / 4;
+      block-size: min(74svh, 46rem, 70cqi);
+    }
+    .v5-home--quick .v5-home__name {
+      grid-area: 2 / 2 / 3 / 3;
+      --size: min(13.4cqi, 18svh);
+      /* The longest line runs under the head, as on the home. */
+      margin: 0 calc(var(--size) * -0.62) 0 0;
+      font-size: var(--size);
+    }
+    .v5-home--quick .v5-home__roles {
+      --size: min(13.4cqi, 18svh);
+      grid-area: 3 / 2 / 4 / 3;
+      /* The same pull as the words above, so it stays centred under them. */
+      margin-inline-end: calc(var(--size) * -0.62);
     }
   }
 </style>

@@ -30,7 +30,7 @@ const overlay = words.length >= 3 && words.slice(0, 2).every((w) => w.length <= 
 
 <header class="v5-hero">
   <div class="v5-wrap">
-    <a class="v5-hero__name" href={href('/')} data-cta="name-home">
+    <a class="v5-hero__name" href={href('/')} data-cta="name-home" data-tip="Back to home" data-tip-at="right">
       {PERSON.name.split(' ').map((w, i) => <>{i > 0 && ' '}<span data-swap={`name-${i}`}>{w}</span></>)}<span class="visually-hidden">, home</span>
     </a>
   </div>

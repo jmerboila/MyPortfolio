@@ -106,6 +106,71 @@
   letter-spacing: -0.02em;
 }
 
+/* Hover tips (Jayson, 2026-12-09; links 2026-12-15): data-tip="..." on the element. The element's own text already
+   names it, so the tip is hidden from screen readers where the browser can (the / '' form). */
+.v5 [data-tip] {
+  position: relative;
+}
+.v5 [data-tip]::after {
+  content: attr(data-tip);
+  content: attr(data-tip) / '';
+  position: absolute;
+  inset-block-end: calc(100% + 0.5rem);
+  inset-inline-start: 50%;
+  translate: -50% 0.25rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 0.4rem;
+  background: #151515;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-transform: none;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease, translate 0.18s ease;
+  z-index: 2;
+}
+.v5 [data-tip]:is(:hover, :focus-visible)::after {
+  opacity: 1;
+  translate: -50% 0;
+}
+/* Under the words, or beside them, where the space above is taken. */
+.v5 [data-tip-at]::after {
+  padding: 0.45rem 0.7rem;
+  font-size: 0.875rem;
+}
+.v5 [data-tip-at='below']::after {
+  inset-block: calc(100% + 0.25rem) auto;
+}
+.v5 [data-tip-at='right']::after {
+  inset-block: 50% auto;
+  inset-inline-start: calc(100% + 0.75rem);
+  translate: -0.25rem -50%;
+}
+.v5 [data-tip-at='right']:is(:hover, :focus-visible)::after {
+  translate: 0 -50%;
+}
+/* No hover, no tip: unseen, it still made phones under 375px scroll sideways. */
+@media (hover: none) {
+  .v5 [data-tip]:not([data-tip-hint])::after {
+    content: none;
+  }
+}
+/* Shows itself once for 4 s, phones too, where nothing can hover (set by heroIntro, first visit only). */
+.v5 [data-tip-hint]::after {
+  animation: v5-tip-hint 4s ease both;
+}
+@keyframes v5-tip-hint {
+  10%,
+  90% {
+    opacity: 1;
+    translate: -50% 0;
+  }
+}
+
 /* Footer */
 .v5-footer {
   border-top: 1px solid var(--v5-line);

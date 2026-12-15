@@ -35,7 +35,7 @@
    - Adobe Creative Cloud (2026-12-10): the app icon from Creative Cloud.exe 6.11.0.479 on his PC
      (C:\Program Files\Adobe\Adobe Creative Cloud\ACC), trimmed, 176 px.
    - Figma (2026-12-10): the app icon from Figma.exe 126.13.5 on his PC (%LOCALAPPDATA%\Figma\app-126.13.5), trimmed, 176 px.
-   Names stay for screen readers. Not links. */
+   Names stay for screen readers; the hover tip ([data-tip], styles/v5/base.css) is decoration. Not links. */
 import { BRAND_ICONS, type BrandIconName } from '../../lib/brand-icons';
 import aeRaw from '../../assets/apps/after-effects.svg?raw';
 import prRaw from '../../assets/apps/premiere.svg?raw';
@@ -95,44 +95,6 @@ const IMG: Partial<Record<App, string>> = { capcut: capcutIcon, buffer: bufferIc
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-  /* Hover tooltip with the tool's name (hero only, the one place this row shows; Jayson, 2026-12-09).
-     The visually-hidden name stays for screen readers; the tip is decoration. */
-  .v5-app {
-    position: relative;
-  }
-  .v5-app::after {
-    content: attr(data-tip);
-    position: absolute;
-    inset-block-end: calc(100% + 0.5rem);
-    inset-inline-start: 50%;
-    translate: -50% 0.25rem;
-    padding: 0.3rem 0.55rem;
-    border-radius: 0.4rem;
-    background: #151515;
-    color: #fff;
-    font-size: 0.75rem;
-    line-height: 1.2;
-    white-space: nowrap;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.18s ease, translate 0.18s ease;
-    z-index: 2;
-  }
-  .v5-app:hover::after {
-    opacity: 1;
-    translate: -50% 0;
-  }
-  /* No hover, no tip: unseen, it still made phones under 375px scroll sideways. */
-  @media (hover: none) {
-    .v5-app::after {
-      content: none;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .v5-app::after {
-      transition: none;
-    }
   }
   .v5-app__tile {
     display: grid;

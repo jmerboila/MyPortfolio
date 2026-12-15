@@ -318,7 +318,10 @@ function heroIntro(hero: HTMLElement, head: HTMLElement): void {
 
   /* The role line follows the name. */
   const roles = hero.querySelector('[data-v5-roles]');
-  if (roles) tl.from(roles, { autoAlpha: 0, y: 16, duration: 0.8, ease: EASE }, '-=0.35');
+  if (roles) {
+    tl.from(roles, { autoAlpha: 0, y: 16, duration: 0.8, ease: EASE }, '-=0.35');
+    tl.call(() => roles.querySelector('[data-tip]')?.setAttribute('data-tip-hint', ''));
+  }
 
   const hurry = () => tl.timeScale(4);
   for (const t of ['wheel', 'touchstart', 'keydown']) addEventListener(t, hurry, { once: true, passive: true });
