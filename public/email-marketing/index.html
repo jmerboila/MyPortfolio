@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Email marketing showcase</title>
+<meta name="claude:search" content="A showcase of eight lifecycle marketing emails (welcome, abandoned cart, product launch, SaaS onboarding, newsletter, seasonal sale, webinar invite and win-back) shown live in a desktop or phone frame, in light or dark mode, each with its goal, KPI, subject line and design rationale. Also a research brief on email marketing in 2026 and a comparison of ten email platforms. Reads like a design portfolio case study and strategy deck.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f3ee,#121211);--card:light-dark(#fff,#1c1c1a);--ink:light-dark(#151515,#f0eee9);--mut:light-dark(#55524c,#b5b1a8);--line:light-dark(rgb(21 21 21/.14),rgb(240 238 233/.16));--acc:light-dark(#5b3df5,#a898ff);--accbg:light-dark(#ece8ff,#25213d);--serif:'Instrument Serif',Georgia,serif;--sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+a{color:var(--acc)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(32px,4vw,46px)}
+h3{font-size:18px;margin:0 0 6px}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:62ch;color:var(--ink)}
+.mut{color:var(--mut)}.small{font-size:14px}
+.scroll{overflow-x:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.hero nav{grid-column:1/-1}
+.life ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--acc)}
+.life li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;padding:9px 0 9px 18px;position:relative;border-bottom:1px solid var(--line)}
+.life li::before{content:'';position:absolute;left:-7px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.life b{font-weight:700}
+.life span{display:flex;flex-wrap:wrap;gap:4px 14px}
+.life a{text-decoration:none;font-weight:600}.life a:hover{text-decoration:underline}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+nav.scroll{display:flex;gap:6px 18px;flex-wrap:wrap;padding-top:18px;font-weight:600}
+nav.scroll a{flex:none;text-decoration:none}
+nav.scroll a:hover{text-decoration:underline}
+/* viewer */
+#viewer{display:grid;grid-template-columns:240px minmax(0,1fr) 360px;gap:24px;align-items:start;margin-top:28px}
+#list{display:flex;flex-direction:column;gap:4px;position:sticky;top:16px}
+#list button{all:unset;cursor:pointer;display:grid;gap:1px;padding:10px 12px;border-radius:12px;min-height:44px}
+#list button small{color:var(--mut);font-size:13px}
+#list button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#list button[aria-pressed=true] small{color:inherit;opacity:.75}
+#list button:hover:not([aria-pressed=true]){background:var(--accbg)}
+.stage{background:light-dark(#e7e3da,#0b0b0a);border-radius:20px;padding:16px;display:grid;justify-items:center;gap:14px}
+.seg{display:inline-flex;background:var(--card);border-radius:999px;padding:4px;gap:2px}
+.seg button{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;font-weight:600;font-size:15px;min-height:28px}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#frame{width:100%;max-width:680px;border:0;border-radius:12px;background:#fff;height:1400px;transition:max-width .25s}
+#frame.m{max-width:375px;border-radius:28px;box-shadow:0 0 0 10px #151515}
+#frame.k{background:#000}
+.inbox{width:100%;max-width:680px;background:var(--card);border-radius:12px;padding:12px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:15px}
+.inbox i{grid-row:span 2;width:36px;height:36px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
+.inbox b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inbox span{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#notes{position:sticky;top:16px;background:var(--card);border-radius:20px;padding:22px}
+#notes .type{color:var(--acc);font-weight:700;margin:0}
+#notes h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margin:2px 0 4px}
+#notes dl{margin:16px 0 0;display:grid;gap:12px}
+#notes dt{font-weight:700;font-size:14px}
+#notes dd{margin:0;font-size:15px}
+#notes ul{margin:6px 0 0;padding-left:18px;font-size:15px;display:grid;gap:6px}
+@media(max-width:1100px){#viewer{grid-template-columns:minmax(0,1fr)}#list{position:static;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}#list button{flex:none;scroll-snap-align:start;background:var(--card)}#notes{position:static}}
+/* findings */
+#facts ol{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:0 48px}
+#facts li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+#facts li>b{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,42px);line-height:1;color:var(--acc)}
+#facts li strong{display:block;margin-bottom:4px}
+#facts li span{font-size:15px;color:var(--mut)}#facts li span strong{color:var(--ink);font-size:16px}
+@media(max-width:520px){#facts li{grid-template-columns:minmax(0,1fr);gap:6px}}
+/* platforms */
+.dark{background:#151515;color:#f0eee9;--mut:#b5b1a8;--line:rgb(240 238 233/.16);--acc:#a898ff}
+.dark a{color:#a898ff}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr);gap:20px}}
+.bar{display:grid;grid-template-columns:100px minmax(0,1fr) 56px;gap:12px;align-items:center;margin:8px 0}
+.bar i{display:block;height:22px;width:var(--w);background:#a898ff;border-radius:4px}
+.bar:first-child i{background:#f0eee9}
+.bar b{text-align:right}
+table{width:100%;border-collapse:collapse;margin-top:28px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-top:1px solid var(--line)}
+thead th{font-size:14px;color:var(--mut);font-weight:600}
+tbody th{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.1}
+#choose ol{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+#choose li{background:var(--card);border-radius:16px;padding:18px;display:grid;gap:8px}
+#choose li span{color:var(--mut);font-size:15px}
+#choose li b{font-size:18px}
+#checks ul{list-style:none;padding:0;margin:24px 0 0;columns:2 340px;column-gap:48px}
+#checks li{break-inside:avoid;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+#checks li b{display:block;font-size:16px}
+#sources ol{columns:2 340px;column-gap:48px;font-size:15px;padding-left:20px}
+#sources li{break-inside:avoid;margin-bottom:6px}
+footer{font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack th,.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack tbody th{padding-inline-start:0}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}}
+@media(prefers-reduced-motion:reduce){#frame{transition:none}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:12px">
+<div class="wrap hero">
+<div>
+<h1>Eight emails for the 2026 inbox</h1>
+<p class="lede">Email still returns more per dollar than almost any channel, but the inbox has changed: opens no longer mean much, AI reads your first lines, and Gmail, Yahoo and Outlook now turn away senders who skip authentication. These eight emails cover the customer lifecycle and are built for that inbox. Each is real, tested HTML with one goal and one number to judge it by.</p>
+</div>
+<div class="life"><p class="small mut" style="margin:0 0 8px">Where each email sits in the customer lifecycle</p><ol><li><b>Acquire</b><span><a href="#welcome">Welcome email</a></span></li><li><b>Convert</b><span><a href="#cart">Abandoned cart</a><a href="#launch">Product launch</a></span></li><li><b>Activate</b><span><a href="#onboarding">Onboarding / activation</a></span></li><li><b>Nurture</b><span><a href="#event">Webinar invitation</a></span></li><li><b>Grow</b><span><a href="#promo">Seasonal promotion</a></span></li><li><b>Retain</b><span><a href="#newsletter">Editorial newsletter</a><a href="#winback">Re-engagement / win-back</a></span></li></ol></div>
+<nav class="scroll" aria-label="Sections"><a href="#emails">The emails</a><a href="#facts">What changed</a><a href="#platforms">Platforms</a><a href="#choose">Which to choose</a><a href="#checks">How they were checked</a><a href="#sources">Sources</a></nav>
+</div>
+</header>
+
+<section id="emails" class="band" style="padding-top:12px" aria-label="Email gallery">
+<div class="wrap">
+<div id="viewer">
+<div id="list" role="group" aria-label="Choose an email"></div>
+<div class="stage">
+<div class="tools">
+<div class="seg" role="group" aria-label="Device"><button type="button" id="vDesk" aria-pressed="true">Desktop</button><button type="button" id="vMob" aria-pressed="false">Phone</button></div>
+<div class="seg" role="group" aria-label="Colour mode"><button type="button" id="vLight" aria-pressed="true">Light</button><button type="button" id="vDark" aria-pressed="false">Dark</button></div>
+</div>
+<div class="inbox" aria-label="How it looks in the inbox"><i id="ava">K</i><b id="iSub"></b><span id="iPre"></span></div>
+<iframe id="frame" title="Email preview" loading="eager"></iframe>
+</div>
+<aside id="notes" aria-live="polite"></aside>
+</div>
+<p class="small mut">All brands, people, addresses and links in these emails are fictional samples (links use the reserved .example domain), apart from the newsletter’s three reading links, which point to real sources.</p>
+</div>
+</section>
+
+<section id="facts" class="band" style="background:var(--card)">
+<div class="wrap">
+<h2>What changed, and what it means for design</h2>
+<p class="lede mut">Research current to December 17, 2026. Vendor statistics are marked as such; check pricing on vendor pages before you buy.</p>
+<ol><li><b>$36–42</b><span><strong>returned per $1 spent on email</strong>Still the most quoted channel ROI. The figures come from vendor studies (Litmus, Omnisend; the UK DMA puts it near £41 per £1), so treat them as direction, not a promise.</span></li><li><b>About 45%</b><span><strong>of tracked opens come from Apple Mail</strong>Litmus, February 2026. Apple Mail Privacy Protection preloads images, so opens are inflated. Judge emails by clicks, conversions and revenue per recipient.</span></li><li><b>5.6% vs 1.7%</b><span><strong>click rate: automated flows vs one-off campaigns</strong>Klaviyo 2026 benchmarks. Triggered emails (welcome, cart, onboarding) reach people at the moment they care, which is why lifecycle flows lead this showcase.</span></li><li><b>0.1%</b><span><strong>spam-complaint rate to stay under</strong>Google says never reach 0.3%. Gmail and Yahoo have required SPF, DKIM, DMARC and one-click unsubscribe from bulk senders since 2024; Gmail began rejecting non-compliant mail in November 2025; Outlook.com has enforced its own rules since May 5, 2025.</span></li><li><b>2 lines</b><span><strong>of AI summary can replace your preview text</strong>Apple Mail with Apple Intelligence can show a generated summary instead of your preheader, and Gmail now offers Gemini summaries. Put the point and the offer in the first lines, in live text.</span></li><li><b>10 business days</b><span><strong>to honour an unsubscribe in Canada</strong>CASL needs consent, sender identification (name, mailing address and a phone, email or web contact) and a free unsubscribe that works for 60 days after sending. Implied consent lasts 2 years after a purchase and 6 months after an inquiry.</span></li><li><b>June 28, 2025</b><span><strong>European Accessibility Act enforceable</strong>Accessible email is now a legal question as well as good practice: real text, alt text, semantic headings, sufficient contrast and readable sizes.</span></li><li><b>$3.68B</b><span><strong>Intuit’s agreed sale of Mailchimp to Bending Spoons</strong>Announced November 19, 2026, expected to close in early 2027. Mailchimp is still the most widely used platform, but buyers should expect roadmap and pricing changes.</span></li></ol>
+</div>
+</section>
+
+<section id="platforms" class="band dark">
+<div class="wrap">
+<div class="split">
+<div><h2>The platforms people actually use</h2>
+<p class="lede" style="color:#f0eee9">Mailchimp is still the most widely used, but no tool wins everywhere: the right one follows from what you sell and how you sell it.</p></div>
+<div><p class="small mut" style="margin:0 0 6px">Share of email-sending companies using each tool (Bloomberry, 2026)</p><div class="bar"><span>Mailchimp</span><i style="--w:44.8%"></i><b>44.8%</b></div><div class="bar"><span>Brevo</span><i style="--w:18.3%"></i><b>18.3%</b></div><div class="bar"><span>HubSpot</span><i style="--w:16.3%"></i><b>16.3%</b></div><div class="bar"><span>Klaviyo</span><i style="--w:13.9%"></i><b>13.9%</b></div>
+<p class="small mut">Methods disagree: TechnologyChecker counts Mailchimp on about 21% of email-marketing websites. Read shares as rank, not precision.</p></div>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th scope="col">Platform</th><th scope="col">Best for</th><th scope="col">Stand-out strength</th><th scope="col">Watch out for</th><th scope="col">Pricing (Dec 2026)</th></tr></thead>
+<tbody><tr><th scope="row">Klaviyo</th><td>Shopify and DTC brands</td><td>Deep purchase data, predictive segments, email and SMS flows in one place</td><td>Cost climbs with list size; billed on active profiles since Feb 2025</td><td>Free to 250 active profiles; then by profiles</td></tr><tr><th scope="row">Mailchimp</th><td>Small businesses wanting an all-rounder</td><td>Easy builder, 300+ integrations, familiar to most teams</td><td>Prices rise fast with contacts; free plan cut to 250 contacts in 2026; pending sale</td><td>From about $13/mo (500 contacts)</td></tr><tr><th scope="row">HubSpot</th><td>B2B teams with a sales pipeline</td><td>Email inside a full CRM: forms, lead scoring, sales hand-off, reporting</td><td>Expensive at higher tiers; priced by marketing contacts</td><td>Free tools; paid tiers by contacts</td></tr><tr><th scope="row">Brevo</th><td>Tight budgets, big lists, mixed channels</td><td>Priced by emails sent, not contacts; email, SMS, WhatsApp and transactional</td><td>Automation depth sits in higher plans</td><td>Free plan with a daily cap; Starter about $9/mo</td></tr><tr><th scope="row">ActiveCampaign</th><td>Advanced automation for SMB and B2B</td><td>The most flexible automation builder of the group, with a built-in CRM</td><td>No free-forever plan; learning curve</td><td>By contacts and plan</td></tr><tr><th scope="row">Omnisend</th><td>E-commerce on a budget</td><td>Pre-built store flows across email, SMS and push; simpler than Klaviyo</td><td>Less depth for complex data models</td><td>Free plan; then by contacts</td></tr><tr><th scope="row">Kit</th><td>Creators selling products and courses</td><td>Generous free tier, tagging, paid newsletters, creator network</td><td>Fewer design templates; light on e-commerce data</td><td>Free to 10,000 subscribers; Creator from about $25–39/mo</td></tr><tr><th scope="row">beehiiv</th><td>Newsletter publishers</td><td>Growth tools: referrals, recommendations, an ad network, hosted web archive</td><td>Not built for store-triggered flows</td><td>Free to 2,500 subscribers; Scale about $43–49/mo</td></tr><tr><th scope="row">MailerLite</th><td>Simple, affordable sending</td><td>Clean editor, landing pages and solid basics at a low price</td><td>Fewer advanced features and integrations</td><td>About $89/mo at 10,000 subscribers</td></tr><tr><th scope="row">Constant Contact</th><td>Local businesses and non-profits</td><td>Events, phone support and familiar templates</td><td>Dated automation; pricier per contact</td><td>Trial, then by contacts</td></tr></tbody></table></div>
+<p class="small mut">Prices are entry points reported in December 2026 roundups and vendor pages, in US dollars; they change often and scale with list size.</p>
+</div>
+</section>
+
+<section id="choose" class="band">
+<div class="wrap">
+<h2>Which to choose</h2>
+<ol><li><span>You sell physical products online</span><b>Klaviyo; Omnisend if budget comes first</b></li><li><span>You publish a newsletter</span><b>beehiiv for growth and ads; Kit if you sell courses or products</b></li><li><span>You sell to businesses with a sales team</span><b>HubSpot; ActiveCampaign for deeper automation at a lower price</b></li><li><span>You have a big list and a small budget</span><b>Brevo (pay per send) or MailerLite</b></li><li><span>You want one simple tool to start</span><b>MailerLite or Mailchimp</b></li></ol>
+</div>
+</section>
+
+<section id="checks" class="band" style="background:var(--card)">
+<div class="wrap">
+<h2>How every email was checked</h2>
+<p class="lede mut">Rendered at 680px and 375px in light and dark mode, then tested automatically. Before a real send, add a pass in Litmus or Email on Acid: classic Outlook for Windows renders with Word and can only be checked there.</p>
+<ul><li><b>Layout</b>600px fluid-hybrid tables with inline styles; columns stack on phones without media queries, so Gmail with non-Google accounts still gets a mobile layout</li><li><b>Outlook</b>Ghost tables and buttons that keep their padding through mso-text-raise, with text inside a solid fill (no images of buttons)</li><li><b>Dark mode</b>color-scheme meta, a dark palette for Apple Mail and Outlook for Mac, and [data-ogsc]/[data-ogsb] rules for Outlook.com</li><li><b>Accessibility</b>lang, one h1, role=&quot;presentation&quot; on every layout table, alt text on every image, nothing under 13px; WCAG AA contrast on every text element in light and dark, measured from the rendered page</li><li><b>Weight</b>Every email between 11 and 17 KB of HTML: far under the 102 KB at which Gmail clips a message</li><li><b>Compliance</b>Sender name, mailing address, contact email, why you got it, preferences and a free one-click unsubscribe link in every footer (CASL and CAN-SPAM)</li><li><b>Copy</b>Spell-checked, Canadian spelling, every weekday checked against the calendar, no invented urgency; facts in the newsletter link to their primary sources</li></ul>
+<p class="small mut">To send one for real: host the images and use absolute URLs, swap the sample links and names for your platform’s merge tags, and let the platform add List-Unsubscribe headers, with SPF, DKIM and DMARC set up on your sending domain.</p>
+</div>
+</section>
+
+<section id="sources" class="band">
+<div class="wrap">
+<h2>Sources</h2>
+<ol><li><a href="https://support.google.com/mail/answer/14229414">Google: Email sender guidelines FAQ</a></li><li><a href="https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem/4399730">Microsoft: Outlook requirements for high-volume senders</a></li><li><a href="https://crtc.gc.ca/eng/com500/faq500.htm">CRTC: Frequently asked questions about CASL</a></li><li><a href="https://laws-lois.justice.gc.ca/eng/regulations/sor-2012-36/FullText.html">Electronic Commerce Protection Regulations (CRTC)</a></li><li><a href="https://www.litmus.com/email-client-market-share">Litmus: Email client market share</a></li><li><a href="https://www.klaviyo.com/products/email-marketing/benchmarks">Klaviyo: 2026 email benchmarks by industry</a></li><li><a href="https://help.klaviyo.com/hc/en-us/articles/115000976672-How-Klaviyo-Bills-Customers">Klaviyo: How Klaviyo bills customers</a></li><li><a href="https://investors.intuit.com/news-events/press-releases/detail/1331/intuit-reports-first-quarter-results-and-enters-agreement-to-sell-mailchimp-to-bending-spoons">Intuit: Agreement to sell Mailchimp to Bending Spoons</a></li><li><a href="https://bloomberry.com/blog/the-state-of-marketing-automation-tools-in-2026/">Bloomberry: The state of marketing automation tools in 2026</a></li><li><a href="https://knak.com/blog/apple-intelligence-ios18-2/">Knak: Apple Intelligence and email</a></li><li><a href="https://www.klaviyo.com/blog/gmail-gemini-in-the-inbox">Klaviyo: Gmail’s Gemini AI is changing the inbox</a></li><li><a href="https://customer.io/learn/privacy-and-security/european-accessibility-act">Customer.io: The European Accessibility Act for email marketers</a></li><li><a href="https://sendx.io/blog/mailchimp-pricing">Mailchimp pricing analysis (SendX, 2026)</a></li><li><a href="https://ventureharbour.com/email-marketing-software-tools-one-best/">Email marketing software compared (Venture Harbour, 2026)</a></li></ol>
+</div>
+</section>
+
+<footer class="band dark" style="padding-block:28px">
+<div class="wrap">Concept work by Jayson Mercado Erboila, December 2026. <a href="https://jmerboila.github.io/MyPortfolio/">Portfolio</a></div>
+</footer>
+
+<script>
+{
+const D = [{"n": 1, "slug": "welcome", "brand": "Kettle & Kiln Coffee Roasters", "sector": "DTC coffee (e-commerce)", "type": "Welcome email", "stage": "Acquire → first purchase", "subject": "Welcome to Kettle & Kiln: your first bag is 15% off", "preheader": "Roasted Monday, shipped in 48 hours. Your welcome code is inside.", "goal": "Turn a new subscriber into a first-time buyer while the signup is fresh, and learn how they brew.", "kpi": "Placed-order rate within 14 days; revenue per recipient; brew-method click share.", "trigger": "Sent immediately on signup; email 1 of a 3-part welcome series.", "platform": "Klaviyo (Shopify data, click-based profile properties). Omnisend on a tighter budget.", "design": ["Offer in the subject, preheader, headline and code box: four chances to land the one message.", "Code set as live text, not an image, so it survives image blocking and AI summaries can read it.", "A firm expiry date (December 31, 2026) instead of vague urgency.", "Brew-method pills collect zero-party data with one tap; each click tags the profile for later segmentation.", "Warm oat and espresso palette swaps to a roasted-dark palette in dark mode; the button flips to marigold to keep contrast."], "file": "01-welcome-kettle-kiln.html", "bytes": 14324, "hd": 1548, "hm": 1689}, {"n": 2, "slug": "cart", "brand": "Wayfell Outerwear", "sector": "Outdoor apparel (e-commerce)", "type": "Abandoned cart", "stage": "Convert → recover revenue", "subject": "Still thinking it over? Your Alder Parka is saved", "preheader": "Spruce, size M, in your cart. Free shipping and 60-day returns.", "goal": "Bring a shopper back to a cart they left, by removing doubt rather than cutting price.", "kpi": "Recovered orders and revenue per recipient; checkout-start rate from the email.", "trigger": "Sent 1 hour after checkout is abandoned; email 1 of 3 (a discount, if any, waits for email 3).", "platform": "Klaviyo or Omnisend (native cart events from Shopify, WooCommerce or BigCommerce).", "design": ["The product, its variant and the total are shown exactly as they were in the cart, so returning feels safe.", "No discount in the first touch: it protects margin and avoids teaching shoppers to abandon on purpose.", "Objection handling sits under the button: shipping, returns, repairs, and a human to reply to about fit.", "Full-width button: an easy thumb target on phones.", "The two-column cart line stacks on phones with no media query, so it also works in Gmail on non-Google accounts."], "file": "02-abandoned-cart-wayfell.html", "bytes": 15039, "hd": 1128, "hm": 1488}, {"n": 3, "slug": "launch", "brand": "Solace Audio", "sector": "Consumer electronics", "type": "Product launch", "stage": "Convert → launch-day sales", "subject": "Arc One is here, and your waitlist price is ready", "preheader": "$349 CAD instead of $399, until Sunday, January 10, 2027.", "goal": "Turn waitlist demand into launch-week orders, and reward the people who raised their hand early.", "kpi": "Waitlist-to-order conversion before the deadline; launch-week revenue from email.", "trigger": "Sent to the waitlist segment at 10 a.m. local time on launch day, Tuesday, January 5, 2027. Last-chance reminder on January 10 to non-buyers only.", "platform": "Klaviyo or Mailchimp (waitlist segment and send-time by time zone).", "design": ["A dark-native design: it looks the same in light and dark inboxes, so dark mode cannot flip it unexpectedly.", "One promise per line: what it is, why it matters (three spec figures), what it costs, by when.", "The waitlist price is a real, dated deadline in the box, the subject and the preheader.", "One coral button; the specs link is a quiet text link so it never competes.", "Hero is a 2x image with a matching background colour, so the layout holds while images load or are blocked."], "file": "03-launch-solace.html", "bytes": 13335, "hd": 1461, "hm": 1522}, {"n": 4, "slug": "onboarding", "brand": "Sumwise", "sector": "SaaS (bookkeeping for freelancers)", "type": "Onboarding / activation", "stage": "Activate → reach the \"aha\" moment", "subject": "You're one step from your first tax-ready report", "preheader": "Connect your bank to Sumwise. It takes about 2 minutes.", "goal": "Get a new trial user to the one action that predicts they will stay: connecting a bank account.", "kpi": "Share of new accounts that connect a bank within 7 days (activation rate); trial-to-paid conversion.", "trigger": "Behavioural: sent 24 hours after signup only if the bank is not yet connected; stops the moment it is.", "platform": "HubSpot or ActiveCampaign (product events from the app; branch on what the user has or has not done).", "design": ["The progress bar and checklist show momentum: two steps are already done, so the last one feels small.", "One job, one button. Everything else on the page answers an objection (time, security, help).", "The security note is specific (read-only, can never move money) because vague reassurance does not lower risk.", "Built in product-UI colours so the email feels like a continuation of the app.", "The reply-to is a monitored inbox, which also earns positive engagement signals for deliverability."], "file": "04-onboarding-sumwise.html", "bytes": 13875, "hd": 1143, "hm": 1330}, {"n": 5, "slug": "newsletter", "brand": "Inbox Almanac", "sector": "Media (weekly newsletter for marketers)", "type": "Editorial newsletter", "stage": "Retain → habit and trust", "subject": "Your first line now has two readers", "preheader": "AI summaries, the sender rules that bite, and the 0.3% you must never hit.", "goal": "Earn a weekly habit: readers who open, click and reply, which keeps the list healthy and the sponsor slot valuable.", "kpi": "Click-to-open rate and unique clicks per issue; replies; sponsor click-through; unsubscribe rate below 0.3% per issue.", "trigger": "Scheduled weekly, Thursdays at 7 a.m. in each reader's time zone.", "platform": "beehiiv (growth tools, referral programme, ad network) or Kit (if the newsletter sells products).", "design": ["Text-first: no images, so it loads instantly, survives image blocking and gives AI summaries real words to read.", "A newspaper masthead and a serif reading face; one red for links and the big number.", "Scannable rhythm: lead story, a short list, one big number, three reads, and a clearly labelled sponsor slot.", "The facts in the issue are real and dated, with links to the primary sources (Google, Microsoft, CRTC).", "It closes by asking for a reply: replies are among the strongest positive signals a mailbox provider sees."], "file": "05-newsletter-inbox-almanac.html", "bytes": 16710, "hd": 2067, "hm": 2560}, {"n": 6, "slug": "promo", "brand": "Hearth & Hollow", "sector": "Home goods (retail)", "type": "Seasonal promotion", "stage": "Grow → revenue in a set window", "subject": "Boxing Week: 30% off bedding, bath and throws", "preheader": "Online only, December 26 to January 1. No code needed.", "goal": "Concentrate demand into Boxing Week, sending each reader straight to the category they care about.", "kpi": "Revenue per recipient and conversion rate; guardrails: unsubscribe and spam-complaint rates.", "trigger": "Campaign: sent on Saturday, December 26, 2026, at 7 a.m. local time; a reminder on January 1, 2027, to non-buyers.", "platform": "Mailchimp or Klaviyo (campaign plus a non-purchaser segment for the reminder).", "design": ["The offer is the hero: a 96px \"30% off\" in live text, so it reads with images off and in AI previews.", "The plum hero stays plum in every mode, so the offer looks the same to everyone.", "Four category tiles act as big tap targets and segment intent by what people click.", "Dates, time zone, exclusions and currency in plain words, so the offer cannot be misread.", "No countdown GIF: a static deadline loads everywhere and cannot show the wrong time."], "file": "06-promo-hearth-hollow.html", "bytes": 15415, "hd": 1301, "hm": 1727}, {"n": 7, "slug": "event", "brand": "Brightwell Studio", "sector": "B2B agency (lead generation)", "type": "Webinar invitation", "stage": "Nurture → qualified leads", "subject": "Live, January 21: email in the AI inbox", "preheader": "A free 45-minute session on what to change in 2027. Recording included.", "goal": "Fill a live session with the right people, then turn attendees into sales conversations.", "kpi": "Registration rate; attendance rate (live plus recording views); meetings booked within 14 days.", "trigger": "Invitation sent Tuesday, January 5, 2027, about two weeks out. Non-registrants get one follow-up a week later; registrants get reminders the day before and an hour before.", "platform": "HubSpot (forms, lists, sales hand-off in one CRM) or Brevo on a tighter budget.", "design": ["The date, time, time zone and format sit in their own box above the button: the questions people ask first.", "A timed agenda shows exactly what attendees will get for 45 minutes of their day.", "\"Can't make it live?\" turns a likely no into a registration.", "One-click calendar links for Google, Outlook and Apple raise attendance.", "The footer names the consent basis. Under CASL an inquiry gives implied consent for six months, so this goes out well inside that window."], "file": "07-event-brightwell.html", "bytes": 13433, "hd": 1286, "hm": 1519}, {"n": 8, "slug": "winback", "brand": "Paper Lantern Books", "sector": "Independent bookshop", "type": "Re-engagement / win-back", "stage": "Retain → reactivate or clean the list", "subject": "Should we keep writing to you?", "preheader": "One tap keeps your spot. If we don't hear back, we'll stop on January 15.", "goal": "Win back dormant subscribers who still care, and remove the rest before they hurt deliverability.", "kpi": "Reactivation rate (clicks on keep or monthly); share moved to monthly; spam-complaint rate on later sends.", "trigger": "Sent to subscribers with no click in 120 days; a final note one week later; non-responders are suppressed on January 15, 2027.", "platform": "Any platform with engagement segments: MailerLite or Mailchimp for a small shop.", "design": ["An honest subject line, phrased as a question that earns an answer.", "Three choices in priority order: stay, stay less, leave. A monthly option keeps people who would otherwise go.", "Making unsubscribing easy is deliberate: a clean exit beats a spam complaint every time.", "A firm, dated consequence, with reassurance that the account and store credit are untouched.", "A short \"while you were away\" list reminds lapsed readers why they joined."], "file": "08-winback-paper-lantern.html", "bytes": 12165, "hd": 1040, "hm": 1301}];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const frame = $('frame');
+let cur = 0, mobile = false, dark = false;
+$('list').innerHTML = D.map((e, i) => `<button type="button" data-i="${i}" aria-pressed="false"><span>${esc(e.type)}</span><small>${esc(e.brand)}</small></button>`).join('');
+const src = () => dark ? D[cur].file.replace('.html', '.dark.html') : D[cur].file;
+const fit = () => {
+  let h = (mobile ? D[cur].hm : D[cur].hd) + 24;
+  try { const d = frame.contentDocument; if (d && d.body && d.URL !== 'about:blank') h = Math.ceil(d.body.getBoundingClientRect().height) + 4; } catch (err) {}
+  frame.style.height = h + 'px';
+};
+const bodyObs = new ResizeObserver(() => fit());
+frame.addEventListener('load', () => {
+  fit(); bodyObs.disconnect();
+  try { const d = frame.contentDocument; if (d && d.body && d.URL !== 'about:blank') bodyObs.observe(d.body); } catch (err) {}
+});
+const show = (i, push) => {
+  cur = i; const e = D[i];
+  document.querySelectorAll('#list button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
+  frame.src = src(); fit();
+  frame.title = e.type + ' email preview: ' + e.brand;
+  $('iSub').textContent = e.brand + ' · ' + e.subject;
+  $('iPre').textContent = e.preheader;
+  $('ava').textContent = e.brand.charAt(0);
+  $('notes').innerHTML = `<p class="type">${esc(e.stage)}</p><h3>${esc(e.type)}</h3><p class="mut small" style="margin:0">${esc(e.brand)} · ${esc(e.sector)}</p>
+<dl><div><dt>Goal</dt><dd>${esc(e.goal)}</dd></div><div><dt>Measured by</dt><dd>${esc(e.kpi)}</dd></div>
+<div><dt>When it sends</dt><dd>${esc(e.trigger)}</dd></div><div><dt>Best-fit platform</dt><dd>${esc(e.platform)}</dd></div>
+<div><dt>Subject line</dt><dd>${esc(e.subject)}</dd></div><div><dt>Preview text</dt><dd>${esc(e.preheader)}</dd></div>
+<div><dt>Design decisions</dt><dd><ul>${e.design.map(d => `<li>${esc(d)}</li>`).join('')}</ul></dd></div>
+<div><dt>Weight</dt><dd>${(e.bytes / 1024).toFixed(1)} KB of HTML · <a href="${esc(e.file)}">Open the email on its own</a></dd></div></dl>`;
+  if (push && location.hash !== '#' + e.slug) history.replaceState(null, '', '#' + e.slug);
+};
+const mode = () => {
+  frame.classList.toggle('m', mobile); frame.classList.toggle('k', dark);
+  $('vDesk').setAttribute('aria-pressed', String(!mobile)); $('vMob').setAttribute('aria-pressed', String(mobile));
+  $('vLight').setAttribute('aria-pressed', String(!dark)); $('vDark').setAttribute('aria-pressed', String(dark));
+  const f = src(); fit(); frame.src = 'about:blank'; requestAnimationFrame(() => { frame.src = f; });
+};
+$('list').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) show(+b.dataset.i, true); });
+$('list').addEventListener('keydown', ev => {
+  if (!['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(ev.key)) return;
+  ev.preventDefault(); const n = (cur + (/Down|Right/.test(ev.key) ? 1 : D.length - 1)) % D.length;
+  show(n, true); document.querySelector(`#list button[data-i="${n}"]`).focus();
+});
+$('vDesk').onclick = () => { mobile = false; mode(); }; $('vMob').onclick = () => { mobile = true; mode(); };
+$('vLight').onclick = () => { dark = false; mode(); }; $('vDark').onclick = () => { dark = true; mode(); };
+const fromHash = () => { const i = D.findIndex(e => '#' + e.slug === location.hash); show(i < 0 ? 0 : i, false); };
+addEventListener('hashchange', fromHash);
+addEventListener('resize', fit);
+fromHash();
+}
+</script>
+</body>
+</html>
