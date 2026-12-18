@@ -94,7 +94,7 @@ const setActive = (i: number) => {
 };
 /* Idea 1: the top card plays its loop muted over its poster; the others pause. */
 const playIn = (c: HTMLAnchorElement, on: boolean) => {
-  if (!c.dataset.video) return;
+  if (!c.dataset.video || c.dataset.hold !== undefined) return;
   let v = c.querySelector('video');
   if (on && !v) {
     v = Object.assign(document.createElement('video'), { src: c.dataset.video, muted: true, loop: true, playsInline: true, preload: 'auto' });
@@ -113,9 +113,19 @@ if (section && wheel && !reduce) {
   section.classList.add('is-live');
   if (n > 1) {
     const step = 360 / n;
+    /* The wheel is a full circle, so the last cards would come round on the left at the start and the
+       first ones on the right at the end. A card more than half a turn from the top is hidden: at the
+       start nothing sits on the right, at the end nothing on the left (Jayson, 2026-12-18). Half a turn
+       is under the screen, so a card never vanishes in view. */
+    const hideFar = () => {
+      const p = (gsap.getProperty(wheel, 'rotation') as number) / step;
+      cards.forEach((c, j) => (c.style.visibility = Math.abs(p - j) > n / 2 ? 'hidden' : ''));
+    };
+    hideFar();
     gsap.to(wheel, {
       rotation: (n - 1) * step,
       ease: 'none',
+      onUpdate: hideFar,
       scrollTrigger: {
         trigger: section,
         start: 'top top',

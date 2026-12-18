@@ -23,6 +23,7 @@ export interface ShowItem {
   video?: { src: string; poster: string; alt: string };
   image?: { src: ImageMetadata; alt: string };
   strip?: CollectionEntry<'social'>;
+  hold?: boolean;
 }
 export interface RoleCard {
   id: string;
@@ -50,7 +51,7 @@ const posterUrl = async (src: ImageMetadata) => (await getImage({ src, width: 72
 export async function showItems(): Promise<ShowItem[]> {
   return Promise.all(
     SHOWCASE.map(async (p) => {
-      const item: ShowItem = { id: p.id, title: p.title, kind: p.kind, tools: p.tools, path: await linkPath(p.link) };
+      const item: ShowItem = { id: p.id, title: p.title, kind: p.kind, tools: p.tools, path: await linkPath(p.link), hold: p.hold };
       if (p.loop) item.video = { src: asset(p.loop.src), poster: asset(p.loop.poster), alt: p.loop.alt };
       if (p.post) {
         const raw = await getEntry('social', p.post);

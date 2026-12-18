@@ -45,6 +45,7 @@ const slidesOf = (it: ShowItem) => (it.strip && 'slides' in it.strip.data ? it.s
               data-nocase={it.path ? undefined : ''}
               data-ww-card
               data-video={it.video?.src}
+              data-hold={it.hold ? '' : undefined}
               data-alt={it.video?.alt ?? it.image?.alt}
               data-title={it.title}
               data-kind={`${it.kind}. ${it.tools}.`}

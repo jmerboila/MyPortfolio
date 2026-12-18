@@ -23,20 +23,27 @@ export interface ShowPick {
   strip?: string;
   /** A still image as the visual (a website, no video). */
   still?: { src: ImageMetadata; alt: string };
+  /** The top card shows its poster and does not play its loop; the box still plays it. */
+  hold?: boolean;
 }
 
 export const SHOWCASE: ShowPick[] = [
   // First (Jayson, 2026-12-18). Made in C:\dev\Platform Showcase\showcase-video\ (README: sites, logo sources, music).
   // Music: Pixabay 617560, no Content ID flag on 2026-12-18. The Web Designer page is a draft, so no button yet.
   { id: 'website-platforms', title: 'Websites on Seven Platforms', kind: 'Web design', tools: 'Webflow, Framer, Wix Studio, Squarespace, Shopify, WordPress, Lovable', link: { role: 'web' }, loop: { src: '/media/works/website-platforms.mp4', poster: '/media/works/website-platforms.webp', alt: 'Seven websites I designed and built, one per platform, each scrolling with "Made with" and the platform logo: Aldermoor on Webflow, Tensa on Framer, Larkspur and Rye on Wix Studio, Solana Cove on Squarespace, Maison Aurelie on Shopify, Bramblewood on WordPress, Lathwell on Lovable.' } },
-  /* Jayson's Best work picks, in his order (2026-12-11, docs/v5-best-work-list.md). */
-  { id: 'jm-design', title: 'JM Design', kind: 'Logo and branding', tools: 'Illustrator, After Effects', link: { work: 'jm-design' }, loop: { src: '/media/brand/jm-design-logo.mp4', poster: '/media/brand/jm-design-logo-poster.webp', alt: 'The JM Design monogram animating in.' } },
+  /* Jayson's Best work picks, in his order (2026-12-18). */
+  { id: 'kinetic', title: 'Kinetic Typography', kind: 'Motion design', tools: 'After Effects', link: { role: 'social', at: 'kinetic-film-reel' }, post: 'kinetic-film-reel' },
+  { id: 'color-journey', title: 'Blue Mountain: Color Journey', kind: 'Color grading film', tools: 'DJI Osmo Pocket, Premiere, After Effects', link: { role: 'social', at: 'trend-blue-mountain-color-journey' }, post: 'trend-blue-mountain-color-journey' },
+  { id: 'first-light', title: 'First Light', kind: 'Text behind objects film', tools: 'After Effects', link: { role: 'social', at: 'firstlight-hero-reel' }, post: 'firstlight-hero-reel' },
   { id: 'unf-carousel', title: 'UNF Animated Carousel', kind: 'Animated seamless carousel', tools: 'Illustrator, Photoshop, After Effects', link: { work: 'unf' }, loop: { src: '/media/works/unf-follow-the-flow.mp4', poster: '/media/works/unf-follow-the-flow.jpg', alt: 'The UNF Follow the Flow carousel in motion: white Flow Lines run across every slide.' } },
   { id: 'unf-poster', title: 'UNF Graduate Poster', kind: 'Animated poster', tools: 'Photoshop, After Effects', link: { work: 'unf' }, loop: { src: '/media/works/unf-grad-poster-motion.mp4', poster: '/media/works/unf-grad-poster-motion.jpg', alt: "UNF graduate poster in motion: a student in a VR headset under the headline Step inside your master's." } },
+  /* The series, one card per episode, side by side: each shows its cover and stays still; its box plays
+     that episode (Jayson, 2026-12-18). */
+  { id: 'do-you-know-1', title: 'Do You Know? SEO Words, Episode 1', kind: 'Reel series', tools: 'After Effects', link: { role: 'seo' }, hold: true, loop: { src: '/media/works/do-you-know-seo-ep1.mp4', poster: '/media/works/do-you-know-seo-ep1.webp', alt: 'Episode one: a word cloud of SEO terms turns, and SEO, Search Engine Optimization, lands on a blue band.' } },
+  { id: 'do-you-know-2', title: 'Do You Know? SEO Words, Episode 2', kind: 'Reel series', tools: 'After Effects', link: { role: 'seo' }, hold: true, loop: { src: '/media/works/do-you-know-seo-ep2.mp4', poster: '/media/works/do-you-know-seo-ep2.webp', alt: 'Episode two: a word cloud of local SEO terms, and SEO, Search Engine Optimization, on a purple band.' } },
+  { id: 'do-you-know-3', title: 'Do You Know? SEO Words, Episode 3', kind: 'Reel series', tools: 'After Effects', link: { role: 'seo' }, hold: true, loop: { src: '/media/works/do-you-know-seo-ep3.mp4', poster: '/media/works/do-you-know-seo-ep3.webp', alt: 'Episode three: a word cloud of website SEO terms, and SEO, Search Engine Optimization, on a green band.' } },
+  { id: 'jm-design', title: 'JM Design', kind: 'Logo and branding', tools: 'Illustrator, After Effects', link: { work: 'jm-design' }, loop: { src: '/media/brand/jm-design-logo.mp4', poster: '/media/brand/jm-design-logo-poster.webp', alt: 'The JM Design monogram animating in.' } },
   { id: 'ford', title: '2026 Ford Mustang GTD', kind: 'Seamless carousel', tools: 'Canva, Photoshop', link: { work: '2026-ford-mustang-gtd' }, strip: 'mustang-gtd-carousel', still: { src: fordSlide, alt: "Ford carousel panel one: the Ford oval above Street Legal, But Just Barely, over drifting smoke." } },
-  { id: 'first-light', title: 'First Light', kind: 'Text behind objects film', tools: 'After Effects', link: { role: 'social', at: 'firstlight-hero-reel' }, post: 'firstlight-hero-reel' },
-  { id: 'kinetic', title: 'Kinetic Typography', kind: 'Motion design', tools: 'After Effects', link: { role: 'social', at: 'kinetic-film-reel' }, post: 'kinetic-film-reel' },
-  { id: 'do-you-know', title: 'Do You Know? SEO Words', kind: 'Reel series', tools: 'After Effects', link: { role: 'seo' }, loop: { src: '/media/works/do-you-know-seo-ep1.mp4', poster: '/media/works/do-you-know-seo-ep1.webp', alt: 'Episode one: a word cloud of SEO terms turns, and SEO, Search Engine Optimization, lands on a blue band.' } },
 ];
 
 /** Option 1's focus lines (DRAFT copy): each line is proved by a figure read from that role's YAML. */
