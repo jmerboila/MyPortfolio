@@ -26,6 +26,9 @@ export interface ShowPick {
 }
 
 export const SHOWCASE: ShowPick[] = [
+  // First (Jayson, 2026-12-18). Made in C:\dev\Platform Showcase\showcase-video\ (README: sites, logo sources, music).
+  // Music: Pixabay 617560, no Content ID flag on 2026-12-18. The Web Designer page is a draft, so no button yet.
+  { id: 'website-platforms', title: 'Websites on Seven Platforms', kind: 'Web design', tools: 'Webflow, Framer, Wix Studio, Squarespace, Shopify, WordPress, Lovable', link: { role: 'web' }, loop: { src: '/media/works/website-platforms.mp4', poster: '/media/works/website-platforms.webp', alt: 'Seven websites I designed and built, one per platform, each scrolling with "Made with" and the platform logo: Aldermoor on Webflow, Tensa on Framer, Larkspur and Rye on Wix Studio, Solana Cove on Squarespace, Maison Aurelie on Shopify, Bramblewood on WordPress, Lathwell on Lovable.' } },
   /* Jayson's Best work picks, in his order (2026-12-11, docs/v5-best-work-list.md). */
   { id: 'jm-design', title: 'JM Design', kind: 'Logo and branding', tools: 'Illustrator, After Effects', link: { work: 'jm-design' }, loop: { src: '/media/brand/jm-design-logo.mp4', poster: '/media/brand/jm-design-logo-poster.webp', alt: 'The JM Design monogram animating in.' } },
   { id: 'unf-carousel', title: 'UNF Animated Carousel', kind: 'Animated seamless carousel', tools: 'Illustrator, Photoshop, After Effects', link: { work: 'unf' }, loop: { src: '/media/works/unf-follow-the-flow.mp4', poster: '/media/works/unf-follow-the-flow.jpg', alt: 'The UNF Follow the Flow carousel in motion: white Flow Lines run across every slide.' } },
