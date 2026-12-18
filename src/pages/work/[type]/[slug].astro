@@ -15,6 +15,7 @@
 import { getCollection, render } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import V5Layout from '../../../layouts/V5Layout.astro';
+import ContactBand from '../../../components/v5/ContactBand.astro';
 import PageHead from '../../../components/v3/PageHead.astro';
 import LaunchStory from '../../../components/story/LaunchStory.astro';
 import LogoIdentity from '../../../components/logo/LogoIdentity.astro';
@@ -381,17 +382,23 @@ const schema = [
     {toolkit && <ToolkitCase d={d} posts={posts} />}
     {campaign && <CampaignCase d={d} posts={posts} />}
 
-    <nav class="project__nav container" aria-label="More projects">
-      <a class="project__nav-link" href={href(at(projectPath(prev)))} rel="prev">
-        <span>Previous</span>
-        <strong>{prev.data.shortTitle ?? prev.data.title}</strong>
-      </a>
-      <a class="project__nav-link project__nav-link--next" href={href(at(projectPath(next)))} rel="next">
-        <span>Next</span>
-        <strong>{next.data.shortTitle ?? next.data.title}</strong>
-      </a>
-    </nav>
+    {
+      d.pager && (
+        <nav class="project__nav container" aria-label="More projects">
+          <a class="project__nav-link" href={href(at(projectPath(prev)))} rel="prev">
+            <span>Previous</span>
+            <strong>{prev.data.shortTitle ?? prev.data.title}</strong>
+          </a>
+          <a class="project__nav-link project__nav-link--next" href={href(at(projectPath(next)))} rel="next">
+            <span>Next</span>
+            <strong>{next.data.shortTitle ?? next.data.title}</strong>
+          </a>
+        </nav>
+      )
+    }
   </article>
+  {/* A page without previous/next ends on the contact section instead. */}
+  {!d.pager && <ContactBand ask="Got something epic in mind?" answer="Let's build it." title="Hiring" role="work" />}
 </V5Layout>
 
 <script>

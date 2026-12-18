@@ -11,12 +11,20 @@
 #   - photos: carousel frames from his iPhone and DJI Osmo Pocket footage
 #     (assets/carousel/frames); poster photo is UNF's VR Lab, About page image 14
 #   - build steps: scripts/ and scripts/jsx/ headers
+# Redesigned in two parts, the trip story in his words (Jayson, 2026-12-17). Trip photos: frames from his own videos.
+# Caption keywords: docs/research/2026-12-17-unf-caption-keywords.md. Type sizes off the page too (2026-12-17).
+# Contrast ratios, source lists and the previous/next links taken off the page (Jayson, 2026-12-17). Links:
+#   - https://unfc.ca/
+#   - https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+#   - https://practicaltypography.com/headings.html
+#   - https://www.nngroup.com/articles/text-over-images/
+#   - https://www.kapwing.com/resources/instagrams-new-grid-layout-size-and-dimensions-2025/
 title: "UNF: Innovation flows here"
 shortTitle: "UNF concepts"
-summary: "A seamless carousel and a campus screen poster in UNF's new brand, each as a still and in motion."
+summary: "A carousel and a campus poster in UNF's new brand. Both also come as short-form videos: a Reel and my animated poster."
 seoTitle: "UNF Concept Carousel and Poster"
 description: "Concept work in the University of Niagara Falls Canada brand: a seamless Instagram carousel and a graduate poster, each animated. Not official UNF content."
-intro: "Spec work in UNF's new brand: a five-slide seamless carousel and a graduate poster for campus screens, each built as a still and in motion."
+intro: "I made an Instagram carousel and a poster for campus screens in UNF's new brand, then animated both."
 category: "Concept campaign"
 cats:
   - "social"
@@ -41,12 +49,12 @@ tools:
   - "After Effects"
 featured: false
 order: 68
+pager: false
 campaign:
   heading: "The brief"
-  idea: "UNF had just launched a new brand, Innovation flows here. I made two pieces in it, each as a still and in motion, to show I can work inside their system from day one."
-  type: "Concept / spec work"
-  deliverables: ["Seamless carousel", "Carousel in motion", "Campus screen poster", "Animated poster", "Captions and timing"]
-  disclaimer: "Concept / spec work, not official UNF content."
+  idea: "UNF had just launched a new brand, Innovation flows here. I made a carousel and a poster to show I can follow a brand's rules and still tell a story."
+  type: "Concept work, not official UNF content"
+  deliverables: ["Seamless carousel", "Carousel in motion", "Campus screen poster", "Animated poster", "Captions and keywords"]
   hero:
     kind: carousel
     artboard: "../../assets/projects/unf-carousel-artboard.webp"
@@ -54,96 +62,95 @@ campaign:
     caption: "One 5400 × 1350 artboard, cut into 5 panels of 1080 × 1350: swipe it as it would run on Instagram."
     alt: "Five UNF carousel slides on one artboard, joined by white flowing lines: This building changed the world; built in 1905 on alternating current; 101 years of turning the Falls into power; today the water flows in light; and the UNF campus with Innovation flows here, it always has, and an Explore programs button."
   sections:
-    - heading: "Reading the brand"
+    - part:
+        title: "The carousel"
+        lede: "Five slides for Instagram that tell one story."
+      heading: "The idea"
       body:
-        - "Before designing anything I took the new brand apart: the logo SVG, the website's CSS and the launch assets. The idea is flow. In 1895 Tesla's patents powered the station at the Falls, and the tagline says it plainly: Innovation flows here. It always has."
-        - "The signature device is the Flow Lines: parallel ribbons of equal weight that sweep through the frame and weave behind people, so the subject sits inside the flow."
-        - "Then I audited the live Instagram grid. The designed posts use only UNF Blue, Falls Cyan, white and black, and none of the latest twelve posts showed Niagara itself. The brand's story is the Falls, so that became my brief."
-        - "Colour came next. Cyan on UNF Blue barely passes contrast, so cyan only ever marks one large, bold payoff word per slide."
+        - "UNF's new brand is about Niagara Falls, but none of their latest posts talked about it. That gap gave me my idea."
+        - "I looked through my videos from our family trip to Niagara Falls, where we did different tours and attractions. My best pick was the Niagara Power Station, where my son played with the light show."
+        - "It links the Falls to UNF's line: Innovation flows here."
+      visual:
+        kind: gallery
+        items:
+          - { src: "../../assets/projects/unf-trip-station.webp", alt: "The stone front of the Niagara Parks Power Station, with yellow flowers in front.", note: "The power station" }
+          - { src: "../../assets/projects/unf-trip-show.webp", alt: "A child seen from behind, in silhouette, as light pours down the walls of the station like a waterfall.", note: "Inside the light show" }
+          - { src: "../../assets/projects/unf-trip-son.webp", alt: "A child seen from behind, hands on hips, on a floor covered in streaks of coloured light.", note: "My son, watching it" }
+    - heading: "The story"
+      body:
+        - "I gave each slide one job, so every swipe moves the story forward."
+      visual:
+        kind: gallery
+        viewer: true
+        items:
+          - { src: "../../assets/projects/unf-slide-1.webp", alt: "Slide one: This building changed the world.", note: "1. Make people ask how" }
+          - { src: "../../assets/projects/unf-slide-2.webp", alt: "Slide two: Built in 1905 on Tesla's big idea, alternating current. AC carried the Falls' power for miles.", note: "2. Answer the question" }
+          - { src: "../../assets/projects/unf-slide-3.webp", alt: "Slide three: 101 years of turning the Falls into power.", note: "3. Show how much it mattered" }
+          - { src: "../../assets/projects/unf-slide-4.webp", alt: "Slide four: Since 2021. Today, the water flows in light.", note: "4. Bring it to today" }
+          - { src: "../../assets/projects/unf-slide-5.webp", alt: "Slide five: Study minutes from where it started. Innovation flows here. It always has.", note: "5. Connect it to UNF" }
+    - heading: "The design"
+      body:
+        - "I used Falls Cyan, one of UNF's own colours, to make the key words stand out. It's hard to read on their blue when it's small, so I kept it for the big, bold words and used white for the rest."
+        - "Headlines go from Regular to Bold, because the eye goes to the bold part first. I kept the words big for small screens, and away from the edges that Instagram trims on the profile grid."
+        - "The Flow Lines run across all five slides and pass behind my son and the building. They lead you to the next slide."
+        - "I worked out each step by hand first. Then I used scripts for the steps that repeat, like spacing the lines and timing the animation."
       visual:
         kind: table
-        caption: "The colour pairings I tested"
-        columns: ["Pairing", "Contrast", "How I used it"]
+        caption: "How I used each colour pair"
+        columns: ["Pair", "How I used it"]
         rows:
-          - ["White on UNF Blue", "7.83:1", "Any text"]
-          - ["Falls Cyan on UNF Blue", "3.12:1", "Large bold words only"]
-          - ["Falls Cyan on white", "2.51:1", "Never for text"]
-          - ["Falls Cyan on deep navy", "5.61:1", "Why the photo scrims are navy"]
-          - ["White on Graduate Magenta", "5.10:1", "The graduate accent"]
-        source: "WCAG 2.2 contrast formula (SC 1.4.3), my calculations"
-    - heading: "A type system from research"
+          - ["White on UNF Blue", "Any text"]
+          - ["Falls Cyan on UNF Blue", "Large bold words only"]
+          - ["Falls Cyan on deep navy", "Big words on dark photos"]
+          - ["Falls Cyan on white", "Never for text"]
+    - heading: "The Reel"
       body:
-        - "I researched carousel typography from the classics (Bringhurst, Butterick) to current practice, then turned it into rules: few sizes, a big jump from headline to body, and nothing under 28 px, which renders near 10 pt on a phone."
-        - "Poppins' default leading is loose, so headlines are set tight by hand, with UNF's two-weight move: the setup in Regular, the payoff in Bold."
-        - "Instagram's 3:4 profile grid trims about 34 px from each side of a cover, so every slide keeps a 96 px margin. On a seamless carousel that also leaves a text-free band around each seam: lines and photos cross the cut, words, faces and logos never do."
-      visual:
-        kind: table
-        caption: "The scale, on a 1080 × 1350 slide"
-        columns: ["Tier", "Size", "Weight"]
-        rows:
-          - ["Stat numeral", "260 to 360 px", "Bold"]
-          - ["Hero headline", "110 to 150 px", "Regular and Bold"]
-          - ["Content headline", "72 to 96 px", "Regular and Bold"]
-          - ["Body", "34 to 40 px", "Regular"]
-          - ["Label", "24 to 28 px, caps", "SemiBold"]
-        source: "Practitioner guides checked against Bringhurst, Butterick and NN/g"
-    - heading: "Follow the Flow: the carousel"
-      body:
-        - "The story runs through one building: the Niagara power station, built in 1905 on alternating current, which turned the Falls into power for 101 years and now hosts a light show. Slide five lands on the UNF campus: Innovation flows here."
-        - "Every photo is a frame from my own iPhone and DJI Osmo Pocket footage. In Photoshop I cut out the child and the building, so the Flow Lines pass behind them, and cleaned the station's roof edge with a script."
-        - "The lines are drawn from one editable spine path, which a script turns into five smooth parallel lines across the 5400 px artboard. Navy scrims are baked into the photos so the cyan stays readable."
-      visual:
-        kind: slicer
-        panels: 5
-        artboard: "../../assets/projects/unf-carousel-artboard.webp"
-        alt: "The full carousel artboard, cut into five panels, with white Flow Lines running unbroken across every seam from the light show to the UNF campus."
-    - heading: "The carousel in motion"
-      body:
-        - "For the animated version I exported the Illustrator layout as data and rebuilt it natively in After Effects: live type, shape-layer lines and a slow push-in on each photo."
-        - "Every element rises in from top to bottom, then the Flow Lines draw on last. Each slide's lines start at the exact point where the previous slide's ended, so the line keeps flowing as you swipe."
-        - "This cut swipes itself on the music: each swipe lasts one beat and lands on a bar's downbeat, and the incoming slide waits to animate until it lands."
+        - "The motion had to help people read, not distract them. So the words come in first, from top to bottom, and the lines draw on last."
+        - "Each line starts where it ended on the slide before, and every swipe lands on the beat. I built it in After Effects."
       visual:
         kind: video
         src: "/media/works/unf-follow-the-flow.mp4"
         title: "Follow the Flow: carousel in motion"
         ratio: "4 / 5"
-    - heading: "Step inside your master's: the poster"
+    - part:
+        title: "The poster"
+        lede: "One message for the screens on campus."
+      heading: "The idea"
       body:
-        - "The second piece is a 9:16 poster for campus screens. I tried three directions first, all with the same type block: the neon U in the lobby, the campus tower and the light show hall."
-        - "Then I made it specific: the MA in Digital Media and Global Communications, built around UNF's VR Lab. Magenta is UNF's colour for the graduate journey, so the Flow Lines turn magenta."
-        - "I upscaled the VR Lab photo in Photoshop and cut her out, so the lines run behind her. The layout has five levels: headline, program, the facts, a button and fine print, on 90 px margins."
+        - "The poster has a different job. People walk past a campus screen, so the message has to be quick."
+        - "I tried three ideas first, one for each location. They showed off the Flow Lines and the line Innovation flows here. They looked nice, but they didn't say anything important."
+        - "So I chose something I'm excited about: my own master's program, the MA in Digital Media and Global Communications. The photo shows a student in UNF's VR Lab."
       visual:
-        kind: image
-        src: "../../assets/projects/unf-grad-poster.webp"
-        alt: "UNF graduate poster: a student in a VR headset over a navy to blue glow with magenta flowing lines. Headline: Step inside your master's. MA in Digital Media and Global Communications, 18 months, intakes January, April, July and September, unfc.ca."
-        note: "Photo: University of Niagara Falls Canada."
-    - heading: "The poster in motion"
+        kind: gallery
+        viewer: true
+        items:
+          - { src: "../../assets/projects/unf-poster-idea-a.webp", alt: "Poster idea one: the glowing neon U sign above the line Innovation flows here.", note: "Idea 1: the neon sign" }
+          - { src: "../../assets/projects/unf-poster-idea-b.webp", alt: "Poster idea two: the UNF building above the line Innovation flows here.", note: "Idea 2: the campus" }
+          - { src: "../../assets/projects/unf-poster-idea-c.webp", alt: "Poster idea three: a child in the light show above the line Innovation flows here.", note: "Idea 3: the light show" }
+          - { src: "../../assets/projects/unf-grad-poster.webp", alt: "The final poster: a student in a VR headset with magenta flowing lines. Headline: Step inside your master's. MA in Digital Media and Global Communications, 18 months, intakes January, April, July and September, unfc.ca.", note: "Final: the VR Lab. Photo: University of Niagara Falls Canada." }
+    - heading: "The animated poster"
       body:
-        - "The animated poster speaks the carousel's motion language: the type rises top to bottom, then the magenta lines draw on, while the photo breathes in and out by 2%."
-        - "It is a 15-second seamless loop. In the last 0.8 seconds the type and lines fade out, so the first frame follows the last without a jump."
-        - "There are two cuts: a silent one for campus screens and this one, with music, for social. A script found the musical lift so the 15 seconds start on it."
+        - "You read the headline first, then the program, the details and the button. The lines are magenta, the colour UNF uses for graduate studies."
+        - "It moves like the carousel, so the two feel like one campaign. I reused the same scripts for the layout and the animation."
+        - "It loops every 15 seconds without a jump. The campus version is silent. This one has music for social."
       visual:
         kind: video
         src: "/media/works/unf-grad-poster-motion.mp4"
         title: "Step inside your master's: animated poster"
         ratio: "9 / 16"
         loop: true
-        note: "Photo: University of Niagara Falls Canada."
-    - heading: "Captions and timing"
+    - part:
+        title: "The words"
+        lede: "A planned caption for each piece."
+      heading: "Captions and keywords"
       body:
-        - "These are planned captions; the pieces never ran. They follow UNF's caption pattern: a short hook, a line or two of story, a call to action, then a few hashtags, in Canadian spelling."
-        - "The carousel leads in the feed and its motion cut follows as a Reel to reach people who don't follow UNF yet. The poster loops on campus screens, and its music cut runs as a Reel ahead of each intake."
+        - "A good caption uses the words people already search for, so I checked Google's search suggestions for Canada."
+        - "The carousel leads with Niagara Falls power station. The poster leads with master's in digital media. Each caption ends with one thing to do."
       visual:
         kind: table
         caption: "Planned captions"
         columns: ["Piece", "Caption"]
         rows:
-          - ["Carousel", "This building changed the world. Swipe to see how the Falls became power, then light, then a campus. Explore programs: link in bio. #UNF #NiagaraFalls #InnovationFlowsHere"]
-          - ["Animated poster", "Step inside your master's. The MA in Digital Media and Global Communications, 18 months, four intakes a year. Explore the program: link in bio. #UNF #GradSchool #InnovationFlowsHere"]
-  sources:
-    - { label: "University of Niagara Falls Canada", url: "https://unfc.ca/" }
-    - { label: "W3C: Contrast (Minimum), WCAG 2.2", url: "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" }
-    - { label: "Practical Typography: Headings", url: "https://practicaltypography.com/headings.html" }
-    - { label: "NN/g: Text over images", url: "https://www.nngroup.com/articles/text-over-images/" }
-    - { label: "Kapwing: Instagram's new grid size", url: "https://www.kapwing.com/resources/instagrams-new-grid-layout-size-and-dimensions-2025/" }
+          - ["Carousel", "This Niagara Falls power station changed the world. Swipe to see how it went from making power to hosting a light show. Explore programs at University of Niagara Falls Canada: link in bio. #NiagaraFalls #UNF #InnovationFlowsHere"]
+          - ["Poster", "Thinking about a master's in digital media in Canada? UNF's MA in Digital Media and Global Communications takes 18 months. Explore the program: link in bio. #DigitalMedia #GradSchool #UNF"]
 ---

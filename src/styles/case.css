@@ -183,3 +183,43 @@
 .case-sources a {
   color: var(--text-dim);
 }
+
+/* A page in parts (UNF, 2026-12-17): a big title opens each part, and on a
+   phone the carousel comes before the project details. */
+.case-part {
+  display: grid;
+  gap: var(--space-s);
+  padding-block-start: var(--space-xl);
+}
+
+.case-part h2 {
+  margin: 0;
+  font-size: clamp(2.75rem, 1.5rem + 5vw, 5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+/* The contact section after the article lines up with the page's own edge. */
+article:has(.case-part) ~ .v5-contact > .v5-wrap {
+  max-inline-size: var(--max-width);
+  padding-inline: var(--gutter);
+}
+
+@media (max-width: 63.99rem) {
+  .case:has(.case-part) {
+    gap: var(--space-xl);
+  }
+
+  .case-part {
+    padding-block-start: var(--space-m);
+  }
+
+  .case:has(.case-part) .case-open__hero {
+    order: 1;
+  }
+
+  .case:has(.case-part) .case-open__text {
+    order: 2;
+  }
+}

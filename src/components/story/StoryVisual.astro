@@ -13,6 +13,7 @@ import { Image, getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { SOCIAL_ACCOUNTS, captionParts } from '../../config/social';
 import JMMark from '../JMMark.astro';
+import SlideViewer from './SlideViewer.astro';
 import ViewerVideo from '../v3/ViewerVideo.astro';
 import SiteShowcase from '../SiteShowcase.astro';
 import { SITE_SHOTS } from '../../config/site-shots';
@@ -54,8 +55,10 @@ const fmt = (n: number, unit: string) =>
   )
 }
 
+{v.kind === 'gallery' && v.viewer && <SlideViewer items={v.items} />}
+
 {
-  v.kind === 'gallery' && (
+  v.kind === 'gallery' && !v.viewer && (
     <div class="st-v st-v--gallery">
       {v.items.map((it) => (
         <figure>

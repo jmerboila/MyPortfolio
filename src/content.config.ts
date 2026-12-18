@@ -79,7 +79,8 @@ const work = defineCollection({
     const pic = z.object({ src: image(), alt: z.string(), note: z.string().optional() });
     const storyVisual = z.discriminatedUnion('kind', [
       pic.extend({ kind: z.literal('image') }),
-      z.object({ kind: z.literal('gallery'), items: z.array(pic).min(1) }),
+      /* viewer: one large picture at a time with Back and Next (SlideViewer.astro). */
+      z.object({ kind: z.literal('gallery'), items: z.array(pic).min(1), viewer: z.boolean().optional() }),
       z.object({
         kind: z.literal('chart'),
         groups: z
@@ -256,6 +257,8 @@ const work = defineCollection({
       /* Lower sorts first. Ties fall back to title, so ordering is stable
          rather than dependent on filesystem order. */
       order: z.number().default(100),
+      /** Previous/next project links at the foot of the page. */
+      pager: z.boolean().default(true),
       /* A live site, Behance post or Instagram link. */
       /* z.url(), not z.string().url() — the chained form is deprecated in the
          zod version Astro 7 bundles. */
@@ -429,7 +432,7 @@ const work = defineCollection({
           idea: z.string().max(200),
           type: z.string(),
           deliverables: z.array(z.string()).min(2).max(6),
-          disclaimer: z.string(),
+          disclaimer: z.string().optional(),
           hero: z.discriminatedUnion('kind', [
             /* The Seamless Carousel in a phone frame, sliced from one artboard. */
             z.object({ kind: z.literal('carousel'), artboard: image(), panels: z.number().int().min(2).max(10), alt: z.string(), caption: z.string().optional() }),
@@ -439,6 +442,8 @@ const work = defineCollection({
           sections: z
             .array(
               z.object({
+                /* Starts a new part of the page: a big title above this section (UNF, 2026-12-17). */
+                part: z.object({ title: z.string(), lede: z.string() }).optional(),
                 heading: z.string(),
                 /* An anchor other pages link to, e.g. "measure". */
                 anchor: z.string().optional(),

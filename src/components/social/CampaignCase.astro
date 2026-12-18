@@ -39,7 +39,7 @@ const pick = (ids: string[]) => ids.map((id) => posts.find((p) => p.id === id ||
         <div><dt>Deliverables</dt><dd>{c.deliverables.join(', ')}</dd></div>
         {d.tools.length > 0 && <div><dt>Tools</dt><dd>{d.tools.join(', ')}</dd></div>}
       </dl>
-      <p class="case-small">{c.disclaimer}</p>
+      {c.disclaimer && <p class="case-small">{c.disclaimer}</p>}
     </div>
     <div class="case-open__hero" data-sp-feed>
       {c.hero.kind === 'carousel' && <CarouselSwiper artboard={c.hero.artboard} panels={c.hero.panels} alt={c.hero.alt} label={d.title} frame="instagram" caption={c.hero.caption} />}
@@ -52,28 +52,36 @@ const pick = (ids: string[]) => ids.map((id) => posts.find((p) => p.id === id ||
       const num = n(i + 2);
       const shown = s.posts ? pick(s.posts) : [];
       return (
-        <section class="case-sec" id={s.anchor} aria-labelledby={`case-h-${num}`}>
-          <h2 id={`case-h-${num}`} class="case-h"><span class="case-num">{num}</span> {s.heading}</h2>
-          <div class:list={['case-body', s.visual && 'case-body--split']}>
-            <div class="case-text">{s.body.map((p) => <p class="case-lede">{p}</p>)}</div>
-            {s.visual && (
-              <div class="case-visual">
-                <StoryVisual visual={s.visual} results={c.results} />
+        <>
+          {s.part && (
+            <header class="case-part">
+              <h2>{s.part.title}</h2>
+              <p class="case-lede">{s.part.lede}</p>
+            </header>
+          )}
+          <section class="case-sec" id={s.anchor} aria-labelledby={`case-h-${num}`}>
+            <h2 id={`case-h-${num}`} class="case-h"><span class="case-num">{num}</span> {s.heading}</h2>
+            <div class:list={['case-body', s.visual && 'case-body--split']}>
+              <div class="case-text">{s.body.map((p) => <p class="case-lede">{p}</p>)}</div>
+              {s.visual && (
+                <div class="case-visual">
+                  <StoryVisual visual={s.visual} results={c.results} />
+                </div>
+              )}
+            </div>
+            {shown.length > 0 && (
+              <div class="case-posts" data-sp-feed>
+                <PostRow posts={shown} label={`${d.title}: ${s.heading}`} />
               </div>
             )}
-          </div>
-          {shown.length > 0 && (
-            <div class="case-posts" data-sp-feed>
-              <PostRow posts={shown} label={`${d.title}: ${s.heading}`} />
-            </div>
-          )}
-          {(s.visual?.kind === 'results' || s.anchor === 'measure') && c.results && c.results.next.length > 0 && (
-            <div class="case-next">
-              <h3 class="case-sub">What I'd test next</h3>
-              <ul>{c.results.next.map((x) => <li>{x}</li>)}</ul>
-            </div>
-          )}
-        </section>
+            {(s.visual?.kind === 'results' || s.anchor === 'measure') && c.results && c.results.next.length > 0 && (
+              <div class="case-next">
+                <h3 class="case-sub">What I'd test next</h3>
+                <ul>{c.results.next.map((x) => <li>{x}</li>)}</ul>
+              </div>
+            )}
+          </section>
+        </>
       );
     })
   }
