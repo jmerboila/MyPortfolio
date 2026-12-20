@@ -158,7 +158,7 @@ sites:
     alt: 'The Bramblewood Dental homepage: the headline "Gentle dental care for every age in the family", everyday care, a first visit in three steps, why the clinic feels calm, opening hours and a way to request a visit.'
     brief: "A family dental clinic in Markham needs nervous patients to feel at ease and book a visit."
     decision: "A calm first visit, told in three steps, comes before the booking form."
-    built: "Wix Studio, rebuilt by hand from the WordPress block theme I made first."
+    built: "WordPress."
     result: "98 for accessibility, and 100 for speed on desktop, in Google's PageSpeed Insights."
     url: "https://www.devsign8.com/templates/preview/?t=bramblewood-dental"
     speed: { performance: 74, accessibility: 98, practices: 96, seo: 100, desktop: 100 }
