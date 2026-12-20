@@ -51,5 +51,5 @@ export const FOCUS_LINES = [
   { line: 'Social posts people find on their own.', role: 'social', figure: '4 in 5' },
   { line: 'Motion that stops the scroll.', role: 'motion', figure: '2,818' },
   { line: 'Footage I shoot and edit myself.', role: 'content', figure: '855' },
-  { line: 'Websites that load fast.', role: 'web', figure: '97' },
+  { line: 'Websites everyone can use.', role: 'web', figure: '100' }, // web.yaml: 100 for accessibility on 5 of the top 8 sites (scores 2026-12-19)
 ] as const;

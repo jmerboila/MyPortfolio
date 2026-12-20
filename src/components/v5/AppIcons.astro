@@ -30,8 +30,13 @@
      After Effects folder; shown as an <img> because its <style> classes would leak if inlined.
    - InDesign (2026-12-10): Adobe's product SVG product-rune-IDSN.svg from the same After Effects folder, as an <img>.
    - VS Code (2026-12-10): the app icon from Code.exe 1.149.0 on his PC (%LOCALAPPDATA%\Programs\Microsoft VS Code), trimmed, 176 px.
-   - HTML5, CSS, JavaScript, Astro, GitHub, Google Analytics, Search Console, Tag Manager (2026-12-10): simple-icons
-     marks (CC0) on the black tile, like DJI and Buffer; not the apps' own icons (web tools ship none to copy).
+   - Official colours (Jayson, 2026-12-16; white simple-icons marks on black before). All read 2026-12-16:
+     HTML5: W3C's badge (w3.org/html/logo, CC BY 3.0). CSS: the CSS-Next logo (github.com/CSS-Next/logo.css).
+     JavaScript: the community JS logo (github.com/voodootikigod/logo.js, MIT; the language has no official one).
+     Astro: the gradient icon for dark grounds (astro.build/press). GitHub: Google Play listing (com.github.android).
+     GSAP: the site's own touch icon (gsap.com/apple-touch-icon.png, 180 px).
+     Google Analytics, Tag Manager: Google's product icons (gstatic.com/analytics-suite/header/suite/v2/).
+     Search Console: the symbol of logo_search_console.svg (gstatic.com/search-console/scfe/), wordmark left off.
    - Adobe Creative Cloud (2026-12-10): the app icon from Creative Cloud.exe 6.11.0.479 on his PC
      (C:\Program Files\Adobe\Adobe Creative Cloud\ACC), trimmed, 176 px.
    - Figma (2026-12-10): the app icon from Figma.exe 126.13.5 on his PC (%LOCALAPPDATA%\Figma\app-126.13.5), trimmed, 176 px.
@@ -51,10 +56,19 @@ import editsIcon from '../../assets/apps/edits.png?url';
 import aiIcon from '../../assets/apps/illustrator.svg?url';
 import idIcon from '../../assets/apps/indesign.svg?url';
 import vscodeIcon from '../../assets/apps/vscode.png?url';
+import gsapIcon from '../../assets/apps/gsap.png?url';
 import ccIcon from '../../assets/apps/creative-cloud.png?url';
 import figmaIcon from '../../assets/apps/figma.png?url';
+import html5Icon from '../../assets/apps/html5.svg?url';
+import cssIcon from '../../assets/apps/css.svg?url';
+import jsIcon from '../../assets/apps/javascript.svg?url';
+import astroIcon from '../../assets/apps/astro.svg?url';
+import githubIcon from '../../assets/apps/github.png?url';
+import gaIcon from '../../assets/apps/google-analytics.svg?url';
+import gscIcon from '../../assets/apps/search-console.svg?url';
+import gtmIcon from '../../assets/apps/tag-manager.svg?url';
 
-type App = 'capcut' | 'edits' | 'canva' | 'photoshop' | 'illustrator' | 'after-effects' | 'premiere' | 'davinci-resolve' | 'buffer' | 'metricool' | 'tiktok-studio' | 'meta-business-suite' | 'dji' | 'indesign' | 'vscode' | 'html5' | 'css' | 'javascript' | 'astro' | 'github' | 'google-analytics' | 'search-console' | 'tag-manager' | 'creative-cloud' | 'figma';
+type App = 'capcut' | 'edits' | 'canva' | 'photoshop' | 'illustrator' | 'after-effects' | 'premiere' | 'davinci-resolve' | 'buffer' | 'metricool' | 'tiktok-studio' | 'meta-business-suite' | 'dji' | 'indesign' | 'vscode' | 'html5' | 'css' | 'javascript' | 'astro' | 'github' | 'google-analytics' | 'search-console' | 'tag-manager' | 'creative-cloud' | 'figma' | 'gsap';
 interface Props {
   apps: { name: string; icon: App }[];
 }
@@ -67,7 +81,9 @@ const clean = (svg: string) =>
     .replace(/<svg([^>]*?)\swidth="\d+"\sheight="\d+"/, '<svg$1')
     .replace('<svg', '<svg aria-hidden="true" focusable="false"');
 const ADOBE: Partial<Record<App, string>> = { 'after-effects': clean(aeRaw), premiere: clean(prRaw) };
-const IMG: Partial<Record<App, string>> = { capcut: capcutIcon, buffer: bufferIcon, metricool: metricoolIcon, edits: editsIcon, canva: canvaIcon, photoshop: psIcon, illustrator: aiIcon, indesign: idIcon, vscode: vscodeIcon, 'davinci-resolve': resolveIcon, 'tiktok-studio': ttStudioIcon, 'meta-business-suite': mbsIcon, 'creative-cloud': ccIcon, figma: figmaIcon };
+const IMG: Partial<Record<App, string>> = { capcut: capcutIcon, buffer: bufferIcon, metricool: metricoolIcon, edits: editsIcon, canva: canvaIcon, photoshop: psIcon, illustrator: aiIcon, indesign: idIcon, vscode: vscodeIcon, 'davinci-resolve': resolveIcon, 'tiktok-studio': ttStudioIcon, 'meta-business-suite': mbsIcon, 'creative-cloud': ccIcon, figma: figmaIcon, html5: html5Icon, css: cssIcon, javascript: jsIcon, astro: astroIcon, gsap: gsapIcon, github: githubIcon, 'google-analytics': gaIcon, 'search-console': gscIcon, 'tag-manager': gtmIcon };
+/* Bare symbols with no tile of their own sit on a white one (Astro on its dark). */
+const SYMBOL: App[] = ['vscode', 'html5', 'astro', 'google-analytics', 'search-console', 'tag-manager'];
 ---
 
 <ul class="v5-apps">
@@ -77,7 +93,7 @@ const IMG: Partial<Record<App, string>> = { capcut: capcutIcon, buffer: bufferIc
         {ADOBE[a.icon] ? (
           <span class="v5-app__tile v5-app__tile--adobe" set:html={ADOBE[a.icon]} />
         ) : IMG[a.icon] ? (
-          <img class="v5-app__tile v5-app__tile--img" src={IMG[a.icon]} alt="" width="44" height="44" />
+          <img class:list={['v5-app__tile v5-app__tile--img', { 'v5-app__tile--symbol': SYMBOL.includes(a.icon) }]} src={IMG[a.icon]} alt="" width="44" height="44" />
         ) : (
           <span class="v5-app__tile" aria-hidden="true" set:html={BRAND_ICONS[a.icon as BrandIconName]} />
         )}
@@ -120,6 +136,14 @@ const IMG: Partial<Record<App, string>> = { capcut: capcutIcon, buffer: bufferIc
   .v5-app__tile--img {
     background: none;
     object-fit: contain;
+  }
+  .v5-app__tile--symbol {
+    box-sizing: border-box;
+    padding: 0.4rem;
+    background: #fff;
+  }
+  .v5-app--astro .v5-app__tile--symbol {
+    background: #17191e;
   }
   .v5-app__tile--adobe :global(svg) {
     inline-size: 100%;

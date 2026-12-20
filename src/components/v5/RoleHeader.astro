@@ -9,6 +9,7 @@
    (Jayson, 2026-12-15) and trades places with the title on the way (HeroSwap.astro). */
 import AppIcons from './AppIcons.astro';
 import HeroMarks from './HeroMarks.astro';
+import type { ComponentProps } from 'astro/types';
 import { PERSON } from '../../config/site';
 import { href } from '../../lib/url';
 
@@ -16,8 +17,8 @@ interface Props {
   /** The yaml id (social), shared with the home's role line for the swap. */
   id: string;
   title: string;
-  accounts?: { icon: 'tiktok' | 'instagram' | 'facebook'; handle: string }[];
-  kit?: { name: string; icon: 'capcut' | 'edits' | 'canva' | 'photoshop' | 'illustrator' | 'after-effects' | 'premiere' | 'davinci-resolve' | 'buffer' | 'metricool' | 'tiktok-studio' | 'meta-business-suite' | 'dji' | 'indesign' | 'vscode' | 'html5' | 'css' | 'javascript' | 'astro' | 'github' | 'google-analytics' | 'search-console' | 'tag-manager' | 'creative-cloud' | 'figma' }[];
+  accounts?: ComponentProps<typeof HeroMarks>['accounts'];
+  kit?: { name: string; icon: 'capcut' | 'edits' | 'canva' | 'photoshop' | 'illustrator' | 'after-effects' | 'premiere' | 'davinci-resolve' | 'buffer' | 'metricool' | 'tiktok-studio' | 'meta-business-suite' | 'dji' | 'indesign' | 'vscode' | 'html5' | 'css' | 'javascript' | 'astro' | 'github' | 'google-analytics' | 'search-console' | 'tag-manager' | 'creative-cloud' | 'figma' | 'gsap' }[];
 }
 const { id, title, accounts = [], kit = [] } = Astro.props;
 const words = title.split(' ');
@@ -25,7 +26,11 @@ const words = title.split(' ');
    the title only when those lines are short (a word of 6 letters ends near 55%). "Content
    Creator" and the other two-word titles ran under it (2026-12-10), so they stack instead.
    shortcut: letter count stands in for measured width; measure if the font changes. */
-const overlay = words.length >= 3 && words.slice(0, 2).every((w) => w.length <= 6);
+const threeLines = words.length >= 3 && words.slice(0, 2).every((w) => w.length <= 6);
+/* "Web Designer" (Jayson, 2026-12-16: the Social layout): "Designer" is 3.73x its font size wide, so a bigger
+   size makes it fill the width, and the side column fits beside "Web" (ends at 52%). */
+const twoLines = words.length === 2 && words[0]!.length <= 3 && words[1]!.length <= 8;
+const overlay = threeLines || twoLines;
 ---
 
 <header class="v5-hero">
@@ -34,7 +39,7 @@ const overlay = words.length >= 3 && words.slice(0, 2).every((w) => w.length <= 
       {PERSON.name.split(' ').map((w, i) => <>{i > 0 && ' '}<span data-swap={`name-${i}`}>{w}</span></>)}<span class="visually-hidden">, home</span>
     </a>
   </div>
-  <div class:list={['v5-wrap v5-poster', { 'v5-poster--overlay': overlay }]}>
+  <div class:list={['v5-wrap v5-poster', { 'v5-poster--overlay': overlay, 'v5-poster--two': twoLines }]}>
     <h1 class="v5-poster__title" data-v5-split>
       {words.map((w, i) => <span class="v5-poster__word" data-swap={`role-${id}-${i}`}>{w}{i < words.length - 1 ? ' ' : ''}</span>)}
     </h1>
@@ -84,6 +89,9 @@ const overlay = words.length >= 3 && words.slice(0, 2).every((w) => w.length <= 
     letter-spacing: -0.045em;
     margin: 0;
   }
+  .v5-poster--two .v5-poster__title {
+    font-size: 26.4cqi;
+  }
   .v5-poster__word {
     display: block;
     white-space: nowrap;
@@ -117,6 +125,12 @@ const overlay = words.length >= 3 && words.slice(0, 2).every((w) => w.length <= 
   }
   .v5-poster__kit {
     margin-top: 1.25rem;
+  }
+  /* One line of room beside "Web", not two: tighter rows, so the tools stay clear of "Designer". */
+  @media (min-width: 72rem) {
+    .v5-poster--two .v5-poster__kit {
+      margin-top: 1rem;
+    }
   }
   .v5-poster__kitlabel {
     margin: 0 0 0.6rem;

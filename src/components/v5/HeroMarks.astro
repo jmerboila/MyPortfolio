@@ -4,30 +4,46 @@
    tile (TikTok note with its cyan and red offsets on black, Instagram glyph on
    the app gradient; glyphs from simple-icons, CC0, never redrawn; Facebook is
    its full blue Google Play app icon, Jayson's pick 2026-12-10), the platform name and his handle. Not links (his call).
-   v5-motion.ts pops the tiles in once after the title rises. */
-import { BRAND_ICONS } from '../../lib/brand-icons';
+   v5-motion.ts pops the tiles in once after the title rises.
+   Website platforms (web role, Jayson, 2026-12-16): each vendor's own colour icon beside its name.
+   Sources, all read 2026-12-16 and resized to 176 px:
+   - WordPress: WordPress.com's own web icon (s1.wp.com/i/webclip.png); Jayson turned down the pale Play Store tile.
+   - Wix (com.wix.admin) and Shopify (com.shopify.mobile): Google Play listings.
+   - Squarespace: the apple-touch-icon of squarespace.com.
+   - Lovable: App Store listing (dev.lovable.build), white tile; the Play tile is cream and fades into the paper.
+   - Webflow: the apple-touch-icon of webflow.com. Framer: the apple-touch-icon of framer.com (its real icon is black). */
+import { BRAND_ICONS, type BrandIconName } from '../../lib/brand-icons';
 import facebookIcon from '../../assets/apps/facebook.png?url';
+import wordpressIcon from '../../assets/apps/wordpress.png?url';
+import shopifyIcon from '../../assets/apps/shopify.png?url';
+import wixIcon from '../../assets/apps/wix.png?url';
+import squarespaceIcon from '../../assets/apps/squarespace.png?url';
+import webflowIcon from '../../assets/apps/webflow.png?url';
+import lovableIcon from '../../assets/apps/lovable.png?url';
+import framerIcon from '../../assets/apps/framer.png?url';
 
-type Mark = 'tiktok' | 'instagram' | 'facebook';
+type Mark = 'tiktok' | 'instagram' | 'facebook' | 'wordpress' | 'shopify' | 'wix' | 'squarespace' | 'webflow' | 'lovable' | 'framer';
 interface Props {
-  accounts: { icon: Mark; handle: string }[];
+  accounts: { icon: Mark; handle?: string }[];
 }
 const { accounts } = Astro.props;
-const NAMES: Record<Mark, string> = { tiktok: 'TikTok', instagram: 'Instagram', facebook: 'Facebook' };
+const NAMES: Record<Mark, string> = { tiktok: 'TikTok', instagram: 'Instagram', facebook: 'Facebook', wordpress: 'WordPress', shopify: 'Shopify', wix: 'Wix', squarespace: 'Squarespace', webflow: 'Webflow', lovable: 'Lovable', framer: 'Framer' };
+const IMG: Partial<Record<Mark, string>> = { facebook: facebookIcon, wordpress: wordpressIcon, shopify: shopifyIcon, wix: wixIcon, squarespace: squarespaceIcon, webflow: webflowIcon, lovable: lovableIcon, framer: framerIcon };
+const builders = accounts.every((a) => !a.handle);
 ---
 
-<ul class="v5-accounts">
+<ul class:list={['v5-accounts', { 'v5-accounts--builders': builders }]} aria-label={builders ? 'Platforms I build on' : undefined}>
   {
     accounts.map((a) => (
       <li class="v5-account" data-v5-fade>
-        {a.icon === 'facebook' ? (
-          <img class="v5-mark v5-mark--facebook" data-v5-mark aria-hidden="true" src={facebookIcon} alt="" width="52" height="52" />
+        {IMG[a.icon] ? (
+          <img class={`v5-mark v5-mark--img v5-mark--${a.icon}`} data-v5-mark aria-hidden="true" src={IMG[a.icon]} alt="" width="52" height="52" />
         ) : (
-          <span class={`v5-mark v5-mark--${a.icon}`} data-v5-mark aria-hidden="true" set:html={BRAND_ICONS[a.icon]} />
+          <span class={`v5-mark v5-mark--${a.icon}`} data-v5-mark aria-hidden="true" set:html={BRAND_ICONS[a.icon as BrandIconName]} />
         )}
         <span class="v5-account__text">
-          <span class="v5-account__platform">{NAMES[a.icon]}</span>
-          <span class="v5-account__handle">{a.handle}</span>
+          {a.handle && <span class="v5-account__platform">{NAMES[a.icon]}</span>}
+          <span class="v5-account__handle">{a.handle ?? NAMES[a.icon]}</span>
         </span>
       </li>
     ))
@@ -91,7 +107,47 @@ const NAMES: Record<Mark, string> = { tiktok: 'TikTok', instagram: 'Instagram', 
     background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
     color: #fff;
   }
-  .v5-mark--facebook {
+  .v5-mark--img {
+    background: #fff;
     object-fit: cover;
+  }
+  /* Website platforms: the accounts list in pairs; four a row on tablets, where it sits under the title. */
+  .v5-accounts--builders {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.75rem, 1fr));
+  }
+  .v5-accounts--builders .v5-account {
+    gap: 0.75rem;
+    padding-block: 0.6rem;
+  }
+  .v5-accounts--builders .v5-account__handle {
+    font-size: 1.2rem;
+  }
+  /* The last one closes its row, so the hairline runs the full width. */
+  .v5-accounts--builders .v5-account:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  @media (min-width: 40rem) and (max-width: 71.99rem) {
+    .v5-accounts--builders {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .v5-accounts--builders .v5-account:last-child:nth-child(4n + 3) {
+      grid-column: span 2;
+    }
+  }
+  /* Beside "Web": three a row, as wide as their names, so the tools below stay clear of "Designer". */
+  @media (min-width: 72rem) {
+    .v5-accounts--builders {
+      grid-template-columns: repeat(3, auto);
+    }
+    .v5-accounts--builders .v5-account {
+      gap: 0.6rem;
+      padding-block: 0.45rem;
+    }
+    .v5-accounts--builders .v5-mark {
+      inline-size: 2.5rem;
+      block-size: 2.5rem;
+      border-radius: 0.65rem;
+    }
   }
 </style>

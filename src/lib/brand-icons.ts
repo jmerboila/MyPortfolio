@@ -13,15 +13,6 @@ import tiktokRaw from 'simple-icons/icons/tiktok.svg?raw';
 import facebookRaw from 'simple-icons/icons/facebook.svg?raw';
 import djiRaw from 'simple-icons/icons/dji.svg?raw';
 import bufferRaw from 'simple-icons/icons/buffer.svg?raw';
-/* v5 web and marketing tool rows (2026-12-10): CC0 marks, not the apps' own icons (no app ships one to copy). */
-import html5Raw from 'simple-icons/icons/html5.svg?raw';
-import cssRaw from 'simple-icons/icons/css.svg?raw';
-import javascriptRaw from 'simple-icons/icons/javascript.svg?raw';
-import astroRaw from 'simple-icons/icons/astro.svg?raw';
-import githubRaw from 'simple-icons/icons/github.svg?raw';
-import google_analyticsRaw from 'simple-icons/icons/googleanalytics.svg?raw';
-import search_consoleRaw from 'simple-icons/icons/googlesearchconsole.svg?raw';
-import tag_managerRaw from 'simple-icons/icons/googletagmanager.svg?raw';
 
 function clean(svg: string): string {
   return svg
@@ -41,14 +32,6 @@ export const BRAND_ICONS = {
   facebook: clean(facebookRaw),
   dji: clean(djiRaw),
   buffer: clean(bufferRaw),
-  'html5': clean(html5Raw),
-  'css': clean(cssRaw),
-  'javascript': clean(javascriptRaw),
-  'astro': clean(astroRaw),
-  'github': clean(githubRaw),
-  'google-analytics': clean(google_analyticsRaw),
-  'search-console': clean(search_consoleRaw),
-  'tag-manager': clean(tag_managerRaw),
 } as const;
 
 export type BrandIconName = keyof typeof BRAND_ICONS;

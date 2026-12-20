@@ -1,0 +1,201 @@
+# DRAFT copy for Jayson's one review (2026-12-10, built without stopping per CLAUDE.md). Research:
+# docs/research/2026-12-10-roles-batch-briefs.md (web). Numbers: native analytics read 2026-12-09/10 (TikTok Studio,
+# Meta Business Suite; docs/research/stat-screenshots/), PageSpeed Insights 2026-10-02 (Lighthouse 13.5.0) and
+# Search Console 2026-09-29 (13 clicks / 57 impressions, CTR 22.8%, avg position 8.7; small sample) as logged in
+# src/config/stage-proof.ts and src/content/work/devsign8-website.md. Post blocks copied from social.yaml.
+slug: web
+draft: false # approved by Jayson 2026-12-20
+title: Web Designer
+# 2026-12-19 (Jayson: "what I achieved would be focusing on web design only - pagespeed scores, WCAG, AODA"). Scores: one PageSpeed
+# Insights run per site 2026-12-19, table in docs/research/2026-12-19-pagespeed-all-sites.md. AODA: O. Reg. 191/11 s. 14(4)
+# (https://www.ontario.ca/laws/regulation/110191#BK15), read 2026-12-19. Search Console and SEO figures moved off this page (SEO role).
+promise: "I design and build websites everyone can use, to WCAG 2.0 AA: 100 for accessibility on 5 of my top 8 sites in Google's PageSpeed Insights." # page description only
+statsRead: 2026-12-19
+achieved:
+  idea: "Real results from the websites I designed and built, read in Google's own tools."
+  note: "Google's PageSpeed Insights, one run per site, mobile. Google rates 90 to 100 as good and calls a perfect 100 extremely hard to reach."
+howIdea: "How I work, on every site."
+# 2026-12-19 v2 (his feedback: keep AA and 100; cut "96+" and "0"; show the sites with great stats; "hand-coded" reworded).
+# Brief: docs/research/2026-12-19-web-role-stats-expert-brief.md. WebAIM Million 2026: https://webaim.org/projects/million/
+# 2026-12-20 v4 (Jayson: AA first; only the Aldermoor Interiors PageSpeed card). Order, as a hiring manager reads it:
+# the standard (AA), proof across the 8 (100 accessibility on 5), one site's full Google report (Aldermoor, the only
+# template with all four scores 90+ on mobile: 94/100/100/100), the hardest score (100 phone speed, Tensa) and the
+# coding proof (Devsign8.com, hand-coded). Lathwell's 98 card dropped (same point as Tensa).
+# 100 accessibility on 5 of the 8: Devsign8.com, Tensa, Lathwell, Aldermoor, Vesper & Vale (Larkspur 98, Bramblewood 98, OCTAVE 92).
+speedSite: aldermoor # the one site drawn as a PageSpeed card, after the first two cards
+requirements:
+  - figure: "AA"
+    text: "WCAG 2.0 Level AA is the bar I build to, the level Ontario's AODA asks of large organizations' websites"
+    source: "AODA, O. Reg. 191/11"
+  - figure: "100"
+    text: "accessibility score on 5 of the 8 sites above, when 95.9% of the web's top million home pages fail these checks"
+    source: "PageSpeed Insights, WebAIM"
+  - figure: "100"
+    text: "Tensa Pilates, built in Framer: speed on a phone, plus 100 for accessibility"
+    source: "PageSpeed Insights"
+  - figure: "100"
+    text: "Devsign8.com, my studio's site, coded myself in HTML, CSS and JavaScript: speed on desktop, plus 100 for accessibility and SEO"
+    source: "PageSpeed Insights"
+# The site viewer (Jayson, 2026-12-16; DRAFT copy, pilot with two). Full homepages captured live 2026-12-16 in Chrome
+# (1440 and 390 wide; Aldermoor re-captured 2026-12-18). devsign8.com: dark mode, the empty stretch its sliding templates leave is cut out. Aldermoor:
+# the "Made in Webflow" badge hidden. Scores 2026-12-16: devsign8.com PageSpeed Insights, desktop speed 100,
+# accessibility, best practices and SEO 100 (mobile speed ran 93, 78, 78, so it is not quoted here); Aldermoor
+# Lighthouse mobile 100/100/100. Replaces "Best work for this role" (two of its three cards were logos).
+sites:
+  - id: devsign8
+    title: Devsign8.com
+    desktop: "../../assets/sites/devsign8-desktop.webp"
+    phone: "../../assets/sites/devsign8-phone.webp"
+    alt: 'The Devsign8.com homepage in light mode: the headline "Branding, websites and marketing that get you found, and called.", four services, website templates, questions and a free audit.'
+    brief: "My studio needed a site that wins work: fast, open to everyone, and found on Google and in AI answers."
+    decision: "One main next step, a free website audit, from the first screen to the last."
+    built: "HTML, CSS and JavaScript, written by hand."
+    result: "100 for accessibility and SEO, and 100 for speed on desktop, in Google's PageSpeed Insights."
+    speed: { performance: 80, accessibility: 100, practices: 100, seo: 100, desktop: 100 }
+    url: "https://www.devsign8.com/"
+    project: devsign8-website
+  # 2026-12-20 (Jayson: "the top 8 websites with the highest stats on pagespeed"). Ranked by the average of mobile speed,
+  # accessibility, best practices and desktop speed in the 2026-12-19 table (SEO left out: the hidden template sites
+  # score 66 to 69 by design): Tensa 100, Lathwell 99.5, Aldermoor 98.5, devsign8.com 95, Larkspur 95, OCTAVE 94.5,
+  # Vesper & Vale 93 (desktop not read, three scores), Bramblewood 92. Next: Kowloon 90.7, Ember & Oak 90.5, Rowan 87.8.
+  # devsign8.com stays first (the one real business), the rest in score order. Captures: C:\dev\Platform Showcase\FINAL\live\
+  # (2026-12-20, after the footer audit), 1440 and 390 @2x, scaled to 1440 and 480 wide; the blank 30 px strip at the top of
+  # the Wix sites cut off. Devsign8.com (Jayson, 2026-12-20: "Devsign8.com", light version): captured live 2026-12-20 in
+  # Chrome, light theme, reduced motion (the template slider stacks), templates 2 to 4 cut so one shows, as before.
+  # url on a template = its page on devsign8.com/templates (Jayson, 2026-12-20). Live there 2026-12-20: OCTAVE only; the
+  # others are the future addresses (the preview page sends an unknown name to /templates/ until it is added).
+  # speed = the 2026-12-19 PageSpeed Insights table, mobile, plus desktop performance where read.
+  # 2026-12-19: all five concept captures re-taken from C:\dev\Platform Showcase\FINAL\live\ (after the credit line change and
+  # his Wix publishes); results re-read in PageSpeed Insights 2026-12-19 (docs/research/2026-12-19-pagespeed-all-sites.md).
+  # Bramblewood moved from local WordPress to Wix Studio (live). Older notes below are history.
+  # Four more (Jayson, 2026-12-18, DRAFT copy). Every capture taken fresh 2026-12-18 in Chrome at 1440 and 390 by
+  # C:\dev\Platform Showcase\tools\capture_sites.cjs (builder badges hidden), PNGs in ...\screenshots\2026-12-18\.
+  # PageSpeed Insights mobile, one run each 2026-12-18 (speed / accessibility / best practices): Tensa 93/100/100,
+  # Lathwell 99/100/100 (also 99, 99, 99 on 2026-12-16), Larkspur 89/98/96, Aldermoor 94/100/100 (SEO 100).
+  # SEO is 69 on the hidden concept sites by design, so it is not quoted. Bramblewood is local (WordPress Playground):
+  # Lighthouse mobile 2026-12-17 after its fixes, accessibility 100, best practices 100
+  # (C:\dev\Platform Showcase\FINAL-CHECK-2026-12-17.md). Larkspur: captured before Jayson publishes Wix revision 19;
+  # re-capture after he presses Publish.
+  - id: tensa
+    title: Tensa Pilates
+    concept: true
+    desktop: "../../assets/sites/tensa-desktop.webp"
+    phone: "../../assets/sites/tensa-phone.webp"
+    alt: 'The Tensa Pilates homepage: the headline "Strength you can feel by Friday.", four kinds of class, this week''s timetable, the studio, prices by class or by month, and a form to book a first class.'
+    brief: "A small pilates studio in Markham needs a site that turns a first look into a first class."
+    decision: "Classes, the week's timetable and prices sit on one page, so a visitor can choose and book without leaving it."
+    built: "Framer."
+    result: "100 for speed, accessibility and best practices on mobile, in Google's PageSpeed Insights."
+    url: "https://www.devsign8.com/templates/preview/?t=tensa-pilates"
+    speed: { performance: 100, accessibility: 100, practices: 100, seo: 69, desktop: 100 }
+  - id: lathwell
+    title: Lathwell Renovations
+    concept: true
+    desktop: "../../assets/sites/lathwell-desktop.webp"
+    phone: "../../assets/sites/lathwell-phone.webp"
+    alt: 'The Lathwell Renovations homepage: the headline "Rooms built to outlast the trend.", three projects, what the team builds, a four-step process, the team and a consultation form.'
+    brief: "A renovation company in Markham needs homeowners to trust it with a big job."
+    decision: "Three projects and a four-step plan come before the form, so the work earns trust before anyone is asked to call."
+    built: "Lovable."
+    result: "98 for speed and 100 for accessibility and best practices on mobile, in Google's PageSpeed Insights."
+    url: "https://www.devsign8.com/templates/preview/?t=lathwell-renovations"
+    speed: { performance: 98, accessibility: 100, practices: 100, seo: 69, desktop: 100 }
+  - id: aldermoor
+    title: Aldermoor Interiors
+    concept: true
+    desktop: "../../assets/sites/aldermoor-desktop.webp"
+    phone: "../../assets/sites/aldermoor-phone.webp"
+    alt: 'The Aldermoor Interiors homepage: the headline "Rooms that feel like they were always yours.", an arched photo of a living room, three projects, services, a four-step process and a way to book.'
+    brief: "An interior design studio in Oakville needs a site as calm as its rooms, that gets people to book a consultation."
+    decision: "The rooms come before the services, with one large photo and two smaller ones, so the work does the selling."
+    built: "Webflow."
+    result: "100 for accessibility, best practices and SEO, and 94 for speed on mobile, in Google's PageSpeed Insights."
+    url: "https://www.devsign8.com/templates/preview/?t=aldermoor-interiors"
+    speed: { performance: 94, accessibility: 100, practices: 100, seo: 100, desktop: 100 }
+  - id: larkspur
+    title: Larkspur & Rye
+    concept: true
+    desktop: "../../assets/sites/larkspur-desktop.webp"
+    phone: "../../assets/sites/larkspur-phone.webp"
+    alt: 'The Larkspur & Rye homepage: the headline "Bread worth getting up early for.", the bakery''s day, the bakes with prices, a pre-order form and where to visit.'
+    brief: "A small bakery in Markham needs people to pre-order bread and cakes for pickup."
+    decision: "Every bake is shown with its price right above the pre-order form, so choosing and ordering is one short scroll."
+    built: "Wix Studio."
+    result: "98 for accessibility and 88 for speed on mobile, and 98 for speed on desktop, in Google's PageSpeed Insights."
+    url: "https://www.devsign8.com/templates/preview/?t=larkspur-rye"
+    speed: { performance: 88, accessibility: 98, practices: 96, seo: 69, desktop: 98 }
+  # OCTAVE and Vesper & Vale added 2026-12-20 (DRAFT copy). Scores 2026-12-19: OCTAVE mobile 88, accessibility 92, best
+  # practices 100, SEO 100, desktop 98; Vesper & Vale mobile 83, accessibility 100, best practices 96, SEO 100.
+  - id: octave
+    title: OCTAVE
+    concept: true
+    desktop: "../../assets/sites/octave-desktop.webp"
+    phone: "../../assets/sites/octave-phone.webp"
+    alt: 'The OCTAVE homepage in black and lime: the headline "We build unfair advantages.", a moving strip of services, five selected projects, four services, the studio in numbers and a large "Start one" call to action.'
+    brief: "A digital studio needs a site as bold as the work it sells, that turns a visit into a project enquiry."
+    decision: "Five selected projects sit right under the headline, before the services, so the work makes the case."
+    built: "Webflow."
+    result: "100 for best practices and SEO, and 98 for speed on desktop, in Google's PageSpeed Insights."
+    url: "https://www.devsign8.com/templates/preview/?t=octave"
+    speed: { performance: 88, accessibility: 92, practices: 100, seo: 100, desktop: 98 }
+  - id: vesper
+    title: Vesper & Vale
+    concept: true
+    desktop: "../../assets/sites/vesper-desktop.webp"
+    phone: "../../assets/sites/vesper-phone.webp"
+    alt: 'The Vesper & Vale homepage: the headline "Love, in stills", recent weddings told start to finish, a gallery of wedding photos, three collections with prices and a way to ask about a date.'
+    brief: "A wedding photographer needs couples to feel the photos first, then ask about their date."
+    decision: "Whole wedding stories and a full gallery come before the prices, so the pictures sell before the numbers do."
+    built: "Wix Studio."
+    result: "100 for accessibility and SEO on mobile, in Google's PageSpeed Insights."
+    url: "https://www.devsign8.com/templates/preview/?t=vesper-vale"
+    speed: { performance: 83, accessibility: 100, practices: 96, seo: 100 }
+  - id: bramblewood
+    title: Bramblewood Dental
+    concept: true
+    desktop: "../../assets/sites/bramblewood-desktop.webp"
+    phone: "../../assets/sites/bramblewood-phone.webp"
+    alt: 'The Bramblewood Dental homepage: the headline "Gentle dental care for every age in the family", everyday care, a first visit in three steps, why the clinic feels calm, opening hours and a way to request a visit.'
+    brief: "A family dental clinic in Markham needs nervous patients to feel at ease and book a visit."
+    decision: "A calm first visit, told in three steps, comes before the booking form."
+    built: "Wix Studio, rebuilt by hand from the WordPress block theme I made first."
+    result: "98 for accessibility, and 100 for speed on desktop, in Google's PageSpeed Insights."
+    url: "https://www.devsign8.com/templates/preview/?t=bramblewood-dental"
+    speed: { performance: 74, accessibility: 98, practices: 96, seo: 100, desktop: 100 }
+platforms: # hero row (Jayson, 2026-12-16): the platforms he has built full sites on, most used first
+  # (W3Techs, 2026-12-16: WordPress 37.6% of all sites, Shopify 5.6, Wix 4.1, Squarespace 2.4, Webflow 0.8, Lovable 0.6,
+  # Framer 0.2). Proof: C:\dev\JobHunt 2026\master-resume.md ("Built complete websites on...", all but Lovable) and
+  # C:\dev\Platform Showcase (WordPress, Wix, Webflow, Lovable, Framer).
+  - { icon: wordpress }
+  - { icon: shopify }
+  - { icon: wix }
+  - { icon: squarespace }
+  - { icon: webflow }
+  - { icon: lovable }
+  - { icon: framer }
+# What employers ask web designers for, plus Astro, GSAP, VS Code and GitHub (Jayson, 2026-12-16). Demand: O*NET / Lightcast order: share of US postings,
+# July 2025 to June 2026, https://www.onetonline.org/link/demand/15-1255.00 (Figma 40%, CSS 19, JavaScript 17, HTML 16,
+# Photoshop 6, Illustrator 5). Cut: Tag Manager, Analytics, Search Console (developer and marketing
+# tools). Figma: Jayson uses it (2026-12-10). Counts: docs/research/2026-12-16-web-designer-platforms-and-hiring.md.
+tools:
+  - { name: Figma, icon: figma }
+  - { name: HTML5, icon: html5 }
+  - { name: CSS, icon: css }
+  - { name: JavaScript, icon: javascript }
+  - { name: Astro, icon: astro }
+  - { name: GSAP, icon: gsap }
+  - { name: Visual Studio Code, icon: vscode }
+  - { name: GitHub, icon: github }
+  - { name: Photoshop, icon: photoshop }
+  - { name: Illustrator, icon: illustrator }
+process: "Plan, Build, Measure" # DRAFT name
+how: # DRAFT steps for his wording
+  - { name: Plan, text: "I map who the site is for, what each page must do and the searches it should win." }
+  - { name: Design, text: "I design mobile first, in light and dark, with type and colour from the brand." }
+  - { name: Build, text: "I code it in HTML, CSS and JavaScript, or Astro, or build it on the platform that fits, and keep it fast." }
+  - { name: Include everyone, text: "I build to WCAG 2.0 AA, the level AODA asks for, with real headings, labels, contrast and keyboard access." }
+  - { name: Get found, text: "I add schema, a sitemap and llms.txt, and connect Search Console and Bing Webmaster Tools." }
+  - { name: Measure, text: "Tag Manager and Google Analytics track every visit and booking click from day one." }
+contact:
+  ask: "Got a site in mind?"
+  answer: "Let's build it."

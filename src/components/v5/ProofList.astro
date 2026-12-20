@@ -12,11 +12,13 @@ import Arrow from '../v3/Arrow.astro';
 
 interface Props {
   items: { figure: string; text: string; source: string; post?: string }[];
+  /** Two across at most (the web page's two lead cards, 2026-12-20). */
+  two?: boolean;
 }
-const { items } = Astro.props;
+const { items, two = false } = Astro.props;
 ---
 
-<ol class="v5-proof">
+<ol class:list={['v5-proof', { 'v5-proof--two': two }]}>
   {
     items.map((item) => {
       const Card = item.post ? 'a' : 'div';
@@ -54,7 +56,7 @@ const { items } = Astro.props;
     }
   }
   @media (min-width: 72rem) {
-    .v5-proof {
+    .v5-proof:not(.v5-proof--two) {
       grid-template-columns: repeat(3, 1fr);
     }
   }

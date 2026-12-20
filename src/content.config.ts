@@ -611,8 +611,10 @@ const roles = defineCollection({
     statsRead: z.coerce.date().optional(),
     requirements: z
       .array(z.object({ figure: z.string(), text: z.string(), source: z.string(), post: z.string().optional() }))
-      .min(5)
+      .min(4)
       .max(6),
+    /* The one site drawn as a PageSpeed Insights card after the first two results (web page, Jayson 2026-12-20). */
+    speedSite: z.string().optional(),
     /* The shelf lines under "What I achieved" and "How I work" (2026-12-10: per role; the defaults are the
        social page's words, where every number is an organic post). */
     achieved: z
@@ -642,6 +644,40 @@ const roles = defineCollection({
         }),
       )
       .max(6)
+      .default([]),
+    /* "My selected work" as websites (Jayson, 2026-12-16, web page): full homepage captures, desktop and phone.
+       `concept` = a made-up business: tagged on the page and never linked. `project`: its case page, if any. */
+    sites: z
+      .array(
+        z
+          .object({
+            id: z.string(),
+            title: z.string(),
+            concept: z.boolean().default(false),
+            desktop: image(),
+            phone: image(),
+            alt: z.string(),
+            brief: z.string(),
+            decision: z.string(),
+            built: z.string(),
+            result: z.string(),
+            url: z.url().optional(),
+            project: reference('work').optional(),
+            /* PageSpeed Insights, one run (Jayson, 2026-12-20: shown like Google's report under "What I achieved").
+               Mobile scores; `desktop` = desktop performance, when it was read. */
+            speed: z
+              .object({
+                performance: z.number().int().min(0).max(100),
+                accessibility: z.number().int().min(0).max(100),
+                practices: z.number().int().min(0).max(100),
+                seo: z.number().int().min(0).max(100),
+                desktop: z.number().int().min(0).max(100).optional(),
+              })
+              .optional(),
+          })
+          /* A template links to its page on devsign8.com (Jayson, 2026-12-20), never to the platform it runs on. */
+          .refine((s) => !(s.concept && s.url && !s.url.startsWith('https://www.devsign8.com/')), 'a template links only to devsign8.com'),
+      )
       .default([]),
     /* A post, and what it achieved: `result` the headline number, `stat` a
        second number, `note` one plain line on what it proves, `source` the
@@ -710,9 +746,17 @@ const roles = defineCollection({
       .default([]),
     /* Hero (2026-12-09): platform logos set into the title, and the kit he
        makes it with. Neither is a link (his call). */
-    platforms: z.array(z.object({ icon: z.enum(['tiktok', 'instagram', 'facebook']), handle: z.string() })).default([]),
+    platforms: z
+      .array(
+        z.union([
+          z.object({ icon: z.enum(['tiktok', 'instagram', 'facebook']), handle: z.string() }),
+          /* Website platforms (web role, 2026-12-16): the name only, no handle. */
+          z.object({ icon: z.enum(['wordpress', 'shopify', 'wix', 'squarespace', 'webflow', 'lovable', 'framer']) }).strict(),
+        ]),
+      )
+      .default([]),
     tools: z
-      .array(z.object({ name: z.string(), icon: z.enum(['capcut', 'edits', 'canva', 'photoshop', 'illustrator', 'after-effects', 'premiere', 'davinci-resolve', 'buffer', 'metricool', 'tiktok-studio', 'meta-business-suite', 'dji', 'indesign', 'vscode', 'html5', 'css', 'javascript', 'astro', 'github', 'google-analytics', 'search-console', 'tag-manager', 'creative-cloud', 'figma']) }))
+      .array(z.object({ name: z.string(), icon: z.enum(['capcut', 'edits', 'canva', 'photoshop', 'illustrator', 'after-effects', 'premiere', 'davinci-resolve', 'buffer', 'metricool', 'tiktok-studio', 'meta-business-suite', 'dji', 'indesign', 'vscode', 'html5', 'css', 'javascript', 'astro', 'github', 'google-analytics', 'search-console', 'tag-manager', 'creative-cloud', 'figma', 'gsap']) }))
       .default([]),
     /* How I work: the process has a name, each step a one-word name (2026-12-09). */
     process: z.string(),

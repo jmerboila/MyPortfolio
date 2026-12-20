@@ -9,7 +9,7 @@
 import { Image } from 'astro:assets';
 
 interface Props {
-  items: { id: string; title: string; img: ImageMetadata }[];
+  items: { id: string; title: string; img: ImageMetadata; top?: boolean }[];
   label?: string;
 }
 const { items, label = 'Choose a post to show in the phone' } = Astro.props;
@@ -20,7 +20,7 @@ const { items, label = 'Choose a post to show in the phone' } = Astro.props;
     items.map((p, i) => (
       <li>
         <button type="button" class="v5-pick" id={`post-${p.id}`} data-v5-pick={p.id} aria-pressed={i === 0 ? 'true' : 'false'}>
-          <Image class="v5-pick__img" src={p.img} alt="" widths={[160, 240]} sizes="9rem" loading="lazy" />
+          <Image class:list={['v5-pick__img', { 'v5-pick__img--top': p.top }]} src={p.img} alt="" widths={[160, 240]} sizes="9rem" loading="lazy" />
           <span class="v5-pick__title">{p.title}</span>
         </button>
       </li>
@@ -72,6 +72,10 @@ const { items, label = 'Choose a post to show in the phone' } = Astro.props;
     outline: 2px solid transparent;
     outline-offset: 3px;
     transition: outline-color 0.3s ease;
+  }
+  /* A whole web page: show its first screen, not its middle. */
+  .v5-pick :global(.v5-pick__img--top) {
+    object-position: top;
   }
   .v5-pick[aria-pressed='true'] :global(.v5-pick__img) {
     outline-color: var(--v5-accent);

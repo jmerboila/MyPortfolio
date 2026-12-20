@@ -1,7 +1,7 @@
 ---
 /* /as/<role-title>/, e.g. /as/social-media-coordinator/: one page per approved role. Draft roles show only at
    /v5/as/ (src/pages/v5/as/), noindex, with this same template. Data: src/content/roles/<role>.yaml. */
-import { getCollection, getEntries } from 'astro:content';
+import { getCollection, getEntries, getEntry } from 'astro:content';
 import V5Layout from '../../layouts/V5Layout.astro';
 import RoleHeader from '../../components/v5/RoleHeader.astro';
 import ProofList from '../../components/v5/ProofList.astro';
@@ -10,9 +10,9 @@ import ContactBand from '../../components/v5/ContactBand.astro';
 import PostStage from '../../components/v5/PostStage.astro';
 import PostPicker from '../../components/v5/PostPicker.astro';
 import WorkStage from '../../components/v5/WorkStage.astro';
+import SiteStage from '../../components/v5/SiteStage.astro';
+import SpeedPanels from '../../components/v5/SpeedPanels.astro';
 import Shelf from '../../components/v3/Shelf.astro';
-import Arrow from '../../components/v3/Arrow.astro';
-import { href } from '../../lib/url';
 import { withMediaUrls } from '../../lib/social-media';
 import { rolePath, v5Path } from '../../lib/work-path';
 import { cover, slotId } from '../../components/v5/stage-items';
@@ -35,6 +35,8 @@ const posts = postEntries.map(withMediaUrls).map((entry, i) => ({ entry, ...d.po
 /* The graphic page's mockup stage (2026-12-11): each piece with its case entry. */
 const workEntries = await getEntries(d.work.map((w) => w.project));
 const work = d.work.map((w, i) => ({ ...w, entry: workEntries[i]! }));
+/* The web page's site viewer (2026-12-16): first on the page, the work before the numbers. */
+const sites = await Promise.all(d.sites.map(async (s) => ({ ...s, entry: s.project && (await getEntry(s.project)) })));
 /* Shelf numbers run in page order, whichever optional shelves show. */
 let shelf = 0;
 const next = () => shelf++;
@@ -46,9 +48,29 @@ const read = d.statsRead?.toLocaleDateString('en-US', { month: 'short', day: 'nu
   <RoleHeader id={role.id} title={d.title} accounts={d.platforms} kit={d.tools} />
 
   <div class="v5-wrap">
+    {
+      sites.length > 0 && (
+        <div class="v5-reveal">
+          <Shelf index={next()} id="sites" title="My selected work" idea="Pick a website, then scroll it. Desktop and phone move together.">
+            <PostPicker slot="info" label="Choose a website to show" items={sites.map((s) => ({ id: s.id, title: s.title, img: s.desktop, top: true }))} />
+            <SiteStage items={sites} />
+          </Shelf>
+        </div>
+      )
+    }
+
     <div class="v5-reveal">
       <Shelf index={next()} id="asks" title="What I achieved" idea={d.achieved.idea} note={d.achieved.note}>
-        <ProofList items={d.requirements} />
+        {/* Web page (Jayson, 2026-12-20): the first two cards, one site's PageSpeed card, then the rest. */}
+        {d.speedSite ? (
+          <div class="v5-achieved">
+            <ProofList items={d.requirements.slice(0, 2)} two />
+            <SpeedPanels sites={sites.filter((s) => s.id === d.speedSite)} />
+            <ProofList items={d.requirements.slice(2)} two />
+          </div>
+        ) : (
+          <ProofList items={d.requirements} />
+        )}
       </Shelf>
     </div>
 
@@ -100,7 +122,6 @@ const read = d.statsRead?.toLocaleDateString('en-US', { month: 'short', day: 'nu
       </Shelf>
     </div>
 
-    <p class="v5-more v5-reveal"><a href={href('/work/')} data-cta="all-work">See all my work <Arrow /></a></p>
   </div>
 
   <ContactBand ask={d.contact.ask} answer={d.contact.answer} title={d.title} role={role.id} />
@@ -123,20 +144,10 @@ const read = d.statsRead?.toLocaleDateString('en-US', { month: 'short', day: 'nu
 </V5Layout>
 
 <style>
-  .v5-more {
-    margin: 0;
-    padding-block: clamp(1.5rem, 4vw, 2.5rem);
-    border-top: 1px solid var(--v5-line);
-  }
-  .v5-more a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3em;
-    min-block-size: 44px;
-    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    text-decoration: none;
+  /* The web page's results: cards, one PageSpeed card, cards, one gap apart. */
+  .v5-achieved {
+    display: grid;
+    gap: 1rem;
   }
   .v5-how {
     display: grid;
