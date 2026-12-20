@@ -49,7 +49,7 @@ sites:
     alt: 'The Devsign8.com homepage in light mode: the headline "Branding, websites and marketing that get you found, and called.", four services, website templates, questions and a free audit.'
     brief: "My studio needed a site that wins work: fast, open to everyone, and found on Google and in AI answers."
     decision: "One main next step, a free website audit, from the first screen to the last."
-    built: "HTML, CSS and JavaScript, written by hand."
+    built: "HTML, CSS and JavaScript."
     result: "100 for accessibility and SEO, and 100 for speed on desktop, in Google's PageSpeed Insights."
     speed: { performance: 80, accessibility: 100, practices: 100, seo: 100, desktop: 100 }
     url: "https://www.devsign8.com/"
