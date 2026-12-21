@@ -11,7 +11,7 @@ title: "Blue Mountain: Fall Foliage"
 tools: ["DJI Osmo Pocket", "Premiere"]
 order: 38
 caption: "Fall foliage, chilly breezes, and mountain views. 🍂✨"
-stats: { views: 707, likes: 18, comments: 8 } # TikTok Studio / Meta Business Suite, read 2026-12-09
+stats: { views: 707, likes: 18, comments: 8 } # Meta Business Suite, re-read 2026-12-20 (same 707, 8 comments)
 ratio: "16x9"
 slides:
   - video: "/media/works/blue-mountain-fall-foliage.mp4"

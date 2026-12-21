@@ -11,7 +11,7 @@ title: "Color Grading in CapCut"
 tools: ["CapCut"]
 order: 5
 caption: "How to get the GTA VI look in CapCut: 7 slider steps, no AI, works on your phone. Temp, Hue, Saturation, Contrast, Highlights, HSL and Graphs. Save it for your next edit.\n\nNot affiliated with Rockstar Games. Photo: Pexels.\n\n#GTA6 #GTAVI #CapCut #ColorGrading #CapCutTutorial"
-stats: { views: 2466, likes: 31, comments: 1, shares: 1, saves: 8 } # TikTok Studio / Meta Business Suite, read 2026-12-09
+stats: { views: 12000, likes: 107, comments: 6, shares: 5, saves: 18 } # TikTok Studio, read 2026-12-20 (views shown rounded as 12K)
 slides:
   - image: "./slide-01.jpg"
     alt: "Cover slide: 'Any street. Vice City.' The GTA VI look in 7 CapCut steps, with the GTA VI logo and a sunny street corner photo."

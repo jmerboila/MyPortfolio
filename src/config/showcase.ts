@@ -48,7 +48,7 @@ export const SHOWCASE: ShowPick[] = [
 
 /** Option 1's focus lines (DRAFT copy): each line is proved by a figure read from that role's YAML. */
 export const FOCUS_LINES = [
-  { line: 'Social posts people find on their own.', role: 'social', figure: '4 in 5' },
+  { line: 'Social posts people find on their own.', role: 'social', figure: '9 in 10' },
   { line: 'Motion that stops the scroll.', role: 'motion', figure: '2,818' },
   { line: 'Footage I shoot and edit myself.', role: 'content', figure: '855' },
   { line: 'Websites everyone can use.', role: 'web', figure: '100' }, // web.yaml: 100 for accessibility on 5 of the top 8 sites (scores 2026-12-19)

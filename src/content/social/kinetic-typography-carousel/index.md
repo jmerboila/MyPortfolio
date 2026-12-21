@@ -8,7 +8,7 @@ title: "Kinetic Typography in After Effects"
 tools: ["After Effects"]
 order: 6
 caption: "Kinetic typography in 5 steps, made in After Effects. No plugins. DM \"Support\" for the project file. What sentence would you animate first? #kinetictypography #aftereffects #motiondesign #aftereffectstutorial #devsignhacks"
-stats: { views: 2818, likes: 33, comments: 0, shares: 1, saves: 32 } # TikTok Studio / Meta Business Suite, read 2026-12-09
+stats: { views: 3607, likes: 43, comments: 2, shares: 3, saves: 38 } # TikTok Studio, read 2026-12-20
 slides:
   - image: "./slide-01.jpg"
     alt: "Cover: Kinetic typography in 5 steps. Made in After Effects. No plugins. Over a frame of the finished word animation."

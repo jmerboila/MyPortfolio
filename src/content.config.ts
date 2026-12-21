@@ -624,7 +624,7 @@ const roles = defineCollection({
       })
       .default({
         idea: 'Real results from my own accounts, read in each app\'s analytics. Click one to see the post.',
-        note: 'All organic, no ad spend: posts I made to study how content grows on its own. Paid ad work for clients is not included.',
+        note: 'All organic, no ad spend: posts I made to study how content grows on its own.',
       }),
     howIdea: z.string().default('How I work, on every post.'),
     /* Optional since 2026-12-09: the social page leads with posts that performed. */

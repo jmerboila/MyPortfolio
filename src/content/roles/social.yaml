@@ -20,24 +20,29 @@
 #   levels near 18% to the end; Kinetic Support 508 = IG 125 + FB 147 + TikTok 236, IG and FB both "more
 #   views than recent". Mustang carousel 37 views / reach 8: left design-only (weak next to the others).
 # - 162 posts: Buffer export of posts sent 3 Sep to 6 Dec 2026 (a post count, not analytics).
+# - REFRESH 2026-12-20 (Jayson: "update my stats"): every number re-read in TikTok Studio ("Updated on
+#   12/19/2026") and Meta Business Suite (This year), shots + index: docs\research\stat-screenshots\2026-12-20\.
+#   Color Grading 12K (TikTok shows it rounded), Search 95.1%; Kinetic 3,607, Search 85.5%; "9 in 10" = both
+#   round to 9 in 10 (view-weighted about 93%). Color Grading now has the most views, so it opens the stage.
+#   Not re-read: the 162 count, the "best hook of 12 TikToks" ranking (2026-12-08 audit), First Light's FB cards.
 slug: social
 title: Social Media Coordinator
-promise: "People find my social posts on their own: 4 in 5 views on my best TikTok tutorials came from search." # page description only (the hero has no promise line, 2026-12-09)
-statsRead: 2026-12-09 # TikTok Studio and Meta Business Suite reads (docs/research/stat-screenshots/2026-12-09/index.md)
+promise: "People find my social posts on their own: 9 in 10 views on my best TikTok tutorials came from search." # page description only (the hero has no promise line, 2026-12-09)
+statsRead: 2026-12-20 # TikTok Studio and Meta Business Suite reads (docs/research/stat-screenshots/2026-12-20/index.md)
 requirements: # number first, then what it means, then where it was read; white cards, a card with a post opens it in the phone (round 10)
-  - figure: "4 in 5"
+  - figure: "9 in 10"
     post: kinetic-typography-carousel
     text: "views on my two best TikTok tutorials came from search, not from my followers"
     source: "TikTok Studio"
-  - figure: "2,818"
+  - figure: "3,607"
     post: kinetic-typography-carousel
-    text: "views on my Kinetic Typography in After Effects tutorial, and 32 people saved it"
+    text: "views on my Kinetic Typography in After Effects tutorial, and 38 people saved it"
     source: "TikTok Studio"
-  - figure: "11h 52m"
+  - figure: "30h 20m"
     post: color-grading-capcut
-    text: "watched in total on my Color Grading in CapCut carousel, from 2,466 views"
+    text: "watched in total on my Color Grading in CapCut carousel, from 12K views"
     source: "TikTok Studio"
-  - figure: "855"
+  - figure: "856"
     post: blue-mountain-fall-foliage
     text: "views on a Blue Mountain Reel I shot and edited, more than my recent Reels"
     source: "Meta Business Suite"
@@ -52,55 +57,55 @@ posts: # best first: the stage opens on the first
   # Expert pick (2026-12-09): the 6 posts with the strongest native proof, ordered by views; 8 since 2026-12-10. Mustang
   # (37 views, reach 8) and Lexus (189, 40 on Instagram) left out: weak next to the rest, and they show
   # design more than social results, so they suit the graphic design role page instead.
+  - post: color-grading-capcut
+    kind: "TikTok carousel"
+    result: "12K views"
+    stat: "30 h 20 min watched"
+    note: "Viewers stayed 9 seconds each, swiping through the steps."
+    source: "TikTok Studio"
+    cards: # TikTok Studio, redrawn from 2026-12-20\tiktok-color-grading-overview.png
+      - type: tiles
+        items:
+          - { label: "Video views", value: "12K" }
+          - { label: "Total play time", value: "30h:20m:10s" }
+          - { label: "Average watch time", value: "9.14s" }
+      - type: bars
+        title: "Traffic source"
+        items:
+          - { label: "Search", value: 95.1 }
+          - { label: "For You", value: 4.2 }
   - post: kinetic-typography-carousel
     strip: false # not a seamless carousel, so no drag strip (Jayson, 2026-12-10)
     kind: "TikTok carousel"
-    result: "2,818 views"
-    stat: "32 saves"
-    note: "4 in 5 viewers found it by searching."
+    result: "3,607 views"
+    stat: "38 saves"
+    note: "More than 4 in 5 viewers found it by searching."
     source: "TikTok Studio"
-    cards: # TikTok Studio counts row and traffic source, redrawn from kinetic-overview.png and kinetic-traffic.png
+    cards: # TikTok Studio counts row and traffic source, redrawn from 2026-12-20\tiktok-kinetic-overview.png
       - type: counts
         items:
-          - { icon: views, label: "Views", value: "2,818" }
-          - { icon: likes, label: "Likes", value: "33" }
-          - { icon: comments, label: "Comments", value: "0" }
-          - { icon: shares, label: "Shares", value: "1" }
-          - { icon: saves, label: "Saves", value: "32" }
+          - { icon: views, label: "Views", value: "3,607" }
+          - { icon: likes, label: "Likes", value: "43" }
+          - { icon: comments, label: "Comments", value: "2" }
+          - { icon: shares, label: "Shares", value: "3" }
+          - { icon: saves, label: "Saves", value: "38" }
       - type: bars
         title: "Traffic source"
         items:
-          - { label: "Search", value: 82.6 }
-          - { label: "For You", value: 15.3 }
-  - post: color-grading-capcut
-    kind: "TikTok carousel"
-    result: "2,466 views"
-    stat: "11 h 52 min watched"
-    note: "Viewers stayed 16 seconds each, swiping through the steps."
-    source: "TikTok Studio"
-    cards: # TikTok Studio, redrawn from color-grading-overview.png and color-grading-traffic.png
-      - type: tiles
-        items:
-          - { label: "Video views", value: "2.5K" }
-          - { label: "Total play time", value: "11h:52m:20s" }
-          - { label: "Average watch time", value: "16.53s" }
-      - type: bars
-        title: "Traffic source"
-        items:
-          - { label: "Search", value: 80.7 }
-          - { label: "For You", value: 17.7 }
+          - { label: "Search", value: 85.5 }
+          - { label: "For You", value: 12.2 }
   - post: blue-mountain-fall-foliage
     kind: "Instagram and Facebook Reel"
-    result: "855 views"
+    result: "856 views"
     stat: "8 comments"
     note: "Instagram showed it beat my recent Reels."
     source: "Meta Business Suite (Instagram and Facebook)"
-    cards: # Meta Business Suite, redrawn from blue-mountain-total.png and blue-mountain-instagram.png
+    cards: # Meta Business Suite, redrawn from blue-mountain-total.png and blue-mountain-instagram.png (split re-read 2026-12-20: 856 = 149 + 707)
       - type: split
         label: "Views"
-        value: "855"
+        value: "856"
         items:
-          - { icon: facebook, value: "148", text: "from Facebook" }
+          - { icon: facebook, value: "149", text: "from Facebook" }
           - { icon: instagram, value: "707", text: "from Instagram" }
       - type: stat
         note: "This reel received **more views** compared to your recent Instagram reels."
@@ -108,13 +113,13 @@ posts: # best first: the stage opens on the first
         value: "707"
   - post: cover-art-template-capcut
     kind: "TikTok video"
-    result: "724 views"
+    result: "728 views"
     note: "3 in 4 viewers were still watching after the first second."
     source: "TikTok Studio"
     cards: # TikTok Studio, redrawn from cover-art-overview.png and cover-art-retention.png (curve traced; 74% at 0:01 is the app's own reading)
       - type: tiles
         items:
-          - { label: "Video views", value: "724" }
+          - { label: "Video views", value: "728" }
       - type: line
         app: tiktok
         alt: "Retention chart, redrawn from TikTok Studio: 74% of viewers still watching at 0:01 of the 0:18 video."
@@ -130,54 +135,52 @@ posts: # best first: the stage opens on the first
   # Added 2026-12-10 (Jayson: "Yes, add both"): native ranking read 2026-12-10 in TikTok Studio and Meta Business
   # Suite (This year), totals over every app the same post went out on. Shots: docs\research\stat-screenshots\2026-12-10\.
   - post: text-behind-objects-carousel
-    read: 2026-12-10
     strip: false # separate photos, not a seamless carousel (Jayson's rule, 2026-12-10)
     kind: "Carousel on TikTok, Facebook and Instagram"
-    result: "592 views"
+    result: "646 views"
     stat: "on 3 apps"
-    note: "Over 1 in 3 TikTok viewers found it by searching."
-    source: "TikTok Studio (492) and Meta Business Suite (Facebook 67, Instagram 33)"
+    note: "Over 2 in 5 TikTok viewers found it by searching."
+    source: "TikTok Studio (544) and Meta Business Suite (Facebook 67, Instagram 35)"
     cards: # TikTok Studio post analytics + Meta Business Suite Content, redrawn from tiktok-text-behind-objects-overview.png and meta-text-behind-objects-content.png
       - type: split
         label: "Views"
-        value: "592"
+        value: "646"
         items:
-          - { icon: tiktok, value: "492", text: "from TikTok" }
+          - { icon: tiktok, value: "544", text: "from TikTok" }
           - { icon: facebook, value: "67", text: "from Facebook" }
-          - { icon: instagram, value: "33", text: "from Instagram" }
+          - { icon: instagram, value: "35", text: "from Instagram" }
       - type: bars
         title: "Traffic source"
         items:
-          - { label: "For You", value: 61.7 }
-          - { label: "Search", value: 36.3 }
+          - { label: "For You", value: 54.9 }
+          - { label: "Search", value: 43.3 }
   - post: trend-blue-mountain-color-journey
-    read: 2026-12-10
     kind: "Reel on TikTok, Facebook and Instagram"
-    result: "583 views"
+    result: "586 views"
     stat: "on 3 apps"
     note: "Shot on my DJI Osmo Pocket, graded in Premiere and After Effects."
-    source: "TikTok Studio (231) and Meta Business Suite (Facebook 196, Instagram 156)"
+    source: "TikTok Studio (232) and Meta Business Suite (Facebook 198, Instagram 156)"
     cards: # TikTok Studio post analytics + Meta Business Suite Content, redrawn from tiktok-color-journey-overview.png and meta-color-journey-content.png
       - type: split
         label: "Views"
-        value: "583"
+        value: "586"
         items:
-          - { icon: tiktok, value: "231", text: "from TikTok" }
-          - { icon: facebook, value: "196", text: "from Facebook" }
+          - { icon: tiktok, value: "232", text: "from TikTok" }
+          - { icon: facebook, value: "198", text: "from Facebook" }
           - { icon: instagram, value: "156", text: "from Instagram" }
       - type: counts
         items:
-          - { icon: views, label: "Views", value: "231" }
+          - { icon: views, label: "Views", value: "232" }
           - { icon: likes, label: "Likes", value: "8" }
           - { icon: comments, label: "Comments", value: "0" }
           - { icon: shares, label: "Shares", value: "0" }
           - { icon: saves, label: "Saves", value: "2" }
   - post: kinetic-film-reel
     kind: "Reel on Instagram, Facebook and TikTok"
-    result: "508 views"
+    result: "520 views"
     stat: "on 3 apps"
     note: "Instagram and Facebook both showed it beat my recent posts."
-    source: "Meta Business Suite (Instagram 125, Facebook 147) and TikTok Studio (236)"
+    source: "Meta Business Suite (Instagram 125, Facebook 149) and TikTok Studio (246)"
     cards: # Meta Business Suite, redrawn from kinetic-film-instagram.png (curves traced) and kinetic-film-facebook.png
       - type: line
         alt: "Views chart, redrawn from Meta Business Suite: this reel reached 125 Instagram views in its first week and more after, against about 43 for a typical post."
@@ -195,10 +198,10 @@ posts: # best first: the stage opens on the first
         note: "This post received **more views** compared to your recent Facebook posts."
   - post: firstlight-hero-reel
     kind: "Reel on Instagram, Facebook and TikTok"
-    result: "423 views"
+    result: "425 views"
     stat: "on 3 apps"
     note: "On Facebook, nearly 1 in 5 viewers watched to the very end."
-    source: "Meta Business Suite (Instagram 94, Facebook 110) and TikTok Studio (219)"
+    source: "Meta Business Suite (Instagram 94, Facebook 110) and TikTok Studio (221)"
     cards: # Meta Business Suite (Facebook), redrawn from firstlight-retention.png (curve traced)
       - type: tiles
         app: meta
@@ -241,11 +244,11 @@ tools:
   # Cameras PARKED (Jayson, 2026-12-09: "too much now, crowded"): DJI, Sony ZV-1, iPhone come back later as one
   # "Shot on" text line (docs/TODO.md).
 process: "The 48-Hour Loop" # DRAFT name: each post is judged at 48 hours, then the loop repeats
-how: # Jayson's 6 steps, his wording (2026-12-10); proof figures match the result cards above (TikTok Studio, read 2026-12-09). Full process: docs/research/2026-12-09-social-coordinator-process.md.
+how: # Jayson's 6 steps, his wording (2026-12-10); proof figures match the result cards above (TikTok Studio, read 2026-12-20). Full process: docs/research/2026-12-09-social-coordinator-process.md.
   - { name: Listen, text: "I check what my audience asks and searches, what competitors post and what is rising, before I plan anything." }
   - { name: Plan, text: "I set a goal and a number for every post and build a monthly calendar." }
   - { name: Create, text: "I make on-brand Reels, TikToks and carousels with a hook in the first second and captions on every video. My Cover Art Template video kept 3 in 4 viewers past the first second." }
-  - { name: Publish, text: "I write each caption for its platform, search phrase first, and schedule at my audience's own best times. 4 in 5 views on my two best TikTok tutorials came from search." }
+  - { name: Publish, text: "I write each caption for its platform, search phrase first, and schedule at my audience's own best times. 9 in 10 views on my two best TikTok tutorials came from search." }
   - { name: Engage, text: "I reply in the first hour or two and answer comments and DMs every day." }
   - { name: Measure and improve, text: "At 48 hours I compare each post with my own average, turn winners into series, and sum up each month in a short report." }
 # About removed (Jayson, 2026-12-09).

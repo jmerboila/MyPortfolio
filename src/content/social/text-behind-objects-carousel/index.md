@@ -12,7 +12,7 @@ title: "Text Behind Objects in After Effects"
 tools: ["After Effects"]
 order: 46
 caption: "Text behind objects After Effects tutorial: 5 steps for beginners 📌 Save it for your next edit. Which step do you want as a video? #aftereffects #aftereffectstutorial #rotobrush #editingtips"
-stats: { views: 492, likes: 1, comments: 0, shares: 0, saves: 1 } # TikTok Studio, read 2026-12-10
+stats: { views: 544, likes: 1, comments: 0, shares: 0, saves: 1 } # TikTok Studio, read 2026-12-20
 slides:
   - image: "./slide-01.jpg"
     alt: "Cover: Text BEHIND objects. After Effects, 5 steps, beginner friendly. The word UNFC stands huge behind a campus gate arch, with Arrived. above it."

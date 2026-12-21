@@ -10,7 +10,7 @@ title: "Cover Art Template in CapCut"
 tools: ["CapCut", "After Effects"]
 order: 7
 caption: "13 years of waiting. Mission passed. 🌴"
-stats: { views: 724, likes: 6, comments: 0, shares: 1, saves: 1 } # TikTok Studio / Meta Business Suite, read 2026-12-09
+stats: { views: 728, likes: 6, comments: 0, shares: 1, saves: 1 } # TikTok Studio, read 2026-12-20
 video:
   src: "/media/works/cover-art-template-capcut.mp4"
   poster: "./cover.jpg"
