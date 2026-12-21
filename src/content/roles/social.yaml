@@ -44,7 +44,7 @@ requirements: # number first, then what it means, then where it was read; white 
     source: "TikTok Studio"
   - figure: "856"
     post: blue-mountain-fall-foliage
-    text: "views on a Blue Mountain Reel I shot and edited, more than my recent Reels"
+    text: "views on a Blue Mountain Reel I shot and edited; Instagram showed it beat my recent Reels"
     source: "Meta Business Suite"
   - figure: "3 in 4"
     post: cover-art-template-capcut
@@ -183,7 +183,7 @@ posts: # best first: the stage opens on the first
     source: "Meta Business Suite (Instagram 125, Facebook 149) and TikTok Studio (246)"
     cards: # Meta Business Suite, redrawn from kinetic-film-instagram.png (curves traced) and kinetic-film-facebook.png
       - type: line
-        alt: "Views chart, redrawn from Meta Business Suite: this reel reached 125 Instagram views in its first week and more after, against about 43 for a typical post."
+        alt: "Views chart, redrawn from Meta Business Suite: this reel reached about 120 Instagram views in its first week and 125 in all, against about 43 for a typical post."
         note: "This reel received **more views** compared to your recent Instagram reels."
         label: "Views"
         value: "125"

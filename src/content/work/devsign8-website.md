@@ -51,7 +51,11 @@ order: 5
 #   (a new Lighthouse category, not shown yet). Real-user (field) data: No
 #   Data yet. The chart shows this run, mobile and desktop.
 # - Search Console 2026-09-29 (16 months): 13 clicks / 57 impressions,
-#   CTR 22.8%, average position 8.7.
+#   CTR 22.8%, average position 8.7. (Old line "23% click through, page one".)
+# - Search Console re-read 2026-12-21 (16 months, Web, data to 2026-12-19): 30 clicks,
+#   2.24K impressions, CTR 1.3%, average position 27; top queries are Markham local SEO
+#   and web design terms (0 clicks each); impressions climb from mid-November.
+#   Proof: docs/research/stat-screenshots/2026-12-21/.
 # - Microsoft Clarity is NOT installed (not in the page, not in GTM), so it
 #   is not claimed. Add it back when its GTM tag is live.
 # - Search features checked live 2026-09-28: FAQPage (4 answers),
@@ -69,7 +73,7 @@ story:
       body:
         - "Plain HTML, CSS and JavaScript, no framework. The site stays fast, secure and cheap to host."
         - "It follows each visitor's device into light or dark mode, and every page works from a small phone up to a wide desktop."
-        - "Accessibility is built in from the start. AODA asks Ontario sites for WCAG 2.0 AA, and PageSpeed Insights scores devsign8.com 100 for accessibility on mobile and desktop."
+        - "Accessibility is built in from the start. AODA asks large Ontario organizations' websites for WCAG 2.0 AA, and PageSpeed Insights scores devsign8.com 100 for accessibility on mobile and desktop."
       # Desktop + phone as on the home page's Build stage, the desktop in the
       # theme opposite the page and the phone in the other one, so the chapter
       # shows both light and dark (his call 2026-09-30). Shots in
@@ -95,7 +99,7 @@ story:
       heading: "Measured, then improved, every month"
       body:
         - "Tracking runs through one Google Tag Manager container: GA4 for visits and every Book a call click. Search Console and Bing Webmaster Tools cover search."
-        - "Of the people who see devsign8.com in Google results, 23% click through, and it ranks on page one on average. It is a small sample so far, so it is the trend I watch, not a trophy."
+        - "Google has now shown devsign8.com over 2,200 times, for local searches such as \"local SEO company Markham\", and most of those since mid-November. Clicks are still few, so moving those pages up the results is the next job."
         - "Each month I read which searches bring people in and which pages keep them, then change one thing and check it the next month. One read found a font file holding up the first paint. Serving the fonts from the site's own domain took mobile speed from 90 to 96; the latest run scores 97 on mobile and 100 on desktop."
       visual:
         kind: chart

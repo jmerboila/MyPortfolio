@@ -76,7 +76,7 @@ campaign:
         - "The Reel Reveal goes out first and only says Coming Soon. One hour later the Seamless Carousel pays it off with the full car and the numbers."
       visual:
         kind: chart
-        source: "Buffer, State of Social Media Engagement (52M+ posts)"
+        source: "Buffer: State of Social Media Engagement (52M+ posts) for engagement; Instagram reach analysis (4M+ posts) for reach"
         groups:
           - metric: "Engagement per person reached"
             unit: "%"

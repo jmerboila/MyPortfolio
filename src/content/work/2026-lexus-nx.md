@@ -74,7 +74,7 @@ campaign:
     - heading: "The motion"
       body:
         - "In After Effects every element arrives in order of importance: the red band and the emblem, the LEXUS wordmark, the car gliding in and stopping, then the specs counting up to 240 HP and 200 km/h."
-        - "Silent Reels had been a miss for me, so this one has sound: a royalty-free music track and a recorded car approach, timed so the brakes land as the car stops."
+        - "This one has sound: a royalty-free music track and a recorded car approach, timed so the brakes land as the car stops."
         - "It opens on the finished poster with two words, Same poster, so anyone who saw the still knows it straight away."
       visual:
         kind: gallery

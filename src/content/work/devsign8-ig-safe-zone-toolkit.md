@@ -85,7 +85,6 @@ Comment TOOLKIT for the script that builds the cover canvas with the grid crop a
   results:
     body:
       - "Hooks that named a loss people could picture did best: the 4:5 grid crop, the Story bottom and the Reel cover you can't edit. So a hook works best when it opens on a problem the viewer can see in their own feed."
-      - "Nobody commented TOOLKIT, which taught me that a comment ask needs an audience first."
     source: "Instagram Insights via Buffer"
     pieces:
       - name: "The whole series (9 Reels)"

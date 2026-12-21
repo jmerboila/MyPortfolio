@@ -13,7 +13,7 @@ promise: "I design and build websites everyone can use, to WCAG 2.0 AA: 100 for 
 statsRead: 2026-12-19
 achieved:
   idea: "Real results from the websites I designed and built, read in Google's own tools."
-  note: "Google's PageSpeed Insights, one run per site, mobile. Google rates 90 to 100 as good and calls a perfect 100 extremely hard to reach."
+  note: "Google's PageSpeed Insights (Lighthouse for the WordPress site), one run per site, mobile and desktop. Google rates 90 to 100 as good and calls a perfect 100 extremely hard to reach."
 howIdea: "How I work, on every site."
 # 2026-12-19 v2 (his feedback: keep AA and 100; cut "96+" and "0"; show the sites with great stats; "hand-coded" reworded).
 # Brief: docs/research/2026-12-19-web-role-stats-expert-brief.md. WebAIM Million 2026: https://webaim.org/projects/million/
@@ -21,15 +21,18 @@ howIdea: "How I work, on every site."
 # the standard (AA), proof across the 8 (100 accessibility on 5), one site's full Google report (Aldermoor, the only
 # template with all four scores 90+ on mobile: 94/100/100/100), the hardest score (100 phone speed, Tensa) and the
 # coding proof (Devsign8.com, hand-coded). Lathwell's 98 card dropped (same point as Tensa).
-# 100 accessibility on 5 of the 8: Devsign8.com, Tensa, Lathwell, Aldermoor, Vesper & Vale (Larkspur 98, Bramblewood 98, OCTAVE 92).
+# 100 accessibility on 6 of the 8: Devsign8.com, Tensa, Lathwell, Aldermoor, Vesper & Vale, Bramblewood (Larkspur 98, OCTAVE 92).
+# 2026-12-21 (Jayson: "Keep Bramblewood on WordPress and scores"): Bramblewood quotes its WordPress build, Lighthouse mobile
+# 2026-12-17 (C:\dev\Platform Showcase\FINAL-CHECK-2026-12-17.md: accessibility 100, best practices 100, SEO 66 because it
+# asks not to be listed; speed not measured, the site runs locally). Capture = WordPress, showcase-video\captures\2026-12-19.
 speedSite: aldermoor # the one site drawn as a PageSpeed card, after the first two cards
 requirements:
   - figure: "AA"
     text: "WCAG 2.0 Level AA is the bar I build to, the level Ontario's AODA asks of large organizations' websites"
     source: "AODA, O. Reg. 191/11"
   - figure: "100"
-    text: "accessibility score on 5 of the 8 sites above, when 95.9% of the web's top million home pages fail these checks"
-    source: "PageSpeed Insights, WebAIM"
+    text: "accessibility score on 6 of the 8 sites above, when 95.9% of the web's top million home pages have detected WCAG failures"
+    source: "PageSpeed Insights, Lighthouse, WebAIM"
   - figure: "100"
     text: "Tensa Pilates, built in Framer: speed on a phone, plus 100 for accessibility"
     source: "PageSpeed Insights"
@@ -159,9 +162,8 @@ sites:
     brief: "A family dental clinic in Markham needs nervous patients to feel at ease and book a visit."
     decision: "A calm first visit, told in three steps, comes before the booking form."
     built: "WordPress."
-    result: "98 for accessibility, and 100 for speed on desktop, in Google's PageSpeed Insights."
+    result: "100 for accessibility and best practices on mobile, in Google's Lighthouse."
     url: "https://www.devsign8.com/templates/preview/?t=bramblewood-dental"
-    speed: { performance: 74, accessibility: 98, practices: 96, seo: 100, desktop: 100 }
 platforms: # hero row (Jayson, 2026-12-16): the platforms he has built full sites on, most used first
   # (W3Techs, 2026-12-16: WordPress 37.6% of all sites, Shopify 5.6, Wix 4.1, Squarespace 2.4, Webflow 0.8, Lovable 0.6,
   # Framer 0.2). Proof: C:\dev\JobHunt 2026\master-resume.md ("Built complete websites on...", all but Lovable) and
