@@ -92,6 +92,8 @@ const pageMotion = () => gsap.matchMedia().add(MOTION, () => {
   for (const el of gsap.utils.toArray<HTMLElement>(`.v5-reveal :is(${WORDS})`)) {
     SplitText.create(el, {
       type: 'words',
+      /* No aria-label: it is not allowed on p/span (Lighthouse accessibility 96, 2026-12-20); the word spans read fine. */
+      aria: 'none',
       autoSplit: true,
       onSplit: (self) =>
         gsap.from(self.words, { opacity: 0, y: '0.35em', duration: 0.9, ease: EASE, stagger: 0.035, scrollTrigger: once(el, 'top 88%') }),
@@ -113,7 +115,7 @@ const pageMotion = () => gsap.matchMedia().add(MOTION, () => {
      finished AND it has scrolled into view, so the process reads in order. */
   let previous: Promise<unknown> = Promise.resolve();
   for (const step of gsap.utils.toArray<HTMLElement>('.v5-how__step')) {
-    const words = SplitText.create(step.querySelector('p')!, { type: 'words' }).words;
+    const words = SplitText.create(step.querySelector('p')!, { type: 'words', aria: 'none' }).words;
     const tl = gsap
       .timeline({ paused: true })
       .from(step, { opacity: 0, y: 24, scale: 0.97, duration: 0.6, ease: EASE })
